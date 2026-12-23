@@ -20,6 +20,15 @@ targets:
     type: application
     platform: iOS
     sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        UIUserInterfaceStyle: Light
+        UIAppFonts:
+          - Manrope_500Medium.ttf
+          - Manrope_600SemiBold.ttf
+          - Manrope_700Bold.ttf
+          - Manrope_800ExtraBold.ttf
     dependencies:
       - package: Domain
       - package: Persistence

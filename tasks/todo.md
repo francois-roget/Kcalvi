@@ -17,7 +17,12 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 - [x] Repositories: Food (with portions), Recipe (with ingredients, batched calories), Diary, Profile
 - [x] Observation streams on save; RM14/RM15/RM16 covered by tests (34 tests)
 - [ ] Activity, Weight and Badge repositories: deferred to sprints 5 and 7 (models and mapping exist)
-## Phase 3: design system + tab navigation
+## Phase 3: design system + tab navigation (spec: Downloads/consignes-design-system-swift.md.txt)
+- [x] Tokens: KColor (asset catalog), KFont (Manrope), KSpace/KRadius/KShadow
+- [x] Components: KCard, KListCard/Row, KButtonStyle, KChip, KRingGauge (custom ring), KHeroCard, KMacroTile, KProgressBar, KField, KToast, KEmptyState
+- [x] TodayView on sample data, native TabView, Light-only, UIAppFonts
+- [x] DesignSystemGallery previews
+- [ ] To verify: macro SF Symbols in the SF Symbols app; large title truncates at AX3; hero "1245" grouping hidden by -1.6 tracking
 ## Phase 4: parity with sprints 0-3 (onboarding, library, recipes, journal)
 ## Phase 5: sprints 4-8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code
