@@ -8,6 +8,10 @@ public enum DomainError: Error, Sendable, Equatable {
     case invalidNumber(field: String)
     case outOfRange(field: String, min: Double, max: Double)
     case foodInUse(recipeIDs: [UUID])
+    case notFound(entity: String)
+    case profileAlreadyExists
+    /// The storage layer failed; `reason` is a technical description for logs only.
+    case storageFailure(reason: String)
 
     /// Stable key the UI maps to a localized string.
     public var code: String {
@@ -16,6 +20,9 @@ public enum DomainError: Error, Sendable, Equatable {
         case .invalidNumber: "INVALID_NUMBER"
         case .outOfRange: "OUT_OF_RANGE"
         case .foodInUse: "FOOD_IN_USE"
+        case .notFound: "NOT_FOUND"
+        case .profileAlreadyExists: "PROFILE_ALREADY_EXISTS"
+        case .storageFailure: "STORAGE_FAILURE"
         }
     }
 
@@ -25,6 +32,9 @@ public enum DomainError: Error, Sendable, Equatable {
         case .invalidNumber(let field): "\(field) is not a valid number"
         case .outOfRange(let field, let min, let max): "\(field) must be between \(min) and \(max)"
         case .foodInUse: "This food is used by one or more recipes"
+        case .notFound(let entity): "\(entity) not found"
+        case .profileAlreadyExists: "A profile already exists"
+        case .storageFailure(let reason): "Storage failure: \(reason)"
         }
     }
 }

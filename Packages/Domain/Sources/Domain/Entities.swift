@@ -134,42 +134,43 @@ public struct RecipeIngredient: Sendable, Equatable, Identifiable {
     }
 }
 
+/// Where a diary line comes from. A discriminated union so that "both a food and a recipe"
+/// (or neither) cannot be represented. A portion only makes sense for a food source.
+public enum DiaryEntrySource: Sendable, Equatable {
+    case food(id: UUID, portionID: UUID?)
+    case recipe(id: UUID)
+}
+
 /// A diary line. Nutrition values and `label` are frozen at write time (RM16): later edits
 /// or deletion of the linked food/recipe never change history.
 public struct DiaryEntry: Sendable, Equatable, Identifiable {
     public var id: UUID
     public var date: Date
     public var mealType: MealType
-    public var foodID: UUID?
-    public var recipeID: UUID?
+    public var source: DiaryEntrySource
     public var quantity: Double
     public var unit: String
     public var nutrition: NutritionValues
     public var label: String
-    public var portionID: UUID?
 
     public init(
         id: UUID = UUID(),
         date: Date,
         mealType: MealType,
-        foodID: UUID? = nil,
-        recipeID: UUID? = nil,
+        source: DiaryEntrySource,
         quantity: Double,
         unit: String,
         nutrition: NutritionValues,
-        label: String,
-        portionID: UUID? = nil
+        label: String
     ) {
         self.id = id
         self.date = date
         self.mealType = mealType
-        self.foodID = foodID
-        self.recipeID = recipeID
+        self.source = source
         self.quantity = quantity
         self.unit = unit
         self.nutrition = nutrition
         self.label = label
-        self.portionID = portionID
     }
 }
 
@@ -188,5 +189,82 @@ public struct ActivityEntry: Sendable, Equatable, Identifiable {
         self.durationMinutes = durationMinutes
         self.caloriesBurned = caloriesBurned
         self.notes = notes
+    }
+}
+
+public struct WeightEntry: Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var date: Date
+    public var weight: Double
+    public var notes: String?
+
+    public init(id: UUID = UUID(), date: Date, weight: Double, notes: String? = nil) {
+        self.id = id
+        self.date = date
+        self.weight = weight
+        self.notes = notes
+    }
+}
+
+public struct Badge: Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var type: BadgeType
+    public var earnedDate: Date
+    public var periodStart: Date
+    public var periodEnd: Date
+
+    public init(id: UUID = UUID(), type: BadgeType, earnedDate: Date, periodStart: Date, periodEnd: Date) {
+        self.id = id
+        self.type = type
+        self.earnedDate = earnedDate
+        self.periodStart = periodStart
+        self.periodEnd = periodEnd
+    }
+}
+
+/// The single user profile created by onboarding.
+public struct UserProfile: Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var name: String
+    public var dailyCalorieGoal: Double
+    public var proteinGoal: Double
+    public var carbGoal: Double
+    public var fatGoal: Double
+    public var startWeight: Double
+    public var currentWeight: Double
+    public var targetWeight: Double
+    public var sex: Sex
+    public var age: Int
+    public var height: Double
+    public var activityLevel: ActivityLevel
+
+    public init(
+        id: UUID = UUID(),
+        name: String,
+        dailyCalorieGoal: Double,
+        proteinGoal: Double,
+        carbGoal: Double,
+        fatGoal: Double,
+        startWeight: Double,
+        currentWeight: Double,
+        targetWeight: Double,
+        sex: Sex,
+        age: Int,
+        height: Double,
+        activityLevel: ActivityLevel
+    ) {
+        self.id = id
+        self.name = name
+        self.dailyCalorieGoal = dailyCalorieGoal
+        self.proteinGoal = proteinGoal
+        self.carbGoal = carbGoal
+        self.fatGoal = fatGoal
+        self.startWeight = startWeight
+        self.currentWeight = currentWeight
+        self.targetWeight = targetWeight
+        self.sex = sex
+        self.age = age
+        self.height = height
+        self.activityLevel = activityLevel
     }
 }

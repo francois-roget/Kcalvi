@@ -19,7 +19,8 @@ Check the relevant file before answering a spec question; do not guess.
 # Architecture
 
 - `Packages/Domain`: pure Swift (calculations, validation, badges, `Result` errors). No UIKit/SwiftUI/SwiftData imports. Tested with Swift Testing, run with `swift test`.
-- `App/`: SwiftUI views, view models, SwiftData models and repositories.
+- `Packages/Persistence`: SwiftData models (internal, never exposed), repositories returning Domain value types and throwing `DomainError`, `PersistenceStack.makeContainer`. Depends on Domain only. Schema changes need a new `VersionedSchema` plus a migration stage. Tested with `swift test` on macOS (in-memory store).
+- `App/`: SwiftUI views and view models. Views never touch SwiftData models; they use repositories (`observeSearch`/`observeEntries` streams for live lists).
 - Project file is generated: edit `project.yml`, then `xcodegen generate` (the `.xcodeproj` is not committed).
 - Run everything with `scripts/test.sh`.
 

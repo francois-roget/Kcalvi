@@ -13,6 +13,8 @@ settings:
 packages:
   Domain:
     path: Packages/Domain
+  Persistence:
+    path: Packages/Persistence
 targets:
   Kcalvi:
     type: application
@@ -20,6 +22,7 @@ targets:
     sources: [App]
     dependencies:
       - package: Domain
+      - package: Persistence
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: be.rogetconcept.kcalvi

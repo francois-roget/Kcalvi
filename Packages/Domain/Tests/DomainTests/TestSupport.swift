@@ -21,7 +21,7 @@ let rice = Food(
 )
 
 func diaryEntry(_ nutrition: NutritionValues) -> DiaryEntry {
-    DiaryEntry(date: .now, mealType: .lunch, quantity: 1, unit: "g", nutrition: nutrition, label: "x")
+    DiaryEntry(date: .now, mealType: .lunch, source: .food(id: UUID(), portionID: nil), quantity: 1, unit: "g", nutrition: nutrition, label: "x")
 }
 
 extension Result {

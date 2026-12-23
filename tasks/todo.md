@@ -12,7 +12,11 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 - [x] `scripts/test.sh`, AGENTS.md rewritten for Swift (CI workflow still to do)
 
 ## Phase 1: Domain port (calculations, validation, badges, errors) with tests: DONE, 39 Swift Testing tests pass
-## Phase 2: SwiftData models, repositories, immutable history (RM16)
+## Phase 2: SwiftData models, repositories, immutable history (RM16): DONE
+- [x] `Packages/Persistence`: 9 @Model types, SchemaV1 + migration plan, in-memory container for tests
+- [x] Repositories: Food (with portions), Recipe (with ingredients, batched calories), Diary, Profile
+- [x] Observation streams on save; RM14/RM15/RM16 covered by tests (34 tests)
+- [ ] Activity, Weight and Badge repositories: deferred to sprints 5 and 7 (models and mapping exist)
 ## Phase 3: design system + tab navigation
 ## Phase 4: parity with sprints 0-3 (onboarding, library, recipes, journal)
 ## Phase 5: sprints 4-8 natively
