@@ -1,0 +1,11 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "app.name" : {
+      "localizations" : {
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Kcalvi" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

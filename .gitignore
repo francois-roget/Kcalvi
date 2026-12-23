@@ -45,3 +45,9 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Native rewrite
+Kcalvi.xcodeproj/
+*.xcuserstate
+.build/
+xcuserdata/

@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "audit-xcode-security-settings": {
+      "commit": "6f9ff8d5ad6000491cb0f483a776b7062e41cd97",
+      "computedHash": "9e2b1fc597ccd4865f3fad4ac78ae4d5e5f9bc5dce885428cd7050b3758fd7ee",
+      "installMode": "copy",
+      "skillPath": "audit-xcode-security-settings/SKILL.md",
+      "source": "superagents-lab/xcode27-skills",
+      "sourceType": "github"
+    },
+    "device-interaction": {
+      "commit": "6f9ff8d5ad6000491cb0f483a776b7062e41cd97",
+      "computedHash": "9a5e5800659700691363b2407786cb1a79b995edf8c3fcd851e2fd79d4d37d5e",
+      "installMode": "copy",
+      "skillPath": "device-interaction/SKILL.md",
+      "source": "superagents-lab/xcode27-skills",
+      "sourceType": "github"
+    },
+    "swiftui-specialist": {
+      "commit": "6f9ff8d5ad6000491cb0f483a776b7062e41cd97",
+      "computedHash": "97eaac5ca87f107b0f8cd35719be8cb78cf1f2bbe1809d0891ac2baedb704c05",
+      "installMode": "copy",
+      "skillPath": "swiftui-specialist/SKILL.md",
+      "source": "superagents-lab/xcode27-skills",
+      "sourceType": "github"
+    },
+    "swiftui-whats-new-27": {
+      "commit": "6f9ff8d5ad6000491cb0f483a776b7062e41cd97",
+      "computedHash": "20305fefda39f7bf2071fd5fcf74f31ab3470475c476e50f46aacdf90bd52e09",
+      "installMode": "copy",
+      "skillPath": "swiftui-whats-new-27/SKILL.md",
+      "source": "superagents-lab/xcode27-skills",
+      "sourceType": "github"
+    },
+    "test-modernizer": {
+      "commit": "6f9ff8d5ad6000491cb0f483a776b7062e41cd97",
+      "computedHash": "5a19dcc5195e297637732c010f840b4eb037b41f15e198f26e0484d3fa04e7dd",
+      "installMode": "copy",
+      "skillPath": "test-modernizer/SKILL.md",
+      "source": "superagents-lab/xcode27-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
