@@ -1,7 +1,22 @@
 import SwiftUI
 
 struct RootView: View {
+    @Environment(AppEnvironment.self) private var env
+
     var body: some View {
+        Group {
+            if !env.isLoaded {
+                KColor.sand100.ignoresSafeArea()
+            } else if env.profile == nil {
+                OnboardingFlow()
+            } else {
+                tabs
+            }
+        }
+        .task { await env.observeProfile() }
+    }
+
+    private var tabs: some View {
         TabView {
             Tab("tab.today", systemImage: "sun.max.fill") { TodayView() }
             Tab("tab.journal", systemImage: "book.closed") { placeholder("tab.journal") }
@@ -22,4 +37,4 @@ struct RootView: View {
     }
 }
 
-#Preview { RootView() }
+#Preview { RootView().environment(AppEnvironment.preview()) }

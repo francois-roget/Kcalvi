@@ -2,8 +2,9 @@ import Testing
 @testable import Kcalvi
 
 struct SmokeTests {
-    @Test @MainActor func `Root view builds`() {
-        _ = RootView().body
+    @Test @MainActor func `Root view builds with an environment`() throws {
+        let env = try AppEnvironment(inMemory: true)
+        _ = RootView().environment(env)
     }
 }
 

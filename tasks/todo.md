@@ -24,5 +24,9 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 - [x] DesignSystemGallery previews
 - [ ] To verify: macro SF Symbols in the SF Symbols app; large title truncates at AX3; hero "1245" grouping hidden by -1.6 tracking
 ## Phase 4: parity with sprints 0-3 (onboarding, library, recipes, journal)
+- [x] 4a App wiring (AppEnvironment, profile gate) + onboarding (Welcome, Profile, Goal) with tests
+- [ ] 4b Library: search, food list, food form (portions, RM14), favorites, delete (RM15)
+- [ ] 4c Recipes: list, detail, form with live totals (RM03, F09)
+- [ ] 4d Journal: day strip, entries, add entry + quantity sheet (RM02, RM16), Today wired to real data
 ## Phase 5: sprints 4-8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code
