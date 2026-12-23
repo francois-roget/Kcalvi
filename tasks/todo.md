@@ -11,7 +11,7 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 - [x] Xcode project via XcodeGen (`project.yml`), String Catalog, app + test targets build and pass
 - [x] `scripts/test.sh`, AGENTS.md rewritten for Swift (CI workflow still to do)
 
-## Phase 1: Domain port (calculations, validation, badges, result types) with tests
+## Phase 1: Domain port (calculations, validation, badges, errors) with tests: DONE, 39 Swift Testing tests pass
 ## Phase 2: SwiftData models, repositories, immutable history (RM16)
 ## Phase 3: design system + tab navigation
 ## Phase 4: parity with sprints 0-3 (onboarding, library, recipes, journal)

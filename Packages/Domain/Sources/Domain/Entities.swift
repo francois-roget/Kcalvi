@@ -1,0 +1,192 @@
+import Foundation
+
+public enum Sex: String, Sendable, Codable, CaseIterable {
+    case male, female
+}
+
+public enum ActivityLevel: String, Sendable, Codable, CaseIterable {
+    case sedentary, light, active, veryActive
+}
+
+/// Calories (kcal) and macros (g). Also used for per-portion and per-recipe totals.
+public struct NutritionValues: Sendable, Equatable, Codable {
+    public var calories: Double
+    public var protein: Double
+    public var carbs: Double
+    public var fat: Double
+
+    public init(calories: Double, protein: Double, carbs: Double, fat: Double) {
+        self.calories = calories
+        self.protein = protein
+        self.carbs = carbs
+        self.fat = fat
+    }
+
+    public static let zero = NutritionValues(calories: 0, protein: 0, carbs: 0, fat: 0)
+}
+
+/// A named quick portion of a food (e.g. "1 pot" = 150 g). `quantity` is always expressed
+/// in the owning food's `referenceUnit`.
+public struct FoodPortion: Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var foodID: UUID
+    public var label: String
+    public var quantity: Double
+    public var unit: String
+    public var position: Int
+
+    public init(id: UUID = UUID(), foodID: UUID, label: String, quantity: Double, unit: String, position: Int) {
+        self.id = id
+        self.foodID = foodID
+        self.label = label
+        self.quantity = quantity
+        self.unit = unit
+        self.position = position
+    }
+}
+
+public struct Food: Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var name: String
+    public var brand: String?
+    /// Nutrition values per `referenceQuantity` of `referenceUnit`.
+    public var nutrition: NutritionValues
+    public var fiber: Double?
+    public var sugar: Double?
+    public var referenceQuantity: Double
+    public var referenceUnit: String
+    public var category: String?
+    public var barcode: String?
+    public var source: String?
+    public var isFavorite: Bool
+    public var isArchived: Bool
+    public var portions: [FoodPortion]
+
+    public init(
+        id: UUID = UUID(),
+        name: String,
+        brand: String? = nil,
+        nutrition: NutritionValues,
+        fiber: Double? = nil,
+        sugar: Double? = nil,
+        referenceQuantity: Double,
+        referenceUnit: String,
+        category: String? = nil,
+        barcode: String? = nil,
+        source: String? = nil,
+        isFavorite: Bool = false,
+        isArchived: Bool = false,
+        portions: [FoodPortion] = []
+    ) {
+        self.id = id
+        self.name = name
+        self.brand = brand
+        self.nutrition = nutrition
+        self.fiber = fiber
+        self.sugar = sugar
+        self.referenceQuantity = referenceQuantity
+        self.referenceUnit = referenceUnit
+        self.category = category
+        self.barcode = barcode
+        self.source = source
+        self.isFavorite = isFavorite
+        self.isArchived = isArchived
+        self.portions = portions
+    }
+}
+
+public struct Recipe: Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var name: String
+    public var servings: Double
+    public var notes: String?
+    public var isFavorite: Bool
+    public var isArchived: Bool
+
+    public init(id: UUID = UUID(), name: String, servings: Double, notes: String? = nil, isFavorite: Bool = false, isArchived: Bool = false) {
+        self.id = id
+        self.name = name
+        self.servings = servings
+        self.notes = notes
+        self.isFavorite = isFavorite
+        self.isArchived = isArchived
+    }
+}
+
+public struct RecipeIngredient: Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var recipeID: UUID
+    public var foodID: UUID
+    /// Already expressed in the food's reference unit (see `convertPortionToReferenceQuantity`).
+    public var quantity: Double
+    public var unit: String
+    /// The portion this ingredient was entered through, if any. May dangle if that portion
+    /// was later deleted: resolve defensively.
+    public var portionID: UUID?
+
+    public init(id: UUID = UUID(), recipeID: UUID, foodID: UUID, quantity: Double, unit: String, portionID: UUID? = nil) {
+        self.id = id
+        self.recipeID = recipeID
+        self.foodID = foodID
+        self.quantity = quantity
+        self.unit = unit
+        self.portionID = portionID
+    }
+}
+
+/// A diary line. Nutrition values and `label` are frozen at write time (RM16): later edits
+/// or deletion of the linked food/recipe never change history.
+public struct DiaryEntry: Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var date: Date
+    public var mealType: MealType
+    public var foodID: UUID?
+    public var recipeID: UUID?
+    public var quantity: Double
+    public var unit: String
+    public var nutrition: NutritionValues
+    public var label: String
+    public var portionID: UUID?
+
+    public init(
+        id: UUID = UUID(),
+        date: Date,
+        mealType: MealType,
+        foodID: UUID? = nil,
+        recipeID: UUID? = nil,
+        quantity: Double,
+        unit: String,
+        nutrition: NutritionValues,
+        label: String,
+        portionID: UUID? = nil
+    ) {
+        self.id = id
+        self.date = date
+        self.mealType = mealType
+        self.foodID = foodID
+        self.recipeID = recipeID
+        self.quantity = quantity
+        self.unit = unit
+        self.nutrition = nutrition
+        self.label = label
+        self.portionID = portionID
+    }
+}
+
+public struct ActivityEntry: Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var date: Date
+    public var name: String
+    public var durationMinutes: Double
+    public var caloriesBurned: Double
+    public var notes: String?
+
+    public init(id: UUID = UUID(), date: Date, name: String, durationMinutes: Double, caloriesBurned: Double, notes: String? = nil) {
+        self.id = id
+        self.date = date
+        self.name = name
+        self.durationMinutes = durationMinutes
+        self.caloriesBurned = caloriesBurned
+        self.notes = notes
+    }
+}
