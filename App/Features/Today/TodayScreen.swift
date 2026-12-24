@@ -8,6 +8,7 @@ struct TodayScreen: View {
     @State private var weekTotals: [DayTotal] = []
     @State private var addRequest: AddRequest?
     @State private var activities: [ActivityEntry] = []
+    @State private var streakDays = 0
     #if DEBUG
     // Debug launch arguments `-show-activity` and `-show-weight` open the sheets for screenshots.
     @State private var showActivityForm = ProcessInfo.processInfo.arguments.contains("-show-activity")
@@ -26,7 +27,7 @@ struct TodayScreen: View {
         Group {
             if let profile = env.profile {
                 TodayView(
-                    snapshot: TodaySnapshot(profile: profile, date: Date(), entries: entries, weekTotals: weekTotals, activities: activities),
+                    snapshot: TodaySnapshot(profile: profile, date: Date(), entries: entries, weekTotals: weekTotals, activities: activities, streakDays: streakDays),
                     resume: entries.isEmpty ? QuickResumeCard(
                         canCopy: yesterdayHasEntries,
                         onCopy: copyYesterday,
@@ -43,6 +44,7 @@ struct TodayScreen: View {
         .task {
             for await result in env.diary.observeEntries(on: Date()) {
                 entries = result
+                streakDays = env.currentStreak().current
                 yesterdayHasEntries = !((try? env.diary.entries(on: env.dayBefore(Date()))) ?? []).isEmpty
                 refreshWeek()
             }

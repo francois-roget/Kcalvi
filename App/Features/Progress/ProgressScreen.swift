@@ -14,6 +14,7 @@ struct ProgressScreen: View {
     @State private var weightModel: WeightFormModel?
     /// The last five weeks, oldest first; the last one is the current week.
     @State private var weeks: [WeeklyStats] = []
+    @State private var badges: [Badge] = []
     @State private var toast: LocalizedStringKey?
 
     private var inRange: [WeightEntry] {
@@ -33,6 +34,7 @@ struct ProgressScreen: View {
                     if let profile = env.profile { hero(profile) }
                     weekStats
                     weeksChart
+                    badgesSection
                     if !weighings.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("weight.last")
@@ -53,6 +55,9 @@ struct ProgressScreen: View {
             .navigationTitle("tab.progress")
             .task {
                 for await result in env.weights.observeAll() { weighings = result }
+            }
+            .task {
+                for await result in env.badges.observeAll() { badges = result }
             }
             .task {
                 // Any save re-emits: the figures follow edits made elsewhere.
@@ -98,6 +103,50 @@ struct ProgressScreen: View {
             value.font(KFont.tileValue).foregroundStyle(KColor.textPrimary).minimumScaleFactor(0.7).lineLimit(1)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// The latest three badges, with a way into the full list.
+    private var badgesSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("badges.title")
+                    .font(KFont.overline).textCase(.uppercase).tracking(1.2).foregroundStyle(KColor.textSecondary)
+                Spacer()
+                NavigationLink("badges.see_all") { BadgesScreen() }
+                    .font(KFont.action).foregroundStyle(KColor.azure600)
+            }
+            if badges.isEmpty {
+                KCard(tone: .muted) {
+                    Text("badges.none").font(KFont.caption).foregroundStyle(KColor.textSecondary)
+                }
+            } else {
+                HStack(spacing: KSpace.tileGap) {
+                    ForEach(recentTypes, id: \.self) { type in
+                        VStack(spacing: 6) {
+                            Image(systemName: type.symbol)
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundStyle(type.tint)
+                                .frame(width: 40, height: 40)
+                                .background(type.tintBackground, in: .kRounded(KRadius.md))
+                                .accessibilityHidden(true)
+                            Text(type.title).font(KFont.micro).foregroundStyle(KColor.textPrimary)
+                                .multilineTextAlignment(.center).lineLimit(2)
+                        }
+                        .padding(.vertical, 12).padding(.horizontal, 6)
+                        .frame(maxWidth: .infinity)
+                        .background(KColor.card, in: .kRounded(KRadius.xl))
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            }
+        }
+    }
+
+    /// Up to three distinct types, most recently earned first.
+    private var recentTypes: [BadgeType] {
+        var seen: [BadgeType] = []
+        for badge in badges where !seen.contains(badge.type) { seen.append(badge.type) }
+        return Array(seen.prefix(3))
     }
 
     @ViewBuilder private var weeksChart: some View {

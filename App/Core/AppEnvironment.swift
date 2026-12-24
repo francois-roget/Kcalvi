@@ -13,9 +13,12 @@ final class AppEnvironment {
     let activities: any ActivityRepository
     let weights: any WeightRepository
     let profiles: any ProfileRepository
+    let badges: any BadgeRepository
 
     private(set) var profile: UserProfile?
     private(set) var isLoaded = false
+    /// Badges added by the latest write; the root view turns them into a toast.
+    private(set) var lastEarned: [Badge] = []
 
     @ObservationIgnored private let container: ModelContainer
 
@@ -24,10 +27,40 @@ final class AppEnvironment {
         let context = container.mainContext
         foods = LocalFoodRepository(context: context)
         recipes = LocalRecipeRepository(context: context)
-        diary = LocalDiaryRepository(context: context)
-        activities = LocalActivityRepository(context: context)
+        let diaryRepository = LocalDiaryRepository(context: context)
+        let activityRepository = LocalActivityRepository(context: context)
+        diary = diaryRepository
+        activities = activityRepository
         weights = LocalWeightRepository(context: context)
         profiles = LocalProfileRepository(context: context)
+        badges = LocalBadgeRepository(context: context)
+        // Badges follow the data (technical specs 8.3): every diary or activity write refreshes
+        // the weeks it touched, from this single place.
+        diaryRepository.onDaysChanged = { [weak self] in self?.reconcileBadges(for: $0) }
+        activityRepository.onDaysChanged = { [weak self] in self?.reconcileBadges(for: $0) }
+    }
+
+    /// Recomputes the badges of the weeks containing `days`, and remembers the new ones.
+    func reconcileBadges(for days: Set<Date>) {
+        guard let goal = (try? profiles.current())?.dailyCalorieGoal else { return }
+        var added: [Badge] = []
+        for weekStart in Set(days.map { weekBoundaries(containing: $0).start }) {
+            if let new = try? badges.reconcile(weekContaining: weekStart, dailyGoal: goal, today: Date()) { added += new }
+        }
+        if !added.isEmpty { lastEarned = added }
+    }
+
+    /// At launch: the week that just ended may have earned its weekly badges.
+    func reconcileRecentBadges() {
+        let now = Date()
+        reconcileBadges(for: [now, Calendar.current.date(byAdding: .day, value: -7, to: now) ?? now])
+    }
+
+    /// F23: consecutive days with something encoded.
+    func currentStreak() -> Streak {
+        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date()
+        let days = (try? diary.daysWithEntries(from: .distantPast, to: tomorrow)) ?? []
+        return calculateStreak(loggedDays: days, today: Date())
     }
 
     /// Follows the profile for the lifetime of the calling task.

@@ -51,5 +51,12 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 - [x] Today card wired on net calories, opens `WeeklyBudgetView` (2o)
 - [x] Progress: current-week stats (F30) and 5-week "calories vs goal" bar chart
 - [x] Day in progress excluded from averages and gap once a day is complete
-## Phase 5: sprints 7-8 natively
+## Sprint 7: badges, streaks, encouragement (F21-F24, RM13): DONE
+- [x] Domain: 4 new badges (spot on, journal complete, active day, perfect week), week evaluation, streak, encouragement + tests
+- [x] Persistence: `BadgeRepository.reconcile` (add earned, revoke lost), write hooks on diary and activity repos + tests
+- [x] AppEnvironment: wire hooks, reconcile on launch, new-badge toast, streak
+- [x] Today: streak pill + encouragement banner; Journal: day banner
+- [x] Badges screen (2p) + badges section on Progress
+- [x] Tests, screenshots, commit
+## Phase 5: sprints 8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code

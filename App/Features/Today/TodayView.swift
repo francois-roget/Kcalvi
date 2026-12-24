@@ -21,6 +21,7 @@ struct TodayView: View {
                         consumed: snapshot.consumed, goal: snapshot.goal,
                         burned: snapshot.burned, remaining: snapshot.remaining
                     )
+                    if let message = snapshot.encouragement { EncouragementBanner(message: message) }
                     macros
                     mealsSection
                     activitySection

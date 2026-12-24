@@ -1,8 +1,10 @@
+import Domain
 import SwiftUI
 
 struct RootView: View {
     @Environment(AppEnvironment.self) private var env
     @State private var selection = RootView.initialTab
+    @State private var badgeToast: LocalizedStringKey?
 
     var body: some View {
         Group {
@@ -15,6 +17,16 @@ struct RootView: View {
             }
         }
         .task { await env.observeProfile() }
+        .task(id: env.isLoaded) { if env.isLoaded { env.reconcileRecentBadges() } }
+        .onChange(of: env.lastEarned.map(\.id)) { announce(env.lastEarned) }
+        .kToast($badgeToast)
+    }
+
+    /// A short celebration when a write earned something new.
+    private func announce(_ earned: [Badge]) {
+        guard let first = earned.first else { return }
+        let title = String(localized: first.type.title)
+        badgeToast = earned.count == 1 ? LocalizedStringKey("badge.new \(title)") : LocalizedStringKey("badge.new.many \(earned.count)")
     }
 
     /// Debug launch argument `-initial-tab N` opens tab N (for screenshots).
@@ -40,9 +52,11 @@ struct RootView: View {
 
     @ViewBuilder private var todayTab: some View {
         #if DEBUG
-        // `-show-budget` opens the weekly budget screen directly (for screenshots).
+        // `-show-budget` / `-show-badges` open those screens directly (for screenshots).
         if ProcessInfo.processInfo.arguments.contains("-show-budget") {
             NavigationStack { WeeklyBudgetView() }
+        } else if ProcessInfo.processInfo.arguments.contains("-show-badges") {
+            NavigationStack { BadgesScreen() }
         } else {
             TodayScreen()
         }

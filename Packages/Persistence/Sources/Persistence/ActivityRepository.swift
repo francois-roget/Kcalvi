@@ -20,6 +20,8 @@ public protocol ActivityRepository {
 public final class LocalActivityRepository: ActivityRepository {
     private let context: ModelContext
     private let calendar: Calendar
+    /// Called after a successful write with the days it touched (start of day).
+    public var onDaysChanged: (@MainActor (Set<Date>) -> Void)?
 
     public init(context: ModelContext, calendar: Calendar = .current) {
         self.context = context
@@ -62,24 +64,30 @@ public final class LocalActivityRepository: ActivityRepository {
         let created = ActivityEntryModel(stored)
         context.insert(created)
         try context.saveOrRollback()
+        onDaysChanged?([stored.date])
         return created.toDomain()
     }
 
     public func update(_ entry: ActivityEntry) throws(DomainError) -> ActivityEntry {
         try validate(entry)
         let record = try model(entry.id)
+        let previousDay = record.date
         record.date = calendar.startOfDay(for: entry.date)
         record.name = entry.name
         record.durationMinutes = entry.durationMinutes
         record.caloriesBurned = entry.caloriesBurned
         record.notes = entry.notes
         try context.saveOrRollback()
+        onDaysChanged?([previousDay, record.date])
         return record.toDomain()
     }
 
     public func delete(_ id: UUID) throws(DomainError) {
-        context.delete(try model(id))
+        let row = try model(id)
+        let day = row.date
+        context.delete(row)
         try context.saveOrRollback()
+        onDaysChanged?([day])
     }
 
     private func model(_ id: UUID) throws(DomainError) -> ActivityEntryModel {

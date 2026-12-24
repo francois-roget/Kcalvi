@@ -31,6 +31,7 @@ struct TodaySnapshot {
     var weekConsumed: Int
     /// Today's activities (RM05), shown under the meals.
     var activities: [ActivityEntry] = []
+    var encouragement: Encouragement?
 
     var remaining: Int { goal - consumed + burned }
 
@@ -55,7 +56,7 @@ struct TodaySnapshot {
     /// current week, Monday first (RM12).
     init(
         profile: UserProfile, date: Date, entries: [DiaryEntry], weekTotals: [DayTotal],
-        activities: [ActivityEntry] = []
+        activities: [ActivityEntry] = [], streakDays: Int = 0
     ) {
         let summary = DaySummary(entries: entries, goal: profile.dailyCalorieGoal, burned: calculateBurnedCalories(activities))
         let nutrition = summary.consumed
@@ -65,7 +66,7 @@ struct TodaySnapshot {
             return Int(weekTotals[index].net.rounded())
         }
         self.init(
-            firstName: profile.name, date: date, streakDays: 0,
+            firstName: profile.name, date: date, streakDays: streakDays,
             consumed: Int(nutrition.calories.rounded()), goal: Int(profile.dailyCalorieGoal), burned: Int(summary.burned.rounded()),
             macros: [
                 Macro(kind: .protein, value: nutrition.protein, goal: profile.proteinGoal),
@@ -83,6 +84,11 @@ struct TodaySnapshot {
             weekConsumed: Int(calculateWeeklyNetConsumption(dailyNets: weekTotals.map(\.net)).rounded())
         )
         self.activities = activities
+        if weekTotals.count == 7 {
+            let today = DayTotal(date: Calendar.current.startOfDay(for: date), consumed: summary.consumed, burned: summary.burned)
+            let week = WeeklyStats(days: weekTotals, dailyGoal: profile.dailyCalorieGoal)
+            encouragement = Domain.encouragement(day: today, dailyGoal: profile.dailyCalorieGoal, week: week)
+        }
     }
 
     static var sample: TodaySnapshot {

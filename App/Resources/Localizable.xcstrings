@@ -2,6 +2,8 @@
   "sourceLanguage": "fr",
   "strings": {
     "": {},
+    "·": {},
+    "→": {},
     "×%@": {},
     "−%@": {},
     "0": {},
@@ -155,6 +157,56 @@
         }
       }
     },
+    "activity.added": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activité ajoutée"
+          }
+        }
+      }
+    },
+    "activity.calories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories brûlées"
+          }
+        }
+      }
+    },
+    "activity.cycling": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vélo"
+          }
+        }
+      }
+    },
+    "activity.disclaimer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimation approximative : elle dépend de ton poids et de ton effort. Ajuste les calories si tu connais la valeur réelle."
+          }
+        }
+      }
+    },
+    "activity.duration": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée"
+          }
+        }
+      }
+    },
     "activity.light": {
       "localizations": {
         "fr": {
@@ -171,6 +223,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 à 3 séances par semaine"
+          }
+        }
+      }
+    },
+    "activity.minutes %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "activity.name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom de l'activité"
+          }
+        }
+      }
+    },
+    "activity.name.placeholder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yoga, tennis..."
+          }
+        }
+      }
+    },
+    "activity.other": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autre"
+          }
+        }
+      }
+    },
+    "activity.rate %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kcal par minute"
+          }
+        }
+      }
+    },
+    "activity.removed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activité retirée"
+          }
+        }
+      }
+    },
+    "activity.running": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Course"
           }
         }
       }
@@ -195,6 +317,36 @@
         }
       }
     },
+    "activity.strength": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musculation"
+          }
+        }
+      }
+    },
+    "activity.swimming": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Natation"
+          }
+        }
+      }
+    },
+    "activity.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activité"
+          }
+        }
+      }
+    },
     "activity.very_active": {
       "localizations": {
         "fr": {
@@ -211,6 +363,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "6 à 7 séances par semaine"
+          }
+        }
+      }
+    },
+    "activity.walking": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marche"
           }
         }
       }
@@ -308,12 +470,102 @@
       }
     },
     "Banane retirée": {},
+    "budget.available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal disponibles"
+          }
+        }
+      }
+    },
+    "budget.day.current": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en cours"
+          }
+        }
+      }
+    },
+    "budget.day.none": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non renseigné"
+          }
+        }
+      }
+    },
+    "budget.day.upcoming": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "à venir"
+          }
+        }
+      }
+    },
+    "budget.gap": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écart cumulé"
+          }
+        }
+      }
+    },
+    "budget.info": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton budget de la semaine est ton objectif quotidien multiplié par 7. Un jour plus chargé se rattrape les jours suivants, et les calories brûlées sont déduites."
+          }
+        }
+      }
+    },
+    "budget.over %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kcal au-dessus du budget"
+          }
+        }
+      }
+    },
+    "budget.per_day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste par jour"
+          }
+        }
+      }
+    },
     "budget.remaining %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Il te reste %@ kcal"
+          }
+        }
+      }
+    },
+    "budget.screen.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget de la semaine"
           }
         }
       }
@@ -334,6 +586,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ / %2$@ kcal"
+          }
+        }
+      }
+    },
+    "budget.week %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine %lld"
           }
         }
       }
@@ -1459,6 +1721,169 @@
         }
       }
     },
+    "progress.average": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne / jour"
+          }
+        }
+      }
+    },
+    "progress.bars.a11y": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories moyennes par jour, par semaine"
+          }
+        }
+      }
+    },
+    "progress.bars.goal": {},
+    "progress.bars.kcal": {},
+    "progress.bars.subtitle": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne par jour sur 5 semaines"
+          }
+        }
+      }
+    },
+    "progress.bars.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories vs objectif"
+          }
+        }
+      }
+    },
+    "progress.bars.week": {},
+    "progress.delta %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kg depuis le départ"
+          }
+        }
+      }
+    },
+    "progress.gap": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écart à l'objectif"
+          }
+        }
+      }
+    },
+    "progress.nodata": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien d'encodé cette semaine."
+          }
+        }
+      }
+    },
+    "progress.protein": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protéines / jour"
+          }
+        }
+      }
+    },
+    "progress.range": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Période"
+          }
+        }
+      }
+    },
+    "progress.range.30": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 jours"
+          }
+        }
+      }
+    },
+    "progress.range.90": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 jours"
+          }
+        }
+      }
+    },
+    "progress.target %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cible %@ kg"
+          }
+        }
+      }
+    },
+    "progress.today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd'hui"
+          }
+        }
+      }
+    },
+    "progress.total": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        }
+      }
+    },
+    "progress.week": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette semaine"
+          }
+        }
+      }
+    },
+    "progress.weight": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids"
+          }
+        }
+      }
+    },
     "quantity.add %@": {
       "localizations": {
         "fr": {
@@ -1821,12 +2246,74 @@
         }
       }
     },
-    "today.streak %lld": {
+    "today.activity.empty": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld jours"
+            "value": "Rien encore"
+          }
+        }
+      }
+    },
+    "today.activity.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activité"
+          }
+        }
+      }
+    },
+    "today.add.activity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une activité"
+          }
+        }
+      }
+    },
+    "today.add.meal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un repas"
+          }
+        }
+      }
+    },
+    "today.add.weight": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer une pesée"
+          }
+        }
+      }
+    },
+    "today.streak %lld": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jours"
+                }
+              }
+            }
           }
         }
       }
@@ -1882,6 +2369,16 @@
         }
       }
     },
+    "unit.min": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min"
+          }
+        }
+      }
+    },
     "unit.years": {
       "localizations": {
         "fr": {
@@ -1893,7 +2390,190 @@
       }
     },
     "Valeur négative refusée": {},
+    "value.g %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ g"
+          }
+        }
+      }
+    },
+    "value.kcal %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kcal"
+          }
+        }
+      }
+    },
     "Voir tout": {},
+    "weight.change": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Évolution"
+          }
+        }
+      }
+    },
+    "weight.chart.a11y %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courbe de poids, %lld pesées"
+          }
+        }
+      }
+    },
+    "weight.chart.date": {},
+    "weight.chart.empty": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute une pesée pour voir ta courbe."
+          }
+        }
+      }
+    },
+    "weight.chart.kg": {},
+    "weight.chart.target": {},
+    "weight.current": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actuel"
+          }
+        }
+      }
+    },
+    "weight.date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date de la pesée"
+          }
+        }
+      }
+    },
+    "weight.delta %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kg depuis la dernière pesée"
+          }
+        }
+      }
+    },
+    "weight.empty.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre ta première pesée pour suivre ton évolution."
+          }
+        }
+      }
+    },
+    "weight.empty.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune pesée"
+          }
+        }
+      }
+    },
+    "weight.history": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique"
+          }
+        }
+      }
+    },
+    "weight.history.footnote": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche une ligne pour la supprimer."
+          }
+        }
+      }
+    },
+    "weight.last": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernières pesées"
+          }
+        }
+      }
+    },
+    "weight.record": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer une pesée"
+          }
+        }
+      }
+    },
+    "weight.save": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer la pesée"
+          }
+        }
+      }
+    },
+    "weight.saved": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesée enregistrée"
+          }
+        }
+      }
+    },
+    "weight.start": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Départ"
+          }
+        }
+      }
+    },
+    "weight.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesée"
+          }
+        }
+      }
+    },
     "welcome.point1": {
       "localizations": {
         "fr": {
@@ -1954,662 +2634,294 @@
         }
       }
     },
-    "activity.walking": {
+    "badge.daily_goal.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Marche"
+            "value": "Dans la cible"
           }
         }
       }
     },
-    "activity.running": {
+    "badge.daily_goal.detail": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Course"
+            "value": "Termine la journée entre 90 % et 100 % de ton objectif."
           }
         }
       }
     },
-    "activity.cycling": {
+    "badge.spot_on.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vélo"
+            "value": "Pile dans le mille"
           }
         }
       }
     },
-    "activity.swimming": {
+    "badge.spot_on.detail": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Natation"
+            "value": "Entre 98 % et 100 % de ton objectif."
           }
         }
       }
     },
-    "activity.strength": {
+    "badge.journal.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Musculation"
+            "value": "Journal complet"
           }
         }
       }
     },
-    "activity.other": {
+    "badge.journal.detail": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Autre"
+            "value": "Les quatre repas sont encodés dans la journée."
           }
         }
       }
     },
-    "activity.title": {
+    "badge.active.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activité"
+            "value": "Journée active"
           }
         }
       }
     },
-    "activity.name": {
+    "badge.active.detail": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nom de l'activité"
+            "value": "Une activité enregistrée et l'objectif respecté."
           }
         }
       }
     },
-    "activity.name.placeholder": {
+    "badge.weekly.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yoga, tennis..."
+            "value": "Semaine maîtrisée"
           }
         }
       }
     },
-    "activity.duration": {
+    "badge.weekly.detail": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durée"
+            "value": "Calories nettes de la semaine entre 90 % et 100 % du budget."
           }
         }
       }
     },
-    "activity.calories": {
+    "badge.perfect.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calories brûlées"
+            "value": "Perfect Week"
           }
         }
       }
     },
-    "activity.minutes %lld": {
+    "badge.perfect.detail": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld min"
+            "value": "Objectif respecté les 7 jours de la semaine."
           }
         }
       }
     },
-    "activity.rate %@": {
+    "badges.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kcal par minute"
+            "value": "Badges"
           }
         }
       }
     },
-    "activity.disclaimer": {
+    "badges.see_all": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estimation approximative : elle dépend de ton poids et de ton effort. Ajuste les calories si tu connais la valeur réelle."
+            "value": "Tout voir"
           }
         }
       }
     },
-    "activity.added": {
+    "badges.none": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activité ajoutée"
+            "value": "Aucun badge pour l'instant. Encode ta journée pour commencer."
           }
         }
       }
     },
-    "activity.removed": {
+    "badges.earned": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activité retirée"
+            "value": "Obtenus"
           }
         }
       }
     },
-    "unit.min": {
+    "badges.locked": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "min"
+            "value": "À débloquer"
           }
         }
       }
     },
-    "today.add.meal": {
+    "badges.streak": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter un repas"
+            "value": "Série en cours"
           }
         }
       }
     },
-    "today.add.activity": {
+    "badges.record": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter une activité"
+            "value": "Record"
           }
         }
       }
     },
-    "today.add.weight": {
+    "badges.count %lld": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrer une pesée"
+            "value": "×%lld"
           }
         }
       }
     },
-    "today.activity.title": {
+    "badges.footnote": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activité"
+            "value": "Les badges récompensent la régularité, pas la restriction : manger très en dessous de ton objectif n'en rapporte jamais. La série compte les jours où tu as encodé quelque chose."
           }
         }
       }
     },
-    "today.activity.empty": {
+    "badge.new %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rien encore"
+            "value": "Nouveau badge : %@"
           }
         }
       }
     },
-    "weight.title": {
+    "badge.new.many %lld": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesée"
+            "value": "%lld nouveaux badges"
           }
         }
       }
     },
-    "weight.date": {
+    "encourage.in_target.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date de la pesée"
+            "value": "Belle journée"
           }
         }
       }
     },
-    "weight.history": {
+    "encourage.in_target.body": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Historique"
+            "value": "Tu termines dans ta cible."
           }
         }
       }
     },
-    "weight.save": {
+    "encourage.above.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrer la pesée"
+            "value": "Une journée plus élevée ne définit pas ta semaine."
           }
         }
       }
     },
-    "weight.record": {
+    "encourage.above.body %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrer une pesée"
+            "value": "Il te reste %@ kcal dans ton budget hebdomadaire."
           }
         }
       }
     },
-    "weight.saved": {
+    "badges.days %lld": {
       "localizations": {
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pesée enregistrée"
-          }
-        }
-      }
-    },
-    "weight.delta %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kg depuis la dernière pesée"
-          }
-        }
-      }
-    },
-    "weight.last": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dernières pesées"
-          }
-        }
-      }
-    },
-    "weight.chart.empty": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajoute une pesée pour voir ta courbe."
-          }
-        }
-      }
-    },
-    "weight.chart.a11y %lld": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Courbe de poids, %lld pesées"
-          }
-        }
-      }
-    },
-    "weight.empty.title": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune pesée"
-          }
-        }
-      }
-    },
-    "weight.empty.message": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistre ta première pesée pour suivre ton évolution."
-          }
-        }
-      }
-    },
-    "weight.history.footnote": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touche une ligne pour la supprimer."
-          }
-        }
-      }
-    },
-    "weight.start": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Départ"
-          }
-        }
-      }
-    },
-    "weight.current": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actuel"
-          }
-        }
-      }
-    },
-    "weight.change": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Évolution"
-          }
-        }
-      }
-    },
-    "progress.range": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Période"
-          }
-        }
-      }
-    },
-    "progress.range.30": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "30 jours"
-          }
-        }
-      }
-    },
-    "progress.range.90": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "90 jours"
-          }
-        }
-      }
-    },
-    "progress.weight": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poids"
-          }
-        }
-      }
-    },
-    "progress.delta %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kg depuis le départ"
-          }
-        }
-      }
-    },
-    "progress.target %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cible %@ kg"
-          }
-        }
-      }
-    },
-    "progress.today": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aujourd'hui"
-          }
-        }
-      }
-    },
-    "budget.screen.title": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Budget de la semaine"
-          }
-        }
-      }
-    },
-    "budget.week %lld": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Semaine %lld"
-          }
-        }
-      }
-    },
-    "budget.available": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "kcal disponibles"
-          }
-        }
-      }
-    },
-    "budget.over %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kcal au-dessus du budget"
-          }
-        }
-      }
-    },
-    "budget.day.current": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "en cours"
-          }
-        }
-      }
-    },
-    "budget.day.upcoming": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "à venir"
-          }
-        }
-      }
-    },
-    "budget.day.none": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "non renseigné"
-          }
-        }
-      }
-    },
-    "budget.per_day": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reste par jour"
-          }
-        }
-      }
-    },
-    "budget.gap": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Écart cumulé"
-          }
-        }
-      }
-    },
-    "value.kcal %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kcal"
-          }
-        }
-      }
-    },
-    "value.g %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ g"
-          }
-        }
-      }
-    },
-    "budget.info": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ton budget de la semaine est ton objectif quotidien multiplié par 7. Un jour plus chargé se rattrape les jours suivants, et les calories brûlées sont déduites."
-          }
-        }
-      }
-    },
-    "progress.week": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette semaine"
-          }
-        }
-      }
-    },
-    "progress.average": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moyenne / jour"
-          }
-        }
-      }
-    },
-    "progress.total": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total"
-          }
-        }
-      }
-    },
-    "progress.gap": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Écart à l'objectif"
-          }
-        }
-      }
-    },
-    "progress.protein": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Protéines / jour"
-          }
-        }
-      }
-    },
-    "progress.nodata": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rien d'encodé cette semaine."
-          }
-        }
-      }
-    },
-    "progress.bars.title": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calories vs objectif"
-          }
-        }
-      }
-    },
-    "progress.bars.subtitle": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moyenne par jour sur 5 semaines"
-          }
-        }
-      }
-    },
-    "progress.bars.a11y": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calories moyennes par jour, par semaine"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jours"
+                }
+              }
+            }
           }
         }
       }

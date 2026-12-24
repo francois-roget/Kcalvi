@@ -6,6 +6,7 @@ struct JournalView: View {
     @State private var selectedDate = Date()
     @State private var entries: [DiaryEntry] = []
     @State private var activities: [ActivityEntry] = []
+    @State private var message: Encouragement?
     /// Per day of the strip: nil = nothing logged, otherwise whether net calories exceed the goal.
     @State private var weekOver: [Date: Bool] = [:]
     #if DEBUG
@@ -43,6 +44,7 @@ struct JournalView: View {
                     weekNavigation
                     dayStrip
                     hero
+                    if let message { EncouragementBanner(message: message) }
                     if entries.isEmpty {
                         KEmptyState(symbol: "book.closed", title: "journal.empty.title", message: "journal.empty.message")
                         QuickResumeCard(
@@ -235,6 +237,10 @@ struct JournalView: View {
             )
         }
         weekOver = status
+        if let week = env.weeklyStats(containing: selectedDate) {
+            let day = DayTotal(date: calendar.startOfDay(for: selectedDate), consumed: summary.consumed, burned: summary.burned)
+            message = encouragement(day: day, dailyGoal: goal, week: week)
+        }
     }
 
     private func moveWeek(_ weeks: Int) {

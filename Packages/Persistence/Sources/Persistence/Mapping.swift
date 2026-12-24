@@ -152,3 +152,11 @@ extension WeightEntryModel {
         WeightEntry(id: id, date: date, weight: weight, notes: notes)
     }
 }
+
+extension BadgeModel {
+    /// Nil for a type this version does not know (a badge written by a newer one).
+    func toDomain() -> Badge? {
+        guard let type = BadgeType(rawValue: typeRaw) else { return nil }
+        return Badge(id: id, type: type, earnedDate: earnedDate, periodStart: periodStart, periodEnd: periodEnd)
+    }
+}

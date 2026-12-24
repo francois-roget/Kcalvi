@@ -27,6 +27,9 @@ public protocol DiaryRepository {
 public final class LocalDiaryRepository: DiaryRepository {
     private let context: ModelContext
     private let calendar: Calendar
+    /// Called after a successful write with the days it touched (start of day), so derived data
+    /// such as badges can be refreshed from one place instead of at every call site.
+    public var onDaysChanged: (@MainActor (Set<Date>) -> Void)?
 
     public init(context: ModelContext, calendar: Calendar = .current) {
         self.context = context
@@ -98,12 +101,14 @@ public final class LocalDiaryRepository: DiaryRepository {
         let created = DiaryEntryModel(entry, date: calendar.startOfDay(for: entry.date))
         context.insert(created)
         try context.saveOrRollback()
+        onDaysChanged?([created.date])
         return created.toDomain()
     }
 
     public func update(_ entry: DiaryEntry) throws(DomainError) -> DiaryEntry {
         try validate(entry)
         let record = try model(entry.id)
+        let previousDay = record.date
         record.date = calendar.startOfDay(for: entry.date)  // an entry may move to another day
         record.mealTypeRaw = entry.mealType.rawValue
         record.apply(source: entry.source)
@@ -116,12 +121,16 @@ public final class LocalDiaryRepository: DiaryRepository {
         record.label = entry.label
         record.updatedAt = .now
         try context.saveOrRollback()
+        onDaysChanged?([previousDay, record.date])
         return record.toDomain()
     }
 
     public func delete(_ id: UUID) throws(DomainError) {
-        context.delete(try model(id))
+        let row = try model(id)
+        let day = row.date
+        context.delete(row)
         try context.saveOrRollback()
+        onDaysChanged?([day])
     }
 
     private func model(_ id: UUID) throws(DomainError) -> DiaryEntryModel {
