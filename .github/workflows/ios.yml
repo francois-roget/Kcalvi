@@ -1,0 +1,82 @@
+name: iOS
+
+# Native app (SwiftUI + SwiftData). The Expo workflow in ci.yml is removed at the final swap.
+on:
+  push:
+    branches: [master, to-native-swift]
+    paths: &native-paths
+      - "App/**"
+      - "AppTests/**"
+      - "AppUITests/**"
+      - "Packages/**"
+      - "project.yml"
+      - "scripts/**"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    branches: [master]
+    paths: *native-paths
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    name: Domain and Persistence tests
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: ./scripts/ci-select-xcode.sh
+      - name: Domain
+        run: swift test
+        working-directory: Packages/Domain
+      - name: Persistence
+        run: swift test
+        working-directory: Packages/Persistence
+
+  app:
+    name: App unit tests, UI flows and Release build
+    needs: packages
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: ./scripts/ci-select-xcode.sh
+      - name: Install XcodeGen
+        run: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - name: Pick an iPhone simulator
+        run: |
+          # First available iPhone: the exact model does not matter for these tests.
+          name=$(xcrun simctl list devices available | sed -nE 's/^ +(iPhone [^()]+) \([0-9A-F-]{36}\).*/\1/p' | head -1)
+          [ -n "$name" ] || { echo "::error::No iPhone simulator is installed on this runner"; exit 1; }
+          echo "Using simulator: $name"
+          echo "SIM_DEVICE=$name" >> "$GITHUB_ENV"
+      - name: Unit tests and UI flows
+        run: ./scripts/test.sh
+        env:
+          RESULT_BUNDLE: ${{ runner.temp }}/Kcalvi.xcresult
+      - name: Upload the result bundle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kcalvi.xcresult
+          path: ${{ runner.temp }}/Kcalvi.xcresult
+          retention-days: 7
+      # Debug-only code (previews, launch arguments) must not break or leak into Release.
+      - name: Release build
+        run: |
+          xcodebuild build -project Kcalvi.xcodeproj -scheme Kcalvi -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -quiet
+      - name: No debug launch arguments in the Release binary
+        run: |
+          binary=$(find ~/Library/Developer/Xcode/DerivedData -path '*Release-iphonesimulator/Kcalvi.app/Kcalvi' | head -1)
+          [ -n "$binary" ] || { echo "::error::Release binary not found"; exit 1; }
+          if strings -a "$binary" | grep -E '^-(reset-data|seed-sample-data|seed-no-today)$|seedSampleData'; then
+            echo "::error::Debug-only strings found in the Release binary"; exit 1
+          fi

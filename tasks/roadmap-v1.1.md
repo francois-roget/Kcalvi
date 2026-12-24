@@ -19,14 +19,14 @@ Dernière mise à jour : 24 décembre 2026.
 | Scanner de code-barres | Création d'un aliment à partir d'un code-barres. | L |
 | Open Food Facts | Recherche d'aliments en ligne : premier usage du réseau, à reprendre dans l'audit de sécurité et la fiche de confidentialité. | L |
 | Apple Santé | Lecture du poids et des activités. | L |
-| iCloud | Synchronisation entre appareils (SwiftData avec CloudKit : le schéma doit alors être compatible). | L |
+| ~~iCloud~~ | Écarté le 24 décembre 2026 : on reste sur SQLite local. Estimation faite (6 à 9 jours, risques : purge locale à la déconnexion iCloud, schéma de production figé, doublons de profil) ; à rouvrir seulement si un second appareil devient un besoin. | (L) |
 | Export CSV et PDF | En plus du JSON. | M |
 
 ## C. Fonctions du design ou des specs non faites
 
 | Point | Origine | Taille |
 |-------|---------|--------|
-| **Retrouver et restaurer un aliment archivé** | RM15 : « Archiver » existe, mais aucun écran ne liste les aliments archivés : ils disparaissent sans retour possible. À traiter en priorité. | S |
+| **Retrouver et restaurer un aliment archivé** | RM15 : « Archiver » existe, mais aucun écran ne liste les aliments archivés : ils disparaissent sans retour possible. Reporté en V1.1 par le propriétaire (24 décembre 2026) ; à traiter en premier. | S |
 | Modifier une activité | Aujourd'hui on peut seulement la supprimer et la recréer. | S |
 | Modifier ou supprimer une entrée depuis Aujourd'hui | Possible seulement dans Journal. | S |
 | Recettes : champ « Poids total » | Design et specs des recettes. | S |
@@ -38,7 +38,7 @@ Dernière mise à jour : 24 décembre 2026.
 | Progression sur les badges à débloquer (« 5 / 7 ») | Design 2p. | M |
 | « Journal complet » avec marquage explicite « rien consommé » | Spec F21 ; aujourd'hui il faut les quatre repas encodés. | M |
 | Badges des semaines passées recalculés quand l'objectif change | Seule la semaine courante et la précédente le sont. | S |
-| Unité de poids (livres) | F31 la liste ; l'app est en kg seulement. | M |
+| Unité de poids (livres) | F31 la liste ; l'app est en kg seulement. Reporté en V1.1 par le propriétaire (24 décembre 2026). | M |
 
 ## D. Qualité, accessibilité et dette
 
@@ -57,8 +57,6 @@ Dernière mise à jour : 24 décembre 2026.
 
 | Point | Détail | Taille |
 |-------|--------|--------|
-| Protection des fichiers | `NSFileProtectionComplete` si le propriétaire valide (à tester sur appareil). | S |
-| Voile de confidentialité du sélecteur d'apps | Masquer l'aperçu quand l'app est en arrière-plan. | S |
 | Effacement complet du magasin | Supprimer les fichiers SwiftData à la réinitialisation plutôt que les lignes. | S |
 | Verrouillage Face ID | Optionnel. | M |
 
@@ -66,6 +64,9 @@ Dernière mise à jour : 24 décembre 2026.
 
 | Point | Raison |
 |-------|--------|
+| Protection `NSFileProtectionComplete` des fichiers | Décision du 24 décembre 2026 : comportement par défaut d'iOS conservé (audit M1). |
+| Voile de confidentialité du sélecteur d'apps | Décision du 24 décembre 2026 : refusé (audit M2). |
+| Synchronisation iCloud (SwiftData avec CloudKit) | Décision du 24 décembre 2026 : on reste sur SQLite local. |
 | « Supprimer quand même » sur un aliment utilisé (RM15) | Casserait les recettes concernées. Archiver et Annuler restent les seules options. |
 | Interrupteurs « Budget hebdomadaire » et « Semaine commençant lundi » | Le budget est toujours affiché (RM09 à RM12) et la semaine commence toujours le lundi (RM12) : ils ne feraient rien. |
 | Android | Abandonné ; l'app est iOS seulement. |

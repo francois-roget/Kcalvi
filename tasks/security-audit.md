@@ -34,21 +34,21 @@ Le skill `audit-xcode-security-settings` cité dans le plan n'est pas installé.
 | Dépendances | `project.yml` | Deux paquets locaux seulement, aucun paquet distant ; police Manrope sous licence OFL, fichier de licence embarqué |
 | Validation des entrées | Tests Domain et Persistence | Valeurs négatives refusées (RM14), plages d'âge, taille et poids, quantités strictement positives |
 
-## 🟡 Priorité moyenne
+## 🟡 Priorité moyenne (décidés par le propriétaire)
 
 ### M1. Classe de protection des données : `CompleteUntilFirstUserAuthentication` par défaut
 
 **Risque** : le journal alimentaire, le poids et l'objectif sont des données de santé au sens large. Par défaut, iOS rend le fichier lisible dès le premier déverrouillage après le démarrage, même si l'appareil se reverrouille ensuite.
 **Option** : droit `com.apple.developer.default-data-protection = NSFileProtectionComplete` (fichiers illisibles appareil verrouillé).
 **Contrepartie** : une écriture en cours au moment du verrouillage peut échouer. L'app n'écrit que sur action de l'utilisateur au premier plan, et n'a ni tâche de fond ni notification (rappels reportés en V1.1), donc le risque est faible. Il faut l'activer aussi comme capacité sur l'identifiant d'app, et le tester sur un vrai appareil.
-**Non appliqué** : décision du propriétaire, et à valider sur un iPhone réel.
+**Décision du propriétaire (24 décembre 2026)** : on garde le comportement par défaut d'iOS. Rien à faire.
 
 ### M2. Aperçu du sélecteur d'apps
 
 **Risque** : quand l'app passe en arrière-plan, iOS en garde une capture visible dans le sélecteur d'apps. Elle peut montrer les calories, le poids et le journal.
 **Option** : un voile de confidentialité affiché tant que la scène n'est pas active (`scenePhase`).
 **Contrepartie** : environ une heure ; à vérifier qu'il ne perturbe pas les tests d'interface.
-**Non appliqué** : décision du propriétaire.
+**Décision du propriétaire (24 décembre 2026)** : refusé. Pas de voile de confidentialité.
 
 ## 🟢 Priorité faible
 
@@ -94,8 +94,8 @@ Le magasin est inclus dans les sauvegardes iCloud et iTunes de l'utilisateur. C'
 
 ## Plan d'action
 
-1. **[Décision]** M1 : activer `NSFileProtectionComplete` ? À tester sur un iPhone avant l'envoi TestFlight.
-2. **[Décision]** M2 : ajouter le voile de confidentialité du sélecteur d'apps ?
+1. ~~M1 : `NSFileProtectionComplete`~~ : décidé, comportement par défaut conservé.
+2. ~~M2 : voile du sélecteur d'apps~~ : décidé, refusé.
 3. **[Avant TestFlight]** Renseigner l'équipe de signature (L5) et vérifier le manifeste au premier envoi.
 4. **[V1.1]** Suppression complète des fichiers du magasin à la réinitialisation (L1).
 5. **[V1.1, optionnel]** Verrouillage Face ID (L3).

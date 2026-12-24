@@ -11,5 +11,13 @@ xcodegen generate
 if [ "${UI_TESTS:-1}" = "0" ]; then
   ONLY="-only-testing:KcalviTests"
 fi
+# RESULT_BUNDLE=path/to/Result.xcresult keeps the result bundle (CI uploads it on failure).
+# Word splitting of $ONLY and $RESULT_ARGS is intended: both are empty or one option.
+RESULT_ARGS=""
+if [ -n "${RESULT_BUNDLE:-}" ]; then
+  rm -rf "$RESULT_BUNDLE"
+  RESULT_ARGS="-resultBundlePath $RESULT_BUNDLE"
+fi
+# shellcheck disable=SC2086
 xcodebuild test -project Kcalvi.xcodeproj -scheme Kcalvi \
-  -destination "platform=iOS Simulator,name=$SIM_DEVICE" $ONLY -quiet
+  -destination "platform=iOS Simulator,name=$SIM_DEVICE,OS=latest" $ONLY $RESULT_ARGS -quiet
