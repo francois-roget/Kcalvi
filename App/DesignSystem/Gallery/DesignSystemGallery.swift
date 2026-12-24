@@ -8,7 +8,7 @@ struct DesignSystemGallery: View {
             VStack(alignment: .leading, spacing: 20) {
                 section("Héro") {
                     KHeroCard(consumed: 1245, goal: 1600, burned: 210, remaining: 355)
-                    KHeroCard(consumed: 0, goal: 1600, burned: 0, remaining: 1600)
+                    KHeroCard(consumed: 0, goal: 1600, burned: 0, remaining: 1600, isEmptyDay: true)
                     KHeroCard(consumed: 1850, goal: 1600, burned: 0, remaining: -250)
                 }
                 section("Macros") {

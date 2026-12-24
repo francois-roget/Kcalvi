@@ -3367,6 +3367,16 @@
           }
         }
       }
+    },
+    "hero.empty": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée à démarrer"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

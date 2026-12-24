@@ -20,7 +20,8 @@ struct TodayView: View {
                 VStack(spacing: KSpace.blockGap) {
                     KHeroCard(
                         consumed: snapshot.consumed, goal: snapshot.goal,
-                        burned: snapshot.burned, remaining: snapshot.remaining
+                        burned: snapshot.burned, remaining: snapshot.remaining,
+                        isEmptyDay: snapshot.meals.allSatisfy { $0.kcal == nil }
                     )
                     if let message = snapshot.encouragement { EncouragementBanner(message: message) }
                     macros

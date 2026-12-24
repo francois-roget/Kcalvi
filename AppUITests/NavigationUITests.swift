@@ -13,6 +13,15 @@ final class NavigationUITests: XCTestCase {
         app.launch()
     }
 
+    /// Design 2s: an empty day invites to start, and a day with entries does not.
+    func testEmptyDayHeroInvitesToStart() {
+        XCTAssertFalse(app.staticTexts["Journée à démarrer"].exists, "A day with entries must not read as empty")
+        app.terminate()
+        app.launchArguments = ["-reset-data", "-seed-sample-data", "-seed-no-today"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Journée à démarrer"].waitForExistence(timeout: 10), "The empty-day caption is missing")
+    }
+
     func testStreakPillOpensBadges() {
         let pill = app.navigationBars.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'jour'")).firstMatch
         XCTAssertTrue(pill.waitForExistence(timeout: 10), "The streak pill is missing from Today")

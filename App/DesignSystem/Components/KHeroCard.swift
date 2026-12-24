@@ -6,6 +6,8 @@ struct KHeroCard: View {
     let goal: Int
     let burned: Int
     let remaining: Int
+    /// Nothing encoded yet today: the caption invites to start instead of repeating "Calories" (design 2s).
+    var isEmptyDay = false
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -46,7 +48,7 @@ struct KHeroCard: View {
             }
             .minimumScaleFactor(0.6)
             .lineLimit(1)
-            Text("hero.calories")
+            Text(isEmptyDay ? "hero.empty" : "hero.calories")
                 .font(KFont.bodySm)
                 .foregroundStyle(KColor.onDarkMuted)
             HStack(spacing: 14) {

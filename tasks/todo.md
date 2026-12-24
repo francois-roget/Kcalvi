@@ -80,7 +80,8 @@ Scope decisions (design vs product spec disagree, flagged to the owner):
 - [x] Screenshots on iPhone 18 Pro, commit
 - [x] Added beyond the plan: F14 edit quantity/meal of a diary entry (acceptance criterion that was missing), RM15 Archive flow, explicit Cancel on every dialog
 - [x] Review: 12 UI tests, Domain 79, Persistence 56 tests; QA matrix in `tasks/qa-38.md`
-- [ ] Not done / owner decisions: export (V1.1), weight unit, settings toggles of the design, "Supprimer quand meme" of RM15
+- [x] Owner decisions: evening reminders and export/import deferred to V1.1; RM15 keeps Archive and Cancel only (no "Supprimer quand meme"); "Journee a demarrer" caption in the Today hero
+- [ ] Still open: weight unit (kg only)
 
 ## Phase 5: sprints 8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code
