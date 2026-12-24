@@ -58,5 +58,9 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 - [x] Today: streak pill + encouragement banner; Journal: day banner
 - [x] Badges screen (2p) + badges section on Progress
 - [x] Tests, screenshots, commit
+## Fixes after sprint 7
+- [x] Streak pill on Today opens the badges screen (was a plain label)
+- [x] First UI tests (`KcalviUITests`): streak pill, weekly budget card, Progress "Tout voir"
+- [x] `build/` was tracked by mistake (commit 2b9ac28): untracked and ignored; history purge pending the owner's decision
 ## Phase 5: sprints 8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code

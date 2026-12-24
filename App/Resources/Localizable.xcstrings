@@ -2925,6 +2925,16 @@
           }
         }
       }
+    },
+    "today.streak.hint": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre tes badges et ta série"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -53,10 +53,20 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: be.rogetconcept.kcalvi.tests
+  KcalviUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AppUITests]
+    dependencies:
+      - target: Kcalvi
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: be.rogetconcept.kcalvi.uitests
 schemes:
   Kcalvi:
     build:
       targets:
         Kcalvi: all
     test:
-      targets: [KcalviTests]
+      targets: [KcalviTests, KcalviUITests]

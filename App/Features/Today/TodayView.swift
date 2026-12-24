@@ -44,12 +44,18 @@ struct TodayView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 if snapshot.streakDays > 0 {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Label("today.streak \(snapshot.streakDays)", systemImage: "flame.fill")
-                        .labelStyle(.titleAndIcon)
-                        .font(KFont.captionBold)
-                        .foregroundStyle(KColor.terracotta600)
-                }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        // The streak opens the badges screen (design 2p).
+                        NavigationLink {
+                            BadgesScreen()
+                        } label: {
+                            Label("today.streak \(snapshot.streakDays)", systemImage: "flame.fill")
+                                .labelStyle(.titleAndIcon)
+                                .font(KFont.captionBold)
+                                .foregroundStyle(KColor.terracotta600)
+                        }
+                        .accessibilityHint(Text("today.streak.hint"))
+                    }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Menu {

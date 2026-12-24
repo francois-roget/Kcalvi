@@ -48,6 +48,8 @@ yarn-error.*
 
 # Native rewrite
 Kcalvi.xcodeproj/
+# xcodebuild -derivedDataPath build
+build/
 *.xcuserstate
 .build/
 xcuserdata/
