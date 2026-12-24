@@ -24,7 +24,13 @@ struct KcalviApp: App {
             .environment(\.locale, Locale(identifier: "fr_BE"))
             .task {
                 guard environment == nil else { return }
-                do { environment = try AppEnvironment() } catch { startupFailed = true }
+                do {
+                    let env = try AppEnvironment()
+                    #if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("-seed-sample-data") { env.seedSampleData() }
+                    #endif
+                    environment = env
+                } catch { startupFailed = true }
             }
         }
     }

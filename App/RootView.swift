@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(AppEnvironment.self) private var env
+    @State private var selection = RootView.initialTab
 
     var body: some View {
         Group {
@@ -16,12 +17,22 @@ struct RootView: View {
         .task { await env.observeProfile() }
     }
 
+    /// Debug launch argument `-initial-tab N` opens tab N (for screenshots).
+    private static var initialTab: Int {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        if let index = args.firstIndex(of: "-initial-tab"), args.indices.contains(index + 1),
+           let tab = Int(args[index + 1]) { return tab }
+        #endif
+        return 0
+    }
+
     private var tabs: some View {
-        TabView {
-            Tab("tab.today", systemImage: "sun.max.fill") { TodayView() }
-            Tab("tab.journal", systemImage: "book.closed") { placeholder("tab.journal") }
-            Tab("tab.library", systemImage: "books.vertical") { placeholder("tab.library") }
-            Tab("tab.progress", systemImage: "chart.line.uptrend.xyaxis") { placeholder("tab.progress") }
+        TabView(selection: $selection) {
+            Tab("tab.today", systemImage: "sun.max.fill", value: 0) { TodayScreen() }
+            Tab("tab.journal", systemImage: "book.closed", value: 1) { JournalView() }
+            Tab("tab.library", systemImage: "books.vertical", value: 2) { LibraryView() }
+            Tab("tab.progress", systemImage: "chart.line.uptrend.xyaxis", value: 3) { placeholder("tab.progress") }
         }
         .tint(KColor.azure600)
         .tabBarMinimizeBehavior(.onScrollDown)

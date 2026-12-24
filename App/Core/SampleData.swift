@@ -1,0 +1,41 @@
+#if DEBUG
+import Domain
+import Foundation
+
+extension AppEnvironment {
+    /// Debug-only seed (launch argument `-seed-sample-data`) to look at screens without onboarding.
+    func seedSampleData() {
+        guard (try? profiles.current()) == nil else { return }
+        _ = try? profiles.create(UserProfile(
+            name: "François", dailyCalorieGoal: 1600, proteinGoal: 100, carbGoal: 160, fatGoal: 60,
+            startWeight: 85, currentWeight: 82, targetWeight: 78, sex: .male, age: 40, height: 180, activityLevel: .light
+        ))
+        let skyr = Food(
+            name: "Skyr nature", nutrition: .init(calories: 63, protein: 11, carbs: 4, fat: 0.2),
+            referenceQuantity: 100, referenceUnit: "g", isFavorite: true
+        )
+        let banana = Food(
+            name: "Banane", nutrition: .init(calories: 89, protein: 1.1, carbs: 23, fat: 0.3),
+            referenceQuantity: 100, referenceUnit: "g"
+        )
+        let granola = Food(
+            name: "Granola", nutrition: .init(calories: 450, protein: 9, carbs: 62, fat: 17),
+            referenceQuantity: 100, referenceUnit: "g"
+        )
+        for food in [skyr, banana, granola] { _ = try? foods.create(food) }
+        let recipe = Recipe(name: "Bowl skyr banane", servings: 1, isFavorite: true)
+        _ = try? recipes.create(recipe, ingredients: [
+            RecipeIngredient(recipeID: recipe.id, foodID: skyr.id, quantity: 150, unit: "g"),
+            RecipeIngredient(recipeID: recipe.id, foodID: banana.id, quantity: 100, unit: "g"),
+            RecipeIngredient(recipeID: recipe.id, foodID: granola.id, quantity: 30, unit: "g"),
+        ])
+        let today = Date()
+        for (meal, food, grams) in [(MealType.breakfast, skyr, 150.0), (.breakfast, banana, 100), (.lunch, granola, 60)] {
+            _ = try? diary.create(DiaryEntry(
+                date: today, mealType: meal, source: .food(id: food.id, portionID: nil), quantity: grams, unit: "g",
+                nutrition: calculateProportionalNutrition(food: food, quantity: grams), label: food.name
+            ))
+        }
+    }
+}
+#endif

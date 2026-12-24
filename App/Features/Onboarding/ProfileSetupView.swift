@@ -71,7 +71,7 @@ struct ProfileSetupView: View {
             KListCard {
                 ForEach(ActivityLevel.allCases, id: \.self) { level in
                     Button { model.activity = level } label: {
-                        KListRow(title: level.title, detail: Text(level.detail)) {
+                        KListRow(title: Text(level.title), detail: Text(level.detail)) {
                             HStack(spacing: 6) {
                                 Text("×\(activityMultiplier(for: level), format: .number)")
                                     .font(KFont.action)

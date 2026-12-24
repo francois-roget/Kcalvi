@@ -1,8 +1,10 @@
+import Domain
 import SwiftUI
 
 struct TodayView: View {
     var snapshot: TodaySnapshot = .sample
     var onAdd: () -> Void = {}
+    var onAddMeal: (MealType) -> Void = { _ in }
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -28,11 +30,13 @@ struct TodayView: View {
             .navigationSubtitle(Text(snapshot.date, format: .dateTime.weekday(.wide).day().month(.wide)))
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
+                if snapshot.streakDays > 0 {
                 ToolbarItem(placement: .topBarTrailing) {
                     Label("today.streak \(snapshot.streakDays)", systemImage: "flame.fill")
                         .labelStyle(.titleAndIcon)
                         .font(KFont.captionBold)
                         .foregroundStyle(KColor.terracotta600)
+                }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button("action.add", systemImage: "plus", action: onAdd)
@@ -58,7 +62,8 @@ struct TodayView: View {
     private var mealsSection: some View {
         KListCard {
             ForEach(snapshot.meals) { meal in
-                KListRow(title: meal.title, detail: detail(for: meal)) {
+                Button { onAddMeal(meal.type) } label: {
+                KListRow(title: Text(meal.type.title), detail: detail(for: meal)) {
                     if let kcal = meal.kcal {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                             Text(kcal, format: .number)
@@ -74,6 +79,8 @@ struct TodayView: View {
                             .foregroundStyle(KColor.azure600)
                     }
                 }
+                }
+                .buttonStyle(.plain)
             }
         }
     }

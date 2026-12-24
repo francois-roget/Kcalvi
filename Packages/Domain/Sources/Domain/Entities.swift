@@ -95,7 +95,7 @@ public struct Food: Sendable, Equatable, Identifiable {
     }
 }
 
-public struct Recipe: Sendable, Equatable, Identifiable {
+public struct Recipe: Sendable, Equatable, Hashable, Identifiable {
     public var id: UUID
     public var name: String
     public var servings: Double

@@ -24,14 +24,14 @@ struct KListCard<Content: View>: View {
 
 /// Row of a `KListCard`: title, optional detail, trailing content. Min height 44.
 struct KListRow<Trailing: View>: View {
-    let title: LocalizedStringKey
+    let title: Text
     var detail: Text?
     @ViewBuilder var trailing: () -> Trailing
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title)
+                title
                     .font(KFont.rowTitle)
                     .foregroundStyle(KColor.textPrimary)
                 if let detail {

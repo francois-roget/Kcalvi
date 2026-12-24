@@ -74,7 +74,7 @@ struct GoalSetupView: View {
     }
 
     private func macroRow(_ kind: MacroKind, _ grams: Double) -> some View {
-        KListRow(title: LocalizedStringKey(String(localized: kind.name))) {
+        KListRow(title: Text(kind.name)) {
             Text("macro.grams \(Text(grams, format: .number.precision(.fractionLength(0))))")
                 .font(KFont.rowTitle)
                 .foregroundStyle(kind.tint)
