@@ -102,7 +102,8 @@ final class AppEnvironment {
         return WeightFormModel(initial: latest ?? profile?.currentWeight ?? 70, previous: latest)
     }
 
-    /// In-memory environment for previews and tests.
+    /// In-memory environment for previews and tests. Only previews and tests call it (the force-try
+    /// is never reached by app code), but `#Preview` blocks are compiled in Release too.
     static func preview(profile: UserProfile? = nil) -> AppEnvironment {
         // An in-memory container cannot fail in practice; a crash here is a programmer error.
         let env = try! AppEnvironment(inMemory: true) // swiftlint:disable:this force_try

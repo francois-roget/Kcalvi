@@ -85,3 +85,9 @@ Scope decisions (design vs product spec disagree, flagged to the owner):
 
 ## Phase 5: sprints 8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code
+- [x] QA matrix (`tasks/qa-38.md`)
+- [x] Security audit (`tasks/security-audit.md`): risk low; privacy manifest added; two owner decisions open (file protection, app-switcher cover)
+- [x] V1.1 list (`tasks/roadmap-v1.1.md`)
+- [ ] CI workflow (GitHub Actions)
+- [ ] TestFlight via asc (needs signing team and owner confirmation)
+- [ ] Final swap: merge into master, trash old Expo code (needs owner confirmation)
