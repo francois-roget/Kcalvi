@@ -35,5 +35,15 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 - [x] Journal: duplicate an entry (dialog), week chevrons + "Today", month calendar sheet with check marks
 - [x] Empty day: "Reprendre plus vite" card (copy yesterday / my favorites) on Journal and Today
 - [x] Tests, simulator screenshots, commit
-## Phase 5: sprints 5-8 natively
+## Sprint 5: activity and weight (F17, F25-F27, RM05-RM07): DONE
+- [x] Domain: `ActivityKind` + kcal/min estimate (design 2m) + tests
+- [x] Persistence: `ActivityRepository`, `WeightRepository` (RM14, weight 30...300) + tests
+- [x] AppEnvironment: repos, `syncCurrentWeight()`
+- [x] Activity form (2m): kind grid, duration pills, estimate hero, editable kcal; entry points on Today
+- [x] Today: burned wired (RM05-RM07), hero over/remaining on net, activity list with delete
+- [x] Journal: day status on net calories
+- [x] Weight entry (2n): steps, delta, chart, last weighings, history with delete
+- [x] Progress tab (2d): weight hero + Swift Charts line with target, last weighings
+- [x] Tests, screenshots, commit
+## Phase 5: sprints 6-8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code

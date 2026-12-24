@@ -5,7 +5,9 @@ struct JournalView: View {
     @Environment(AppEnvironment.self) private var env
     @State private var selectedDate = Date()
     @State private var entries: [DiaryEntry] = []
-    @State private var weekCalories: [Date: Double] = [:]
+    @State private var activities: [ActivityEntry] = []
+    /// Per day of the strip: nil = nothing logged, otherwise whether net calories exceed the goal.
+    @State private var weekOver: [Date: Bool] = [:]
     #if DEBUG
     @State private var addRequest: AddRequest? = ProcessInfo.processInfo.arguments.contains("-show-add")
         ? AddRequest(meal: .dinner, filter: .recents) : nil
@@ -25,7 +27,9 @@ struct JournalView: View {
     private let calendar = Calendar.current
 
     private var goal: Double { env.profile?.dailyCalorieGoal ?? 0 }
-    private var summary: DaySummary { DaySummary(entries: entries, goal: goal) }
+    private var summary: DaySummary {
+        DaySummary(entries: entries, goal: goal, burned: calculateBurnedCalories(activities))
+    }
 
     private var weekDays: [Date] {
         let start = weekBoundaries(containing: selectedDate, calendar: calendar).start
@@ -81,6 +85,12 @@ struct JournalView: View {
                 for await result in env.diary.observeEntries(on: selectedDate) {
                     entries = result
                     previousDayHasEntries = !((try? env.diary.entries(on: env.dayBefore(selectedDate))) ?? []).isEmpty
+                    refreshWeek()
+                }
+            }
+            .task(id: selectedDate) {
+                for await result in env.activities.observeEntries(on: selectedDate) {
+                    activities = result
                     refreshWeek()
                 }
             }
@@ -152,8 +162,8 @@ struct JournalView: View {
     }
 
     private func dot(for day: Date) -> Color {
-        guard let calories = weekCalories[calendar.startOfDay(for: day)], calories > 0 else { return KColor.sand300 }
-        return calories > goal ? KColor.terracotta600 : KColor.azure600
+        guard let isOver = weekOver[calendar.startOfDay(for: day)] else { return KColor.sand300 }
+        return isOver ? KColor.terracotta600 : KColor.azure600
     }
 
     private var hero: some View {
@@ -215,12 +225,16 @@ struct JournalView: View {
     // MARK: Actions
 
     private func refreshWeek() {
-        var totals: [Date: Double] = [:]
+        var status: [Date: Bool] = [:]
         for day in weekDays {
             let dayEntries = (try? env.diary.entries(on: day)) ?? []
-            totals[calendar.startOfDay(for: day)] = calculateConsumedCalories(dayEntries)
+            guard calculateConsumedCalories(dayEntries) > 0 else { continue }
+            let burned = calculateBurnedCalories((try? env.activities.entries(on: day)) ?? [])
+            status[calendar.startOfDay(for: day)] = isOverGoal(
+                net: calculateNetCalories(consumed: calculateConsumedCalories(dayEntries), burned: burned), goal: goal
+            )
         }
-        weekCalories = totals
+        weekOver = status
     }
 
     private func moveWeek(_ weeks: Int) {

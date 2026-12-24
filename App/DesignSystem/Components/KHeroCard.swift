@@ -9,7 +9,8 @@ struct KHeroCard: View {
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    private var isOver: Bool { consumed > goal }
+    /// RM08 on net calories: activity gives calories back.
+    private var isOver: Bool { consumed - burned > goal }
 
     var body: some View {
         KCard(tone: .dark, radius: KRadius.xxxxl,
@@ -52,7 +53,7 @@ struct KHeroCard: View {
                 Text("hero.burned \(Text(burned, format: .number))")
                     .foregroundStyle(KColor.terracotta300)
                 if isOver {
-                    Text("hero.over \(Text(consumed - goal, format: .number))")
+                    Text("hero.over \(Text(consumed - burned - goal, format: .number))")
                         .foregroundStyle(KColor.terracotta300)
                 } else {
                     Text("hero.remaining \(Text(remaining, format: .number))")

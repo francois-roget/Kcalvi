@@ -32,7 +32,7 @@ struct RootView: View {
             Tab("tab.today", systemImage: "sun.max.fill", value: 0) { TodayScreen() }
             Tab("tab.journal", systemImage: "book.closed", value: 1) { JournalView() }
             Tab("tab.library", systemImage: "books.vertical", value: 2) { LibraryView() }
-            Tab("tab.progress", systemImage: "chart.line.uptrend.xyaxis", value: 3) { placeholder("tab.progress") }
+            Tab("tab.progress", systemImage: "chart.line.uptrend.xyaxis", value: 3) { ProgressScreen() }
         }
         .tint(KColor.azure600)
         .tabBarMinimizeBehavior(.onScrollDown)

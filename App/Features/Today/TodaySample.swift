@@ -27,6 +27,8 @@ struct TodaySnapshot {
     /// Calories per day of the week (Monday first); nil = nothing logged / not yet.
     var weekDays: [Int?]
     var weekBudget: Int
+    /// Today's activities (RM05), shown under the meals.
+    var activities: [ActivityEntry] = []
 
     var remaining: Int { goal - consumed + burned }
     var weekConsumed: Int { weekDays.compactMap { $0 }.reduce(0, +) }
@@ -49,8 +51,11 @@ struct TodaySnapshot {
 
     /// Builds the snapshot from stored data. `weekEntries` holds the diary entries of each day of
     /// the current week, Monday first (empty for days without entries or in the future).
-    init(profile: UserProfile, date: Date, entries: [DiaryEntry], weekEntries: [[DiaryEntry]], today: Date = Date(), calendar: Calendar = .current) {
-        let summary = DaySummary(entries: entries, goal: profile.dailyCalorieGoal)
+    init(
+        profile: UserProfile, date: Date, entries: [DiaryEntry], weekEntries: [[DiaryEntry]],
+        activities: [ActivityEntry] = [], today: Date = Date(), calendar: Calendar = .current
+    ) {
+        let summary = DaySummary(entries: entries, goal: profile.dailyCalorieGoal, burned: calculateBurnedCalories(activities))
         let nutrition = summary.consumed
         let week = weekBoundaries(containing: date, calendar: calendar).start
         let days: [Int?] = weekEntries.enumerated().map { offset, dayEntries in
@@ -60,7 +65,7 @@ struct TodaySnapshot {
         }
         self.init(
             firstName: profile.name, date: date, streakDays: 0,
-            consumed: Int(nutrition.calories.rounded()), goal: Int(profile.dailyCalorieGoal), burned: 0,
+            consumed: Int(nutrition.calories.rounded()), goal: Int(profile.dailyCalorieGoal), burned: Int(summary.burned.rounded()),
             macros: [
                 Macro(kind: .protein, value: nutrition.protein, goal: profile.proteinGoal),
                 Macro(kind: .carbs, value: nutrition.carbs, goal: profile.carbGoal),
@@ -75,6 +80,7 @@ struct TodaySnapshot {
             },
             weekDays: days, weekBudget: Int(calculateWeeklyBudget(dailyGoal: profile.dailyCalorieGoal))
         )
+        self.activities = activities
     }
 
     static var sample: TodaySnapshot {

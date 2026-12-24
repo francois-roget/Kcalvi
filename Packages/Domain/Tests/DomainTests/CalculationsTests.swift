@@ -181,3 +181,19 @@ struct OnboardingCalculationTests {
         #expect(diaryEntry(NutritionValues(calories: 1, protein: 0, carbs: 0, fat: 0)).duplicated(on: .now, meal: .snack).mealType == .snack)
     }
 }
+
+@Suite struct ActivityEstimateTests {
+    @Test func `Estimate multiplies the per-minute rate by the duration`() {
+        #expect(isClose(estimateCaloriesBurned(kind: .walking, minutes: 30), 141))
+        #expect(isClose(estimateCaloriesBurned(kind: .running, minutes: 60), 630))
+        #expect(isClose(estimateCaloriesBurned(kind: .other, minutes: 15), 75))
+    }
+
+    @Test func `A negative duration never yields negative calories`() {
+        #expect(estimateCaloriesBurned(kind: .cycling, minutes: -10) == 0)
+    }
+
+    @Test func `Every kind has a positive rate`() {
+        #expect(ActivityKind.allCases.allSatisfy { $0.kcalPerMinute > 0 })
+    }
+}

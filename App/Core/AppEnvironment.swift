@@ -10,6 +10,8 @@ final class AppEnvironment {
     let foods: any FoodRepository
     let recipes: any RecipeRepository
     let diary: any DiaryRepository
+    let activities: any ActivityRepository
+    let weights: any WeightRepository
     let profiles: any ProfileRepository
 
     private(set) var profile: UserProfile?
@@ -23,6 +25,8 @@ final class AppEnvironment {
         foods = LocalFoodRepository(context: context)
         recipes = LocalRecipeRepository(context: context)
         diary = LocalDiaryRepository(context: context)
+        activities = LocalActivityRepository(context: context)
+        weights = LocalWeightRepository(context: context)
         profiles = LocalProfileRepository(context: context)
     }
 
@@ -32,6 +36,20 @@ final class AppEnvironment {
             profile = value
             isLoaded = true
         }
+    }
+
+    /// The profile's current weight follows the latest weighing, so goals and estimates that read
+    /// it stay current. Call after any weighing is added, edited or deleted.
+    func syncCurrentWeight() throws(DomainError) {
+        guard var updated = profile, let latest = try weights.all().first, updated.currentWeight != latest.weight else { return }
+        updated.currentWeight = latest.weight
+        _ = try profiles.update(updated)
+    }
+
+    /// A weighing draft that starts from the latest weighing (or the profile's weight).
+    func weightFormModel() -> WeightFormModel {
+        let latest = (try? weights.all())?.first?.weight
+        return WeightFormModel(initial: latest ?? profile?.currentWeight ?? 70, previous: latest)
     }
 
     /// In-memory environment for previews and tests.

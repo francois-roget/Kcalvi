@@ -56,3 +56,7 @@ func makeProfile() -> UserProfile {
         activityLevel: .light
     )
 }
+
+func makeActivity(date: Date = .now, minutes: Double = 30, calories: Double = 141, name: String = "Marche") -> ActivityEntry {
+    ActivityEntry(date: date, name: name, durationMinutes: minutes, caloriesBurned: calories)
+}

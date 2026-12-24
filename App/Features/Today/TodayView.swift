@@ -6,6 +6,9 @@ struct TodayView: View {
     /// Shown under the meals on an empty day.
     var resume: QuickResumeCard?
     var onAdd: () -> Void = {}
+    var onAddActivity: () -> Void = {}
+    var onAddWeight: () -> Void = {}
+    var onSelectActivity: (ActivityEntry) -> Void = { _ in }
     var onAddMeal: (MealType) -> Void = { _ in }
 
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -20,6 +23,7 @@ struct TodayView: View {
                     )
                     macros
                     mealsSection
+                    activitySection
                     if let resume { resume }
                     WeeklyBudgetCard(
                         days: snapshot.weekDays, consumed: snapshot.weekConsumed, budget: snapshot.weekBudget
@@ -42,10 +46,15 @@ struct TodayView: View {
                 }
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    Button("action.add", systemImage: "plus", action: onAdd)
-                        .labelStyle(.iconOnly)
-                        .buttonStyle(.borderedProminent)
-                        .tint(KColor.terracotta600)
+                    Menu {
+                        Button("today.add.meal", systemImage: "fork.knife", action: onAdd)
+                        Button("today.add.activity", systemImage: "figure.walk", action: onAddActivity)
+                        Button("today.add.weight", systemImage: "scalemass", action: onAddWeight)
+                    } label: {
+                        Label("action.add", systemImage: "plus").labelStyle(.iconOnly)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(KColor.terracotta600)
                 }
             }
         }
@@ -85,6 +94,34 @@ struct TodayView: View {
                 }
                 .buttonStyle(.plain)
             }
+        }
+    }
+
+    /// RM05: today's activities, then a row to add one.
+    private var activitySection: some View {
+        KListCard {
+            ForEach(snapshot.activities) { activity in
+                Button { onSelectActivity(activity) } label: {
+                    KListRow(
+                        title: Text(verbatim: activity.name),
+                        detail: activity.durationMinutes > 0
+                            ? Text("activity.minutes \(Int(activity.durationMinutes))") : nil
+                    ) {
+                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            Text(activity.caloriesBurned, format: .number.precision(.fractionLength(0)))
+                                .font(KFont.rowTitle).foregroundStyle(KColor.textPrimary)
+                            Text("unit.kcal").font(KFont.caption).foregroundStyle(KColor.textTertiary)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+            Button(action: onAddActivity) {
+                KListRow(title: Text("today.activity.title"), detail: snapshot.activities.isEmpty ? Text("today.activity.empty") : nil) {
+                    Text("meal.add").font(KFont.action).foregroundStyle(KColor.azure600)
+                }
+            }
+            .buttonStyle(.plain)
         }
     }
 

@@ -29,6 +29,13 @@ extension AppEnvironment {
             RecipeIngredient(recipeID: recipe.id, foodID: banana.id, quantity: 100, unit: "g"),
             RecipeIngredient(recipeID: recipe.id, foodID: granola.id, quantity: 30, unit: "g"),
         ])
+        // Five weeks of weighings from the start weight to the current one, and a walk today.
+        let weighings: [(daysAgo: Int, kilos: Double)] = [(33, 85), (27, 84.4), (20, 83.9), (13, 83.1), (6, 82.5), (1, 82)]
+        for (daysAgo, kilos) in weighings {
+            let day = Calendar.current.date(byAdding: .day, value: -daysAgo, to: Date()) ?? Date()
+            _ = try? weights.create(WeightEntry(date: day, weight: kilos))
+        }
+        _ = try? activities.create(ActivityEntry(date: Date(), name: "Marche", durationMinutes: 30, caloriesBurned: 141))
         // `-seed-no-today` leaves today empty to see the "Reprendre plus vite" card.
         let skipToday = ProcessInfo.processInfo.arguments.contains("-seed-no-today")
         let days: [(Date, [(MealType, Food, Double)])] = [
