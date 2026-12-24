@@ -2,6 +2,7 @@ import Domain
 import SwiftUI
 
 struct TodayView: View {
+    @State private var showBadges = false
     var snapshot: TodaySnapshot = .sample
     /// Shown under the meals on an empty day.
     var resume: QuickResumeCard?
@@ -42,18 +43,21 @@ struct TodayView: View {
             .navigationTitle("today.title \(snapshot.firstName)")
             .navigationSubtitle(Text(snapshot.date, format: .dateTime.weekday(.wide).day().month(.wide)))
             .navigationBarTitleDisplayMode(.large)
+            .navigationDestination(isPresented: $showBadges) { BadgesScreen() }
             .toolbar {
                 if snapshot.streakDays > 0 {
                     ToolbarItem(placement: .topBarTrailing) {
-                        // The streak opens the badges screen (design 2p).
-                        NavigationLink {
-                            BadgesScreen()
-                        } label: {
-                            Label("today.streak \(snapshot.streakDays)", systemImage: "flame.fill")
-                                .labelStyle(.titleAndIcon)
-                                .font(KFont.captionBold)
-                                .foregroundStyle(KColor.terracotta600)
+                        // The streak opens the badges screen (design 2p). An HStack rather than a Label:
+                        // the toolbar would render a Label icon-only and tinted.
+                        Button { showBadges = true } label: {
+                            HStack(spacing: 4) {
+                                Image(systemName: "flame.fill")
+                                Text("today.streak \(snapshot.streakDays)")
+                            }
+                            .font(KFont.captionBold)
+                            .foregroundStyle(KColor.terracotta600)
                         }
+                        .buttonStyle(.plain)
                         .accessibilityHint(Text("today.streak.hint"))
                     }
                 }
