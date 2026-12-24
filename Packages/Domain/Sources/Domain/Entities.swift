@@ -136,7 +136,7 @@ public struct RecipeIngredient: Sendable, Equatable, Identifiable {
 
 /// Where a diary line comes from. A discriminated union so that "both a food and a recipe"
 /// (or neither) cannot be represented. A portion only makes sense for a food source.
-public enum DiaryEntrySource: Sendable, Equatable {
+public enum DiaryEntrySource: Sendable, Hashable {
     case food(id: UUID, portionID: UUID?)
     case recipe(id: UUID)
 }
@@ -171,6 +171,15 @@ public struct DiaryEntry: Sendable, Equatable, Identifiable {
         self.unit = unit
         self.nutrition = nutrition
         self.label = label
+    }
+
+    /// F15: a copy for another day and/or meal. It gets a new identity and keeps the frozen
+    /// quantity, nutrition and label (RM16): a copy never re-reads the live food or recipe.
+    public func duplicated(on date: Date, meal: MealType? = nil) -> DiaryEntry {
+        DiaryEntry(
+            date: date, mealType: meal ?? mealType, source: source, quantity: quantity,
+            unit: unit, nutrition: nutrition, label: label
+        )
     }
 }
 

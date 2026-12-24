@@ -7,8 +7,11 @@ struct FoodFormView: View {
     @State private var model: FoodFormModel
     @State private var confirmDelete = false
 
-    init(editing food: Food? = nil) {
-        _model = State(initialValue: FoodFormModel(editing: food))
+    private let onSaved: ((Food) -> Void)?
+
+    init(editing food: Food? = nil, initialName: String = "", onSaved: ((Food) -> Void)? = nil) {
+        _model = State(initialValue: FoodFormModel(editing: food, initialName: initialName))
+        self.onSaved = onSaved
     }
 
     var body: some View {
@@ -34,7 +37,11 @@ struct FoodFormView: View {
                             .font(KFont.body)
                             .tint(KColor.azure600)
                     }
-                    Button("action.save") { if model.save(using: env.foods) { dismiss() } }
+                    Button("action.save") {
+                        guard model.save(using: env.foods) else { return }
+                        if let food = model.savedFood { onSaved?(food) }
+                        dismiss()
+                    }
                         .buttonStyle(.k(.primary))
                     if model.isEditing { deleteButton }
                 }

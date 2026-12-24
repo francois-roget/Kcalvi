@@ -3,6 +3,8 @@ import SwiftUI
 
 struct TodayView: View {
     var snapshot: TodaySnapshot = .sample
+    /// Shown under the meals on an empty day.
+    var resume: QuickResumeCard?
     var onAdd: () -> Void = {}
     var onAddMeal: (MealType) -> Void = { _ in }
 
@@ -18,6 +20,7 @@ struct TodayView: View {
                     )
                     macros
                     mealsSection
+                    if let resume { resume }
                     WeeklyBudgetCard(
                         days: snapshot.weekDays, consumed: snapshot.weekConsumed, budget: snapshot.weekBudget
                     )

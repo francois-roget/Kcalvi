@@ -38,12 +38,17 @@ final class FoodFormModel {
     var isFavorite = false
     private(set) var errors: [Field: DomainError] = [:]
     private(set) var deleteError: DomainError?
+    /// The food written by the last successful `save`, so a caller can use it right away.
+    private(set) var savedFood: Food?
 
     var isEditing: Bool { original != nil }
 
-    init(editing food: Food? = nil) {
+    init(editing food: Food? = nil, initialName: String = "") {
         original = food
-        guard let food else { return }
+        guard let food else {
+            name = initialName
+            return
+        }
         name = food.name
         reference = food.referenceUnit == "ml" ? .per100ml : (food.referenceUnit == "g" ? .per100g : .perUnit)
         calories = food.nutrition.calories
@@ -128,7 +133,7 @@ final class FoodFormModel {
     func save(using repository: any FoodRepository) -> Bool {
         guard let food = makeFood() else { return false }
         do throws(DomainError) {
-            if isEditing { _ = try repository.update(food) } else { _ = try repository.create(food) }
+            savedFood = isEditing ? try repository.update(food) : try repository.create(food)
             return true
         } catch {
             errors[.name] = error

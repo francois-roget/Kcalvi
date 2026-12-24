@@ -1,26 +1,52 @@
 import Domain
 import SwiftUI
 
+/// What opens the add flow: the meal to fill and, optionally, a filter to start on.
+struct AddRequest: Identifiable {
+    let id = UUID()
+    var meal: MealType
+    var filter: AddEntryView.Filter = .all
+}
+
 struct AddEntryView: View {
-    enum Filter { case all, favorites, foods, recipes }
+    enum Filter { case all, recents, favorites, foods, recipes }
 
     let date: Date
-    @State var meal: MealType
-    var onAdded: (String) -> Void = { _ in }
+    /// Receives the toast to show once something was added.
+    var onAdded: (LocalizedStringKey) -> Void = { _ in }
+    @State private var meal: MealType
+    @State private var filter: Filter
+
+    init(
+        date: Date, meal: MealType, filter: Filter = .all,
+        onAdded: @escaping (LocalizedStringKey) -> Void = { _ in }
+    ) {
+        self.date = date
+        self.onAdded = onAdded
+        _meal = State(initialValue: meal)
+        _filter = State(initialValue: filter)
+    }
 
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
-    @State private var filter: Filter = .all
     @State private var foods: [Food] = []
     @State private var recipes: [Recipe] = []
     @State private var recipeServing: [UUID: NutritionValues] = [:]
     @State private var quantity: QuantityModel?
     @State private var saveError: DomainError?
+    /// F07: position of each used food/recipe in the history, 0 being the most recent.
+    @State private var recentRank: [UUID: Int] = [:]
+    /// The same meal on the day before `date`, offered as a one-tap copy (F15).
+    @State private var previousDayMeal: [DiaryEntry] = []
+    @State private var creatingFood = false
+
+    private var trimmedQuery: String { query.trimmingCharacters(in: .whitespaces) }
 
     private var shownFoods: [Food] {
         switch filter {
         case .all, .foods: foods
+        case .recents: foods.filter { recentRank[$0.id] != nil }.sorted { recentRank[$0.id, default: 0] < recentRank[$1.id, default: 0] }
         case .favorites: foods.filter(\.isFavorite)
         case .recipes: []
         }
@@ -29,9 +55,15 @@ struct AddEntryView: View {
     private var shownRecipes: [Recipe] {
         switch filter {
         case .all, .recipes: recipes
+        case .recents: recipes.filter { recentRank[$0.id] != nil }.sorted { recentRank[$0.id, default: 0] < recentRank[$1.id, default: 0] }
         case .favorites: recipes.filter(\.isFavorite)
         case .foods: []
         }
+    }
+
+    /// A search that found no food offers to create it (a recipe-only filter does not).
+    private var canCreateFromQuery: Bool {
+        !trimmedQuery.isEmpty && shownFoods.isEmpty && filter != .recipes
     }
 
     var body: some View {
@@ -40,8 +72,17 @@ struct AddEntryView: View {
                 VStack(alignment: .leading, spacing: KSpace.blockGap) {
                     mealPicker
                     filters
+                    if showsCopyBox { copyBox }
                     if shownFoods.isEmpty && shownRecipes.isEmpty {
-                        KEmptyState(symbol: "magnifyingglass", title: "library.noresult.title", message: "add.noresult.message")
+                        if filter == .recents && trimmedQuery.isEmpty {
+                            KEmptyState(symbol: "clock.arrow.circlepath", title: "add.recents.title", message: "add.recents.message")
+                        } else {
+                            KEmptyState(symbol: "magnifyingglass", title: "library.noresult.title", message: "add.noresult.message")
+                        }
+                    }
+                    if canCreateFromQuery {
+                        Button("add.create \(trimmedQuery)") { creatingFood = true }
+                            .buttonStyle(.k(.primary))
                     }
                     if !shownRecipes.isEmpty {
                         KListCard {
@@ -84,6 +125,12 @@ struct AddEntryView: View {
                     loadServings(for: result)
                 }
             }
+            .task(id: meal) { loadHistory() }
+            .sheet(isPresented: $creatingFood) {
+                FoodFormView(initialName: trimmedQuery) { food in
+                    quantity = QuantityModel(subject: .food(food))
+                }
+            }
             .sheet(item: $quantity) { model in
                 QuantitySheet(model: model, mealTitle: meal.title) { add(model) }
                     .presentationDetents([.large])
@@ -108,11 +155,35 @@ struct AddEntryView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 7) {
                 KChip(title: "library.filter.all", isSelected: filter == .all) { filter = .all }
+                KChip(title: "library.filter.recents", isSelected: filter == .recents) { filter = .recents }
                 KChip(title: "library.filter.favorites", isSelected: filter == .favorites) { filter = .favorites }
                 KChip(title: "library.filter.foods", isSelected: filter == .foods) { filter = .foods }
                 KChip(title: "library.filter.recipes", isSelected: filter == .recipes) { filter = .recipes }
             }
         }
+    }
+
+    private var showsCopyBox: Bool {
+        trimmedQuery.isEmpty && !previousDayMeal.isEmpty && (filter == .all || filter == .recents)
+    }
+
+    private var copyBox: some View {
+        Button(action: copyPreviousDay) {
+            KCard(tone: .accent) {
+                HStack(spacing: 12) {
+                    Image(systemName: "doc.on.doc.fill")
+                        .foregroundStyle(KColor.azure600)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("add.copy.title").font(KFont.rowTitle).foregroundStyle(KColor.textPrimary)
+                        Text("add.copy.detail \(Text(meal.title)) \(Text(calculateConsumedCalories(previousDayMeal), format: .number.precision(.fractionLength(0))))")
+                            .font(KFont.caption).foregroundStyle(KColor.textSecondary)
+                    }
+                    Spacer()
+                }
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     private func row(_ title: Text, _ detail: Text) -> some View {
@@ -133,6 +204,29 @@ struct AddEntryView: View {
     }
 
     // MARK: Actions
+
+    private func loadHistory() {
+        let sources = (try? env.diary.recentSources(limit: 40)) ?? []
+        var ranks: [UUID: Int] = [:]
+        for (index, source) in sources.enumerated() {
+            switch source {
+            case .food(let id, _), .recipe(let id): ranks[id] = index
+            }
+        }
+        recentRank = ranks
+        let before = env.dayBefore(date)
+        previousDayMeal = ((try? env.diary.entries(on: before)) ?? []).filter { $0.mealType == meal }
+    }
+
+    private func copyPreviousDay() {
+        do throws(DomainError) {
+            try env.copyEntries(from: env.dayBefore(date), meal: meal, to: date)
+            onAdded("journal.copied")
+            dismiss()
+        } catch {
+            saveError = error
+        }
+    }
 
     private func loadServings(for recipes: [Recipe]) {
         let calories = (try? env.recipes.caloriesPerPortion(for: recipes)) ?? [:]
@@ -157,7 +251,7 @@ struct AddEntryView: View {
             _ = try env.diary.create(entry)
             updateFavorite(model)
             quantity = nil
-            onAdded(entry.label)
+            onAdded("journal.added")
             dismiss()
         } catch {
             saveError = error

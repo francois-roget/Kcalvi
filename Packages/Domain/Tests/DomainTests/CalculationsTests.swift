@@ -159,3 +159,25 @@ struct OnboardingCalculationTests {
         #expect(macros == NutritionValues(calories: 1898, protein: 130, carbs: 220, fat: 55))
     }
 }
+
+@Suite struct DiaryEntryDuplicationTests {
+    @Test func duplicateKeepsFrozenValuesWithNewIdentity() {
+        let original = DiaryEntry(
+            date: Date(timeIntervalSince1970: 0), mealType: .dinner, source: .recipe(id: UUID()), quantity: 2,
+            unit: "portion", nutrition: NutritionValues(calories: 500, protein: 30, carbs: 50, fat: 15), label: "Bowl"
+        )
+        let target = Date(timeIntervalSince1970: 86_400 * 3)
+        let copy = original.duplicated(on: target)
+
+        #expect(copy.id != original.id)
+        #expect(copy.date == target)
+        #expect(copy.mealType == .dinner)
+        #expect(copy.source == original.source)
+        #expect(copy.quantity == 2 && copy.unit == "portion" && copy.label == "Bowl")
+        #expect(copy.nutrition == original.nutrition)
+    }
+
+    @Test func duplicateCanChangeMeal() {
+        #expect(diaryEntry(NutritionValues(calories: 1, protein: 0, carbs: 0, fat: 0)).duplicated(on: .now, meal: .snack).mealType == .snack)
+    }
+}

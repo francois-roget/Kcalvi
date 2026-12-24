@@ -28,5 +28,12 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 - [x] 4b Library: search, food list, food form (portions, RM14), favorites, delete (RM15)
 - [x] 4c Recipes: list, detail, form with live totals (RM03, F09)
 - [x] 4d Journal: day strip, entries, add entry + quantity sheet (RM02, RM16), Today wired to real data
-## Phase 5: sprints 4-8 natively
+## Sprint 4: recents, duplication, calendar (F07, F15, F28, F29): DONE
+- [x] Domain: `DiaryEntry.duplicated(on:meal:)` (new id, RM16 values kept) + tests
+- [x] Persistence: `recentSources(limit:)` (F07), `daysWithEntries(in:)` (F29) + tests
+- [x] Add flow: "Recents" chip, "Copy yesterday's <meal>" box, "Create this food" on empty search
+- [x] Journal: duplicate an entry (dialog), week chevrons + "Today", month calendar sheet with check marks
+- [x] Empty day: "Reprendre plus vite" card (copy yesterday / my favorites) on Journal and Today
+- [x] Tests, simulator screenshots, commit
+## Phase 5: sprints 5-8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code

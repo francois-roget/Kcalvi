@@ -6,8 +6,20 @@ struct JournalView: View {
     @State private var selectedDate = Date()
     @State private var entries: [DiaryEntry] = []
     @State private var weekCalories: [Date: Double] = [:]
-    @State private var showAdd = false
-    @State private var toDelete: DiaryEntry?
+    #if DEBUG
+    @State private var addRequest: AddRequest? = ProcessInfo.processInfo.arguments.contains("-show-add")
+        ? AddRequest(meal: .dinner, filter: .recents) : nil
+    #else
+    @State private var addRequest: AddRequest?
+    #endif
+    #if DEBUG
+    // Debug launch arguments `-show-calendar` and `-show-add` open the sheets for screenshots.
+    @State private var showCalendar = ProcessInfo.processInfo.arguments.contains("-show-calendar")
+    #else
+    @State private var showCalendar = false
+    #endif
+    @State private var selectedEntry: DiaryEntry?
+    @State private var previousDayHasEntries = false
     @State private var toast: LocalizedStringKey?
 
     private let calendar = Calendar.current
@@ -24,18 +36,27 @@ struct JournalView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: KSpace.blockGap) {
+                    weekNavigation
                     dayStrip
                     hero
                     if entries.isEmpty {
                         KEmptyState(symbol: "book.closed", title: "journal.empty.title", message: "journal.empty.message")
+                        QuickResumeCard(
+                            canCopy: previousDayHasEntries,
+                            copyTitle: calendar.isDateInToday(selectedDate) ? "resume.copy_yesterday" : "resume.copy_previous",
+                            onCopy: copyPreviousDay,
+                            onFavorites: { addRequest = AddRequest(meal: .suggested(at: Date()), filter: .favorites) }
+                        )
                     }
                     ForEach(summary.meals) { meal in
                         if !meal.entries.isEmpty { mealSection(meal) }
                     }
-                    Text("journal.footnote")
-                        .font(.custom(KFont.family, size: 11.5, relativeTo: .caption2).weight(.medium))
-                        .foregroundStyle(KColor.textQuaternary)
-                        .frame(maxWidth: .infinity)
+                    if !entries.isEmpty {
+                        Text("journal.footnote")
+                            .font(.custom(KFont.family, size: 11.5, relativeTo: .caption2).weight(.medium))
+                            .foregroundStyle(KColor.textQuaternary)
+                            .frame(maxWidth: .infinity)
+                    }
                 }
                 .padding(.horizontal, KSpace.screenH)
                 .padding(.bottom, 24)
@@ -44,8 +65,13 @@ struct JournalView: View {
             .navigationTitle("tab.journal")
             .navigationSubtitle(Text(selectedDate, format: .dateTime.month(.wide).year()))
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("calendar.open", systemImage: "calendar") { showCalendar = true }
+                        .labelStyle(.iconOnly)
+                        .tint(KColor.azure600)
+                }
                 ToolbarItem(placement: .primaryAction) {
-                    Button("action.add", systemImage: "plus") { showAdd = true }
+                    Button("action.add", systemImage: "plus") { addRequest = AddRequest(meal: .suggested(at: Date())) }
                         .labelStyle(.iconOnly)
                         .buttonStyle(.borderedProminent)
                         .tint(KColor.terracotta600)
@@ -54,25 +80,52 @@ struct JournalView: View {
             .task(id: selectedDate) {
                 for await result in env.diary.observeEntries(on: selectedDate) {
                     entries = result
+                    previousDayHasEntries = !((try? env.diary.entries(on: env.dayBefore(selectedDate))) ?? []).isEmpty
                     refreshWeek()
                 }
             }
-            .sheet(isPresented: $showAdd) {
-                AddEntryView(date: selectedDate, meal: .suggested(at: Date())) { _ in toast = "journal.added" }
+            .sheet(item: $addRequest) { request in
+                AddEntryView(date: selectedDate, meal: request.meal, filter: request.filter) { toast = $0 }
+            }
+            .sheet(isPresented: $showCalendar) {
+                MonthCalendarSheet(selected: selectedDate) { selectedDate = $0 }
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
             }
             .confirmationDialog(
-                "journal.delete.title", isPresented: Binding(get: { toDelete != nil }, set: { if !$0 { toDelete = nil } }),
-                titleVisibility: .visible, presenting: toDelete
+                Text(verbatim: selectedEntry?.label ?? ""),
+                isPresented: Binding(get: { selectedEntry != nil }, set: { if !$0 { selectedEntry = nil } }),
+                titleVisibility: .visible, presenting: selectedEntry
             ) { entry in
+                Button("journal.duplicate") { duplicate(entry, on: selectedDate) }
+                if !calendar.isDateInToday(selectedDate) {
+                    Button("journal.copy_today") { duplicate(entry, on: Date()) }
+                }
                 Button("journal.delete", role: .destructive) { delete(entry) }
-            } message: { entry in
-                Text(verbatim: entry.label)
             }
             .kToast($toast)
         }
     }
 
     // MARK: Pieces
+
+    /// F28: step week by week, and jump back to today once away from it.
+    private var weekNavigation: some View {
+        HStack {
+            Button("journal.week.previous", systemImage: "chevron.left") { moveWeek(-1) }
+            Spacer()
+            if !calendar.isDateInToday(selectedDate) {
+                Button("calendar.today") { selectedDate = Date() }
+                    .buttonStyle(.k(.ghost, size: .medium))
+            }
+            Spacer()
+            Button("journal.week.next", systemImage: "chevron.right") { moveWeek(1) }
+        }
+        .labelStyle(.iconOnly)
+        .foregroundStyle(KColor.azure600)
+        .buttonStyle(.plain)
+        .frame(minHeight: KSpace.minTouchTarget)
+    }
 
     private var dayStrip: some View {
         HStack(spacing: 6) {
@@ -141,7 +194,7 @@ struct JournalView: View {
             }
             KListCard {
                 ForEach(meal.entries) { entry in
-                    Button { toDelete = entry } label: {
+                    Button { selectedEntry = entry } label: {
                         KListRow(
                             title: Text(verbatim: entry.label),
                             detail: Text("recipe.ingredient.detail \(Text(entry.quantity, format: .number)) \(entry.unit)")
@@ -168,6 +221,28 @@ struct JournalView: View {
             totals[calendar.startOfDay(for: day)] = calculateConsumedCalories(dayEntries)
         }
         weekCalories = totals
+    }
+
+    private func moveWeek(_ weeks: Int) {
+        selectedDate = calendar.date(byAdding: .day, value: 7 * weeks, to: selectedDate) ?? selectedDate
+    }
+
+    private func duplicate(_ entry: DiaryEntry, on day: Date) {
+        do throws(DomainError) {
+            _ = try env.diary.create(entry.duplicated(on: day))
+            toast = "journal.duplicated"
+        } catch {
+            toast = LocalizedStringKey(error.localizedText)
+        }
+    }
+
+    private func copyPreviousDay() {
+        do throws(DomainError) {
+            try env.copyEntries(from: env.dayBefore(selectedDate), to: selectedDate)
+            toast = "journal.copied"
+        } catch {
+            toast = LocalizedStringKey(error.localizedText)
+        }
     }
 
     private func delete(_ entry: DiaryEntry) {

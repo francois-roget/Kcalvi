@@ -107,4 +107,32 @@ struct DiaryRepositoryTests {
         _ = try diary.create(makeDiaryEntry(date: day, label: "riz"))
         #expect(await iterator.next()?.map(\.label) == ["riz"])
     }
+
+    @Test func recentSourcesAreMostRecentFirstAndDeduplicated() throws {
+        let rice = UUID(), egg = UUID(), tea = UUID()
+        _ = try diary.create(makeDiaryEntry(foodID: rice, date: try date(day: 1)))
+        _ = try diary.create(makeDiaryEntry(foodID: egg, date: try date(day: 2)))
+        _ = try diary.create(makeDiaryEntry(foodID: rice, date: try date(day: 3)))
+        _ = try diary.create(makeDiaryEntry(foodID: tea, date: try date(day: 3)))
+
+        let ids = try diary.recentSources(limit: 10).map { source -> UUID in
+            switch source {
+            case .food(let id, _), .recipe(let id): id
+            }
+        }
+        // Same day: the line written last comes first. Rice appears once, at its latest use.
+        #expect(ids == [tea, rice, egg])
+        #expect(try diary.recentSources(limit: 2).count == 2)
+        #expect(try diary.recentSources(limit: 0).isEmpty)
+    }
+
+    @Test func daysWithEntriesListsOnlyFilledDaysInRange() throws {
+        _ = try diary.create(makeDiaryEntry(date: try date(day: 3, hour: 8)))
+        _ = try diary.create(makeDiaryEntry(date: try date(day: 3, hour: 20)))
+        _ = try diary.create(makeDiaryEntry(date: try date(day: 5)))
+        _ = try diary.create(makeDiaryEntry(date: try date(day: 9)))
+
+        let days = try diary.daysWithEntries(from: try date(day: 1, hour: 0), to: try date(day: 8, hour: 0))
+        #expect(days == [calendar.startOfDay(for: try date(day: 3)), calendar.startOfDay(for: try date(day: 5))])
+    }
 }

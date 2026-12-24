@@ -102,4 +102,47 @@ struct JournalTests {
         #expect(snapshot.weekDays[0] == 320)
         #expect(snapshot.weekBudget == 11_200)
     }
+
+    // MARK: Sprint 4: copy (F15)
+
+    private func line(_ label: String, meal: MealType, on date: Date, calories: Double = 100) -> DiaryEntry {
+        DiaryEntry(
+            date: date, mealType: meal, source: .food(id: UUID(), portionID: nil), quantity: 100, unit: "g",
+            nutrition: .init(calories: calories, protein: 1, carbs: 1, fat: 1), label: label
+        )
+    }
+
+    @Test func `Copying a day keeps meals and frozen values (F15, RM16)`() throws {
+        let env = AppEnvironment.preview()
+        let today = Date()
+        let yesterday = env.dayBefore(today)
+        _ = try env.diary.create(line("Porridge", meal: .breakfast, on: yesterday, calories: 300))
+        _ = try env.diary.create(line("Pâtes", meal: .dinner, on: yesterday, calories: 600))
+
+        let copied = try env.copyEntries(from: yesterday, to: today)
+
+        #expect(copied == 2)
+        let entries = try env.diary.entries(on: today)
+        #expect(Set(entries.map(\.label)) == ["Porridge", "Pâtes"])
+        #expect(entries.first { $0.label == "Pâtes" }?.mealType == .dinner)
+        #expect(entries.first { $0.label == "Pâtes" }?.nutrition.calories == 600)
+        // The source day is untouched.
+        #expect(try env.diary.entries(on: yesterday).count == 2)
+    }
+
+    @Test func `Copying one meal leaves the others behind`() throws {
+        let env = AppEnvironment.preview()
+        let today = Date()
+        let yesterday = env.dayBefore(today)
+        _ = try env.diary.create(line("Porridge", meal: .breakfast, on: yesterday))
+        _ = try env.diary.create(line("Pâtes", meal: .dinner, on: yesterday))
+
+        #expect(try env.copyEntries(from: yesterday, meal: .dinner, to: today) == 1)
+        #expect(try env.diary.entries(on: today).map(\.label) == ["Pâtes"])
+    }
+
+    @Test func `Copying an empty day does nothing`() throws {
+        let env = AppEnvironment.preview()
+        #expect(try env.copyEntries(from: env.dayBefore(Date()), to: Date()) == 0)
+    }
 }

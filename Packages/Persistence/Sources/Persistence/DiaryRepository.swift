@@ -8,6 +8,12 @@ public protocol DiaryRepository {
     /// Entries of the local day containing `date`, ordered by creation.
     func entries(on date: Date) throws(DomainError) -> [DiaryEntry]
     func observeEntries(on date: Date) -> AsyncStream<[DiaryEntry]>
+    /// F07: the foods and recipes used in the diary, most recently used first, one per item
+    /// (a food logged with several portions appears once). Built from history, so it needs
+    /// no storage of its own.
+    func recentSources(limit: Int) throws(DomainError) -> [DiaryEntrySource]
+    /// F29: the local days of `[start, end)` that hold at least one entry, as start-of-day dates.
+    func daysWithEntries(from start: Date, to end: Date) throws(DomainError) -> Set<Date>
     /// RM16: persists exactly the nutrition values and label it is given; the caller computes
     /// them (RM02) and this layer never recomputes them from the live food or recipe.
     func create(_ entry: DiaryEntry) throws(DomainError) -> DiaryEntry
@@ -43,6 +49,35 @@ public final class LocalDiaryRepository: DiaryRepository {
 
     public func observeEntries(on date: Date) -> AsyncStream<[DiaryEntry]> {
         observeChanges(owner: self) { try $0.entries(on: date) }
+    }
+
+    public func recentSources(limit: Int) throws(DomainError) -> [DiaryEntrySource] {
+        guard limit > 0 else { return [] }
+        var descriptor = FetchDescriptor<DiaryEntryModel>(
+            sortBy: [SortDescriptor(\.date, order: .reverse), SortDescriptor(\.createdAt, order: .reverse)]
+        )
+        // Duplicates collapse below, so read more rows than `limit` but never the whole history.
+        descriptor.fetchLimit = max(limit * 10, 200)
+        var seen = Set<UUID>()
+        var result: [DiaryEntrySource] = []
+        for row in try context.fetchOrThrow(descriptor) {
+            let source = row.toDomain().source
+            let item: UUID
+            switch source {
+            case .food(let id, _), .recipe(let id): item = id
+            }
+            guard seen.insert(item).inserted else { continue }
+            result.append(source)
+            if result.count == limit { break }
+        }
+        return result
+    }
+
+    public func daysWithEntries(from start: Date, to end: Date) throws(DomainError) -> Set<Date> {
+        let descriptor = FetchDescriptor<DiaryEntryModel>(
+            predicate: #Predicate { $0.date >= start && $0.date < end }
+        )
+        return Set(try context.fetchOrThrow(descriptor).map { calendar.startOfDay(for: $0.date) })
     }
 
     public func create(_ entry: DiaryEntry) throws(DomainError) -> DiaryEntry {

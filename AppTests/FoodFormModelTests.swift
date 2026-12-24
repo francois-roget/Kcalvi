@@ -85,4 +85,15 @@ struct FoodFormModelTests {
         #expect(edit.deleteError != nil)
         #expect(try env.foods.search("").count == 1)
     }
+
+    @Test func `A search term prefills the name and the saved food is exposed`() throws {
+        let env = AppEnvironment.preview()
+        let model = FoodFormModel(initialName: "Pomme")
+        #expect(model.name == "Pomme")
+        model.calories = 52
+        #expect(model.save(using: env.foods))
+        let saved = try #require(model.savedFood)
+        #expect(saved.name == "Pomme")
+        #expect(try env.foods.findByID(saved.id).nutrition.calories == 52)
+    }
 }

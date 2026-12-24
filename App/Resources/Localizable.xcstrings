@@ -1,246 +1,10 @@
 {
   "sourceLanguage": "fr",
   "strings": {
-    "app.name": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kcalvi"
-          }
-        }
-      }
-    },
-    "tab.today": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aujourd'hui"
-          }
-        }
-      }
-    },
-    "tab.journal": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Journal"
-          }
-        }
-      }
-    },
-    "tab.library": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bibliothèque"
-          }
-        }
-      }
-    },
-    "tab.progress": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Progression"
-          }
-        }
-      }
-    },
-    "today.title %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bonjour %@"
-          }
-        }
-      }
-    },
-    "today.streak %lld": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld jours"
-          }
-        }
-      }
-    },
-    "action.add": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter"
-          }
-        }
-      }
-    },
-    "meal.breakfast": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Petit-déjeuner"
-          }
-        }
-      }
-    },
-    "meal.lunch": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Déjeuner"
-          }
-        }
-      }
-    },
-    "meal.snack": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Collation"
-          }
-        }
-      }
-    },
-    "meal.dinner": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dîner"
-          }
-        }
-      }
-    },
-    "meal.add": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ Ajouter"
-          }
-        }
-      }
-    },
-    "meal.empty": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rien encore"
-          }
-        }
-      }
-    },
-    "unit.kcal": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "kcal"
-          }
-        }
-      }
-    },
-    "macro.protein": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Protéines"
-          }
-        }
-      }
-    },
-    "macro.carbs": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glucides"
-          }
-        }
-      }
-    },
-    "macro.fat": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lipides"
-          }
-        }
-      }
-    },
-    "macro.goal %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/%@ g"
-          }
-        }
-      }
-    },
-    "hero.goal %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/%@"
-          }
-        }
-      }
-    },
-    "hero.calories": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calories"
-          }
-        }
-      }
-    },
-    "hero.burned %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brûlé %@"
-          }
-        }
-      }
-    },
-    "hero.remaining %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restant %@"
-          }
-        }
-      }
-    },
-    "hero.over %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dépassé de %@"
-          }
-        }
-      }
-    },
+    "": {},
+    "×%@": {},
+    "−%@": {},
+    "0": {},
     "a11y.hero %lld %lld %lld %lld": {
       "localizations": {
         "fr": {
@@ -271,372 +35,92 @@
         }
       }
     },
-    "budget.title": {
+    "action.add": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Budget semaine"
+            "value": "Ajouter"
           }
         }
       }
     },
-    "budget.remaining %@": {
+    "action.back": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il te reste %@ kcal"
+            "value": "Retour"
           }
         }
       }
     },
-    "budget.total %@ %@": {
+    "action.cancel": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ / %2$@ kcal"
+            "value": "Annuler"
           }
         }
       }
     },
-    "placeholder.title": {
+    "action.continue": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bientôt disponible"
+            "value": "Continuer"
           }
         }
       }
     },
-    "placeholder.message": {
+    "action.edit": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cet écran arrive dans une prochaine étape."
+            "value": "Modifier"
           }
         }
       }
     },
-    "error.negative": {
+    "action.favorite": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La valeur ne peut pas être négative"
+            "value": "Ajouter aux favoris"
           }
         }
       }
     },
-    "error.invalid": {
+    "action.remove": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisis un nombre valide"
+            "value": "Retirer"
           }
         }
       }
     },
-    "error.range %lld %lld": {
+    "action.save": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisis une valeur entre %1$lld et %2$lld"
+            "value": "Enregistrer"
           }
         }
       }
     },
-    "error.food_in_use": {
+    "action.unfavorite": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cet aliment est utilisé dans une recette"
-          }
-        }
-      }
-    },
-    "error.not_found": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Élément introuvable"
-          }
-        }
-      }
-    },
-    "error.profile_exists": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un profil existe déjà"
-          }
-        }
-      }
-    },
-    "error.storage": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erreur d'enregistrement, réessaie"
-          }
-        }
-      }
-    },
-    "welcome.subtitle": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le suivi calorique simple, pensé pour durer. Ta bibliothèque, tes recettes, ton budget de la semaine."
-          }
-        }
-      }
-    },
-    "welcome.point1": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Encodage en 3 tapes"
-          }
-        }
-      }
-    },
-    "welcome.point2": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Budget hebdomadaire, pas de journée ratée"
-          }
-        }
-      }
-    },
-    "welcome.point3": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "100 % hors ligne, aucune inscription"
-          }
-        }
-      }
-    },
-    "welcome.start": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Commencer"
-          }
-        }
-      }
-    },
-    "welcome.privacy": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tes données restent sur ton iPhone"
-          }
-        }
-      }
-    },
-    "profile.title": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parle-moi de toi"
-          }
-        }
-      }
-    },
-    "profile.subtitle": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ces infos servent uniquement à calculer ton objectif, elles ne quittent pas ton iPhone."
-          }
-        }
-      }
-    },
-    "profile.name": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prénom"
-          }
-        }
-      }
-    },
-    "profile.name.placeholder": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ton prénom"
-          }
-        }
-      }
-    },
-    "profile.age": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Âge"
-          }
-        }
-      }
-    },
-    "profile.height": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taille"
-          }
-        }
-      }
-    },
-    "profile.weight": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poids actuel"
-          }
-        }
-      }
-    },
-    "profile.target": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poids cible"
-          }
-        }
-      }
-    },
-    "profile.activity": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niveau d'activité"
-          }
-        }
-      }
-    },
-    "profile.sex.required": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisis une option"
-          }
-        }
-      }
-    },
-    "sex.male": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Homme"
-          }
-        }
-      }
-    },
-    "sex.female": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Femme"
-          }
-        }
-      }
-    },
-    "unit.years": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ans"
-          }
-        }
-      }
-    },
-    "unit.cm": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "cm"
-          }
-        }
-      }
-    },
-    "unit.kg": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "kg"
-          }
-        }
-      }
-    },
-    "activity.sedentary": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sédentaire"
-          }
-        }
-      }
-    },
-    "activity.sedentary.detail": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Peu ou pas d'exercice"
-          }
-        }
-      }
-    },
-    "activity.light": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Légèrement actif"
-          }
-        }
-      }
-    },
-    "activity.light.detail": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 à 3 séances par semaine"
+            "value": "Retirer des favoris"
           }
         }
       }
@@ -661,6 +145,46 @@
         }
       }
     },
+    "activity.light": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Légèrement actif"
+          }
+        }
+      }
+    },
+    "activity.light.detail": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 à 3 séances par semaine"
+          }
+        }
+      }
+    },
+    "activity.sedentary": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sédentaire"
+          }
+        }
+      }
+    },
+    "activity.sedentary.detail": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peu ou pas d'exercice"
+          }
+        }
+      }
+    },
     "activity.very_active": {
       "localizations": {
         "fr": {
@@ -681,152 +205,191 @@
         }
       }
     },
-    "action.continue": {
+    "add.noresult.message": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continuer"
+            "value": "Essaie un autre nom, ou crée l'aliment dans la bibliothèque."
           }
         }
       }
     },
-    "action.back": {
+    "add.recipe.detail %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retour"
+            "value": "Recette · %@ kcal / portion"
           }
         }
       }
     },
-    "onboarding.step %lld %lld": {
+    "add.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Étape %1$lld sur %2$lld"
+            "value": "Ajouter au journal"
           }
         }
       }
     },
-    "goal.per_day": {
+    "Ajoute un premier aliment.": {},
+    "Annuler": {},
+    "app.name": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calories par jour"
+            "value": "Kcalvi"
           }
         }
       }
     },
-    "goal.maintenance": {
+    "Banane retirée": {},
+    "budget.remaining %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maintien"
+            "value": "Il te reste %@ kcal"
           }
         }
       }
     },
-    "goal.deficit": {
+    "budget.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Déficit"
+            "value": "Budget semaine"
           }
         }
       }
     },
-    "goal.week": {
+    "budget.total %@ %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Semaine"
+            "value": "%1$@ / %2$@ kcal"
           }
         }
       }
     },
-    "goal.pace": {
+    "Calories": {},
+    "Carte %@": {},
+    "Commencer": {},
+    "Continuer": {},
+    "Désactivé": {},
+    "error.food_in_use": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rythme"
+            "value": "Cet aliment est utilisé dans une recette"
           }
         }
       }
     },
-    "goal.pace.value %@": {
+    "error.invalid": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kg / sem."
+            "value": "Saisis un nombre valide"
           }
         }
       }
     },
-    "goal.macros": {
+    "error.negative": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Macros suggérées"
+            "value": "La valeur ne peut pas être négative"
           }
         }
       }
     },
-    "macro.grams %@": {
+    "error.not_found": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ g"
+            "value": "Élément introuvable"
           }
         }
       }
     },
-    "goal.weekly_info": {
+    "error.profile_exists": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le budget hebdomadaire est activé : un écart un jour se compense sur les autres."
+            "value": "Un profil existe déjà"
           }
         }
       }
     },
-    "goal.create": {
+    "error.range %lld %lld": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Créer mon profil"
+            "value": "Saisis une valeur entre %1$lld et %2$lld"
           }
         }
       }
     },
-    "startup.failed.title": {
+    "error.storage": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible d'ouvrir tes données"
+            "value": "Erreur d'enregistrement, réessaie"
           }
         }
       }
     },
-    "startup.failed.message": {
+    "Favoris": {},
+    "food.calories": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ferme l'app et rouvre-la. Si le problème persiste, redémarre ton iPhone."
+            "value": "Calories"
+          }
+        }
+      }
+    },
+    "food.delete": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer l'aliment"
+          }
+        }
+      }
+    },
+    "food.delete.confirm": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer cet aliment ?"
+          }
+        }
+      }
+    },
+    "food.favorite": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter aux favoris"
           }
         }
       }
@@ -851,62 +414,12 @@
         }
       }
     },
-    "food.calories": {
+    "food.portion.add": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calories"
-          }
-        }
-      }
-    },
-    "unit.g": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "g"
-          }
-        }
-      }
-    },
-    "food.ref.100g": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pour 100 g"
-          }
-        }
-      }
-    },
-    "food.ref.100ml": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pour 100 ml"
-          }
-        }
-      }
-    },
-    "food.ref.unit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Par unité"
-          }
-        }
-      }
-    },
-    "food.portions": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Portions usuelles"
+            "value": "+ Ajouter une portion"
           }
         }
       }
@@ -941,12 +454,12 @@
         }
       }
     },
-    "food.portion.add": {
+    "food.portions": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "+ Ajouter une portion"
+            "value": "Portions usuelles"
           }
         }
       }
@@ -961,22 +474,32 @@
         }
       }
     },
-    "food.favorite": {
+    "food.ref.100g": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter aux favoris"
+            "value": "Pour 100 g"
           }
         }
       }
     },
-    "food.title.new": {
+    "food.ref.100ml": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nouvel aliment"
+            "value": "Pour 100 ml"
+          }
+        }
+      }
+    },
+    "food.ref.unit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par unité"
           }
         }
       }
@@ -991,47 +514,237 @@
         }
       }
     },
-    "food.delete": {
+    "food.title.new": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer l'aliment"
+            "value": "Nouvel aliment"
           }
         }
       }
     },
-    "food.delete.confirm": {
+    "goal.create": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer cet aliment ?"
+            "value": "Créer mon profil"
           }
         }
       }
     },
-    "action.save": {
+    "goal.deficit": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrer"
+            "value": "Déficit"
           }
         }
       }
     },
-    "action.cancel": {
+    "goal.macros": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Annuler"
+            "value": "Macros suggérées"
           }
         }
       }
     },
-    "action.remove": {
+    "goal.maintenance": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintien"
+          }
+        }
+      }
+    },
+    "goal.pace": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rythme"
+          }
+        }
+      }
+    },
+    "goal.pace.value %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kg / sem."
+          }
+        }
+      }
+    },
+    "goal.per_day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories par jour"
+          }
+        }
+      }
+    },
+    "goal.week": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine"
+          }
+        }
+      }
+    },
+    "goal.weekly_info": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le budget hebdomadaire est activé : un écart un jour se compense sur les autres."
+          }
+        }
+      }
+    },
+    "hero.burned %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brûlé %@"
+          }
+        }
+      }
+    },
+    "hero.calories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories"
+          }
+        }
+      }
+    },
+    "hero.goal %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/%@"
+          }
+        }
+      }
+    },
+    "hero.over %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépassé de %@"
+          }
+        }
+      }
+    },
+    "hero.remaining %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restant %@"
+          }
+        }
+      }
+    },
+    "ingredient.add": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter"
+          }
+        }
+      }
+    },
+    "ingredient.count": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de portions"
+          }
+        }
+      }
+    },
+    "ingredient.empty": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crée d'abord l'aliment dans ta bibliothèque."
+          }
+        }
+      }
+    },
+    "ingredient.mode.portions": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En portions usuelles"
+          }
+        }
+      }
+    },
+    "ingredient.mode.reference": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En grammes / ml"
+          }
+        }
+      }
+    },
+    "ingredient.quantity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantité"
+          }
+        }
+      }
+    },
+    "ingredient.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un ingrédient"
+          }
+        }
+      }
+    },
+    "journal.added": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté au journal"
+          }
+        }
+      }
+    },
+    "journal.delete": {
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1041,52 +754,134 @@
         }
       }
     },
-    "action.favorite": {
+    "journal.delete.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter aux favoris"
+            "value": "Retirer cette ligne ?"
           }
         }
       }
     },
-    "action.unfavorite": {
+    "journal.empty.message": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retirer des favoris"
+            "value": "Appuie sur + pour ajouter ton premier repas."
           }
         }
       }
     },
-    "library.search": {
+    "journal.empty.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rechercher un aliment ou une recette"
+            "value": "Rien d'encodé ce jour"
           }
         }
       }
     },
-    "library.recipes": {
+    "journal.footnote": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recettes"
+            "value": "Touche une ligne pour la dupliquer ou la retirer."
           }
         }
       }
     },
-    "library.foods": {
+    "journal.removed": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aliments"
+            "value": "Ligne retirée"
+          }
+        }
+      }
+    },
+    "journal.status.in_target": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans la cible"
+          }
+        }
+      }
+    },
+    "journal.status.over": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au-dessus"
+          }
+        }
+      }
+    },
+    "K": {},
+    "kcal": {},
+    "library.count.favorites": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "favoris"
+          }
+        }
+      }
+    },
+    "library.count.foods": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aliments"
+          }
+        }
+      }
+    },
+    "library.count.recipes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "recettes"
+          }
+        }
+      }
+    },
+    "library.empty.action": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer un aliment"
+          }
+        }
+      }
+    },
+    "library.empty.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crée ton premier aliment pour l'ajouter à ton journal."
+          }
+        }
+      }
+    },
+    "library.empty.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta bibliothèque est vide"
           }
         }
       }
@@ -1131,36 +926,6 @@
         }
       }
     },
-    "library.count.foods": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "aliments"
-          }
-        }
-      }
-    },
-    "library.count.recipes": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "recettes"
-          }
-        }
-      }
-    },
-    "library.count.favorites": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "favoris"
-          }
-        }
-      }
-    },
     "library.food.detail %@ %@ %@": {
       "localizations": {
         "fr": {
@@ -1171,342 +936,12 @@
         }
       }
     },
-    "library.recipe.detail %@ %@": {
+    "library.foods": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Portions : %1$@ · %2$@ kcal / portion"
-          }
-        }
-      }
-    },
-    "library.empty.title": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ta bibliothèque est vide"
-          }
-        }
-      }
-    },
-    "library.empty.message": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crée ton premier aliment pour l'ajouter à ton journal."
-          }
-        }
-      }
-    },
-    "library.empty.action": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Créer un aliment"
-          }
-        }
-      }
-    },
-    "library.noresult.title": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun résultat"
-          }
-        }
-      }
-    },
-    "library.noresult.message": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essaie un autre nom ou crée un nouvel aliment."
-          }
-        }
-      }
-    },
-    "ingredient.title": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter un ingrédient"
-          }
-        }
-      }
-    },
-    "ingredient.empty": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crée d'abord l'aliment dans ta bibliothèque."
-          }
-        }
-      }
-    },
-    "library.search.foods": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher un aliment"
-          }
-        }
-      }
-    },
-    "ingredient.mode.reference": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En grammes / ml"
-          }
-        }
-      }
-    },
-    "ingredient.mode.portions": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En portions usuelles"
-          }
-        }
-      }
-    },
-    "ingredient.quantity": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quantité"
-          }
-        }
-      }
-    },
-    "ingredient.count": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nombre de portions"
-          }
-        }
-      }
-    },
-    "ingredient.add": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter"
-          }
-        }
-      }
-    },
-    "recipe.name": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nom"
-          }
-        }
-      }
-    },
-    "recipe.name.placeholder": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex. Bowl skyr banane"
-          }
-        }
-      }
-    },
-    "recipe.servings": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nombre de portions"
-          }
-        }
-      }
-    },
-    "recipe.servings.help %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette recette se divise en %@ portions. Les valeurs ci-dessous sont pour une portion."
-          }
-        }
-      }
-    },
-    "recipe.ingredients": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingrédients"
-          }
-        }
-      }
-    },
-    "recipe.ingredient.add": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ Ajouter un ingrédient"
-          }
-        }
-      }
-    },
-    "recipe.error.no_ingredients": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajoute au moins un ingrédient"
-          }
-        }
-      }
-    },
-    "recipe.per_serving.auto": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Par portion (calcul auto)"
-          }
-        }
-      }
-    },
-    "recipe.per_serving": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Par portion"
-          }
-        }
-      }
-    },
-    "recipe.title.new": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouvelle recette"
-          }
-        }
-      }
-    },
-    "recipe.title.edit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modifier la recette"
-          }
-        }
-      }
-    },
-    "recipe.delete": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer la recette"
-          }
-        }
-      }
-    },
-    "recipe.delete.confirm": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer cette recette ?"
-          }
-        }
-      }
-    },
-    "recipe.ingredient.detail %@ %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@"
-          }
-        }
-      }
-    },
-    "recipe.servings.count %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ portions"
-          }
-        }
-      }
-    },
-    "recipe.total": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total recette"
-          }
-        }
-      }
-    },
-    "recipe.total.value %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kcal"
-          }
-        }
-      }
-    },
-    "recipe.duplicate": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dupliquer"
-          }
-        }
-      }
-    },
-    "recipe.copy.suffix": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " (copie)"
-          }
-        }
-      }
-    },
-    "action.edit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modifier"
+            "value": "Aliments"
           }
         }
       }
@@ -1531,22 +966,304 @@
         }
       }
     },
-    "quantity.unit %@": {
+    "library.noresult.message": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quantité en %@"
+            "value": "Essaie un autre nom ou crée un nouvel aliment."
           }
         }
       }
     },
-    "quantity.favorite": {
+    "library.noresult.title": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter aux favoris"
+            "value": "Aucun résultat"
+          }
+        }
+      }
+    },
+    "library.recipe.detail %@ %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portions : %1$@ · %2$@ kcal / portion"
+          }
+        }
+      }
+    },
+    "library.recipes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recettes"
+          }
+        }
+      }
+    },
+    "library.search": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher un aliment ou une recette"
+          }
+        }
+      }
+    },
+    "library.search.foods": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher un aliment"
+          }
+        }
+      }
+    },
+    "macro.carbs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glucides"
+          }
+        }
+      }
+    },
+    "macro.fat": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipides"
+          }
+        }
+      }
+    },
+    "macro.goal %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/%@ g"
+          }
+        }
+      }
+    },
+    "macro.grams %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ g"
+          }
+        }
+      }
+    },
+    "macro.protein": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protéines"
+          }
+        }
+      }
+    },
+    "meal.add": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ Ajouter"
+          }
+        }
+      }
+    },
+    "meal.breakfast": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petit-déjeuner"
+          }
+        }
+      }
+    },
+    "meal.dinner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dîner"
+          }
+        }
+      }
+    },
+    "meal.empty": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien encore"
+          }
+        }
+      }
+    },
+    "meal.lunch": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjeuner"
+          }
+        }
+      }
+    },
+    "meal.snack": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collation"
+          }
+        }
+      }
+    },
+    "onboarding.step %lld %lld": {
+      "extractionState": "stale",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étape %1$lld sur %2$lld"
+          }
+        }
+      }
+    },
+    "onboarding.step %lld 3": {},
+    "placeholder.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet écran arrive dans une prochaine étape."
+          }
+        }
+      }
+    },
+    "placeholder.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bientôt disponible"
+          }
+        }
+      }
+    },
+    "profile.activity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau d'activité"
+          }
+        }
+      }
+    },
+    "profile.age": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Âge"
+          }
+        }
+      }
+    },
+    "profile.height": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille"
+          }
+        }
+      }
+    },
+    "profile.name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prénom"
+          }
+        }
+      }
+    },
+    "profile.name.placeholder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton prénom"
+          }
+        }
+      }
+    },
+    "profile.sex.required": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis une option"
+          }
+        }
+      }
+    },
+    "profile.subtitle": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces infos servent uniquement à calculer ton objectif, elles ne quittent pas ton iPhone."
+          }
+        }
+      }
+    },
+    "profile.target": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids cible"
+          }
+        }
+      }
+    },
+    "profile.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parle-moi de toi"
+          }
+        }
+      }
+    },
+    "profile.weight": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids actuel"
           }
         }
       }
@@ -1561,6 +1278,16 @@
         }
       }
     },
+    "quantity.favorite": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter aux favoris"
+          }
+        }
+      }
+    },
     "quantity.macro %@ %@": {
       "localizations": {
         "fr": {
@@ -1571,122 +1298,657 @@
         }
       }
     },
-    "add.title": {
+    "quantity.unit %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter au journal"
+            "value": "Quantité en %@"
           }
         }
       }
     },
-    "add.noresult.message": {
+    "Recettes": {},
+    "recipe.copy.suffix": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Essaie un autre nom, ou crée l'aliment dans la bibliothèque."
+            "value": " (copie)"
           }
         }
       }
     },
-    "add.recipe.detail %@": {
+    "recipe.delete": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recette · %@ kcal / portion"
+            "value": "Supprimer la recette"
           }
         }
       }
     },
-    "journal.empty.title": {
+    "recipe.delete.confirm": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rien d'encodé ce jour"
+            "value": "Supprimer cette recette ?"
           }
         }
       }
     },
-    "journal.empty.message": {
+    "recipe.duplicate": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appuie sur + pour ajouter ton premier repas."
+            "value": "Dupliquer"
           }
         }
       }
     },
-    "journal.footnote": {
+    "recipe.error.no_ingredients": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touche une ligne pour la retirer du journal."
+            "value": "Ajoute au moins un ingrédient"
           }
         }
       }
     },
-    "journal.added": {
+    "recipe.ingredient.add": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouté au journal"
+            "value": "+ Ajouter un ingrédient"
           }
         }
       }
     },
-    "journal.removed": {
+    "recipe.ingredient.detail %@ %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ligne retirée"
+            "value": "%1$@ %2$@"
           }
         }
       }
     },
-    "journal.delete.title": {
+    "recipe.ingredients": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retirer cette ligne ?"
+            "value": "Ingrédients"
           }
         }
       }
     },
-    "journal.delete": {
+    "recipe.name": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retirer"
+            "value": "Nom"
           }
         }
       }
     },
-    "journal.status.over": {
+    "recipe.name.placeholder": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Au-dessus"
+            "value": "Ex. Bowl skyr banane"
           }
         }
       }
     },
-    "journal.status.in_target": {
+    "recipe.per_serving": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dans la cible"
+            "value": "Par portion"
+          }
+        }
+      }
+    },
+    "recipe.per_serving.auto": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par portion (calcul auto)"
+          }
+        }
+      }
+    },
+    "recipe.servings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de portions"
+          }
+        }
+      }
+    },
+    "recipe.servings.count %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ portions"
+          }
+        }
+      }
+    },
+    "recipe.servings.help %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette recette se divise en %@ portions. Les valeurs ci-dessous sont pour une portion."
+          }
+        }
+      }
+    },
+    "recipe.title.edit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier la recette"
+          }
+        }
+      }
+    },
+    "recipe.title.new": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle recette"
+          }
+        }
+      }
+    },
+    "recipe.total": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total recette"
+          }
+        }
+      }
+    },
+    "recipe.total.value %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kcal"
+          }
+        }
+      }
+    },
+    "Rien encore": {},
+    "sex.female": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Femme"
+          }
+        }
+      }
+    },
+    "sex.male": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homme"
+          }
+        }
+      }
+    },
+    "startup.failed.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferme l'app et rouvre-la. Si le problème persiste, redémarre ton iPhone."
+          }
+        }
+      }
+    },
+    "startup.failed.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'ouvrir tes données"
+          }
+        }
+      }
+    },
+    "tab.journal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        }
+      }
+    },
+    "tab.library": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliothèque"
+          }
+        }
+      }
+    },
+    "tab.progress": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progression"
+          }
+        }
+      }
+    },
+    "tab.today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd'hui"
+          }
+        }
+      }
+    },
+    "today.streak %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours"
+          }
+        }
+      }
+    },
+    "today.title %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonjour %@"
+          }
+        }
+      }
+    },
+    "Tout": {},
+    "unit.cm": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cm"
+          }
+        }
+      }
+    },
+    "unit.g": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "g"
+          }
+        }
+      }
+    },
+    "unit.kcal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal"
+          }
+        }
+      }
+    },
+    "unit.kg": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kg"
+          }
+        }
+      }
+    },
+    "unit.years": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ans"
+          }
+        }
+      }
+    },
+    "Valeur négative refusée": {},
+    "Voir tout": {},
+    "welcome.point1": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encodage en 3 tapes"
+          }
+        }
+      }
+    },
+    "welcome.point2": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget hebdomadaire, pas de journée ratée"
+          }
+        }
+      }
+    },
+    "welcome.point3": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 % hors ligne, aucune inscription"
+          }
+        }
+      }
+    },
+    "welcome.privacy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes données restent sur ton iPhone"
+          }
+        }
+      }
+    },
+    "welcome.start": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer"
+          }
+        }
+      }
+    },
+    "welcome.subtitle": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le suivi calorique simple, pensé pour durer. Ta bibliothèque, tes recettes, ton budget de la semaine."
+          }
+        }
+      }
+    },
+    "resume.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre plus vite"
+          }
+        }
+      }
+    },
+    "resume.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie une journée passée ou pars de tes favoris pour encoder en quelques tapes."
+          }
+        }
+      }
+    },
+    "resume.copy_yesterday": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier hier"
+          }
+        }
+      }
+    },
+    "resume.copy_previous": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier la veille"
+          }
+        }
+      }
+    },
+    "resume.favorites": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mes favoris"
+          }
+        }
+      }
+    },
+    "journal.copied": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée copiée"
+          }
+        }
+      }
+    },
+    "journal.duplicated": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligne dupliquée"
+          }
+        }
+      }
+    },
+    "journal.duplicate": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dupliquer"
+          }
+        }
+      }
+    },
+    "journal.copy_today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier vers aujourd'hui"
+          }
+        }
+      }
+    },
+    "journal.week.previous": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine précédente"
+          }
+        }
+      }
+    },
+    "journal.week.next": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine suivante"
+          }
+        }
+      }
+    },
+    "calendar.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendrier"
+          }
+        }
+      }
+    },
+    "calendar.today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd'hui"
+          }
+        }
+      }
+    },
+    "calendar.open": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le calendrier"
+          }
+        }
+      }
+    },
+    "calendar.previous": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mois précédent"
+          }
+        }
+      }
+    },
+    "calendar.next": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mois suivant"
+          }
+        }
+      }
+    },
+    "calendar.filled": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "journal rempli"
+          }
+        }
+      }
+    },
+    "action.close": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        }
+      }
+    },
+    "library.filter.recents": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récents"
+          }
+        }
+      }
+    },
+    "add.recents.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien de récent"
+          }
+        }
+      }
+    },
+    "add.recents.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les aliments et recettes que tu ajoutes apparaîtront ici."
+          }
+        }
+      }
+    },
+    "add.create %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer « %@ »"
+          }
+        }
+      }
+    },
+    "add.copy.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier la veille"
+          }
+        }
+      }
+    },
+    "add.copy.detail %@ %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ kcal"
           }
         }
       }

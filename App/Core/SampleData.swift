@@ -29,12 +29,19 @@ extension AppEnvironment {
             RecipeIngredient(recipeID: recipe.id, foodID: banana.id, quantity: 100, unit: "g"),
             RecipeIngredient(recipeID: recipe.id, foodID: granola.id, quantity: 30, unit: "g"),
         ])
-        let today = Date()
-        for (meal, food, grams) in [(MealType.breakfast, skyr, 150.0), (.breakfast, banana, 100), (.lunch, granola, 60)] {
-            _ = try? diary.create(DiaryEntry(
-                date: today, mealType: meal, source: .food(id: food.id, portionID: nil), quantity: grams, unit: "g",
-                nutrition: calculateProportionalNutrition(food: food, quantity: grams), label: food.name
-            ))
+        // `-seed-no-today` leaves today empty to see the "Reprendre plus vite" card.
+        let skipToday = ProcessInfo.processInfo.arguments.contains("-seed-no-today")
+        let days: [(Date, [(MealType, Food, Double)])] = [
+            (Date(), skipToday ? [] : [(.breakfast, skyr, 150), (.breakfast, banana, 100), (.lunch, granola, 60)]),
+            (dayBefore(Date()), [(.breakfast, granola, 50), (.dinner, skyr, 200), (.dinner, banana, 120)]),
+        ]
+        for (day, lines) in days {
+            for (meal, food, grams) in lines {
+                _ = try? diary.create(DiaryEntry(
+                    date: day, mealType: meal, source: .food(id: food.id, portionID: nil), quantity: grams, unit: "g",
+                    nutrition: calculateProportionalNutrition(food: food, quantity: grams), label: food.name
+                ))
+            }
         }
     }
 }
