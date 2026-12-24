@@ -14,6 +14,7 @@ final class AppEnvironment {
     let weights: any WeightRepository
     let profiles: any ProfileRepository
     let badges: any BadgeRepository
+    let data: any DataRepository
 
     private(set) var profile: UserProfile?
     private(set) var isLoaded = false
@@ -34,6 +35,7 @@ final class AppEnvironment {
         weights = LocalWeightRepository(context: context)
         profiles = LocalProfileRepository(context: context)
         badges = LocalBadgeRepository(context: context)
+        data = LocalDataRepository(context: context)
         // Badges follow the data (technical specs 8.3): every diary or activity write refreshes
         // the weeks it touched, from this single place.
         diaryRepository.onDaysChanged = { [weak self] in self?.reconcileBadges(for: $0) }
@@ -54,6 +56,21 @@ final class AppEnvironment {
     func reconcileRecentBadges() {
         let now = Date()
         reconcileBadges(for: [now, Calendar.current.date(byAdding: .day, value: -7, to: now) ?? now])
+    }
+
+    /// Moves the daily goal by `steps` x 50 kcal and refreshes the badges the new goal may change.
+    func adjustDailyGoal(steps: Int) throws(DomainError) {
+        // Read from the store, not the observed mirror, which lags a tap behind.
+        guard var updated = try profiles.current() else { return }
+        updated.dailyCalorieGoal = adjustedDailyGoal(updated.dailyCalorieGoal, steps: steps)
+        _ = try profiles.update(updated)
+        reconcileRecentBadges()
+    }
+
+    /// Erases every stored record; the profile going away sends the root view back to onboarding.
+    func eraseAllData() throws(DomainError) {
+        try data.eraseAll()
+        lastEarned = []
     }
 
     /// F23: consecutive days with something encoded.

@@ -173,6 +173,18 @@ public struct DiaryEntry: Sendable, Equatable, Identifiable {
         self.label = label
     }
 
+    /// F14: the same entry with another quantity and/or meal. The frozen nutrition scales in
+    /// proportion to the quantity already recorded; the live food or recipe is never re-read
+    /// (RM16), since its sheet may have changed since. Nil when either quantity is not positive.
+    public func resized(quantity newQuantity: Double, meal newMeal: MealType? = nil) -> DiaryEntry? {
+        guard newQuantity > 0, quantity > 0 else { return nil }
+        var edited = self
+        edited.quantity = newQuantity
+        edited.nutrition = multiplyNutrition(nutrition, factor: newQuantity / quantity)
+        edited.mealType = newMeal ?? mealType
+        return edited
+    }
+
     /// F15: a copy for another day and/or meal. It gets a new identity and keeps the frozen
     /// quantity, nutrition and label (RM16): a copy never re-reads the live food or recipe.
     public func duplicated(on date: Date, meal: MealType? = nil) -> DiaryEntry {

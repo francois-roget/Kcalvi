@@ -122,7 +122,6 @@ public func activityMultiplier(for level: ActivityLevel) -> Double {
 }
 
 private let kcalPerKgBodyMass = 7700.0
-private let minDailyCalorieGoal = 1200.0
 private let proteinGramsPerKg = 1.6
 private let fatCalorieShare = 0.25
 
@@ -141,7 +140,7 @@ public func calculateDailyDeficit(weeklyRateKg: Double) -> Double {
 }
 
 public func calculateDailyCalorieGoal(tdee: Double, deficit: Double) -> Double {
-    max(minDailyCalorieGoal, (tdee - deficit).rounded())
+    max(dailyGoalRange.lowerBound, (tdee - deficit).rounded())
 }
 
 private func roundToNearest5(_ value: Double) -> Double {

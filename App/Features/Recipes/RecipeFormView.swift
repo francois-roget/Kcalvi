@@ -102,6 +102,7 @@ struct RecipeFormView: View {
         .frame(maxWidth: .infinity)
         .confirmationDialog("recipe.delete.confirm", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("recipe.delete", role: .destructive) { if model.delete(using: env.recipes) { dismiss() } }
+            Button("action.cancel", role: .cancel) {}
         }
     }
 }

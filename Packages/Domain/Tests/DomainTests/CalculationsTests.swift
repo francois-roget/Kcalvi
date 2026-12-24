@@ -182,6 +182,31 @@ struct OnboardingCalculationTests {
     }
 }
 
+@Suite struct DiaryEntryResizeTests {
+    private let entry = DiaryEntry(
+        date: Date(timeIntervalSince1970: 0), mealType: .lunch, source: .food(id: UUID(), portionID: nil), quantity: 100,
+        unit: "g", nutrition: NutritionValues(calories: 200, protein: 10, carbs: 30, fat: 4), label: "Riz"
+    )
+
+    @Test func `Nutrition scales with the new quantity and the identity is kept`() throws {
+        let edited = try #require(entry.resized(quantity: 150))
+        #expect(edited.id == entry.id && edited.source == entry.source && edited.date == entry.date)
+        #expect(edited.quantity == 150)
+        #expect(edited.nutrition == NutritionValues(calories: 300, protein: 15, carbs: 45, fat: 6))
+    }
+
+    @Test func `The meal can change without touching the amounts`() throws {
+        let edited = try #require(entry.resized(quantity: 100, meal: .dinner))
+        #expect(edited.mealType == .dinner)
+        #expect(edited.nutrition == entry.nutrition)
+    }
+
+    @Test func `A quantity that is not positive is refused`() {
+        #expect(entry.resized(quantity: 0) == nil)
+        #expect(entry.resized(quantity: -5) == nil)
+    }
+}
+
 @Suite struct ActivityEstimateTests {
     @Test func `Estimate multiplies the per-minute rate by the duration`() {
         #expect(isClose(estimateCaloriesBurned(kind: .walking, minutes: 30), 141))

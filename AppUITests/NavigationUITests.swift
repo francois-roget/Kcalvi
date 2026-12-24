@@ -2,13 +2,14 @@ import XCTest
 
 /// Taps through the entry points that unit tests cannot reach. The app is launched with the
 /// debug sample data (`-seed-sample-data`): a profile, a month of entries and a streak.
+@MainActor
 final class NavigationUITests: XCTestCase {
     private var app: XCUIApplication!
 
-    override func setUp() {
+    override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-seed-sample-data"]
+        app.launchArguments = ["-reset-data", "-seed-sample-data"]
         app.launch()
     }
 

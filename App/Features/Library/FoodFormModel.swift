@@ -38,6 +38,8 @@ final class FoodFormModel {
     var isFavorite = false
     private(set) var errors: [Field: DomainError] = [:]
     private(set) var deleteError: DomainError?
+    /// Set when a delete was refused because recipes use the food (RM15): how many.
+    var usedInRecipes: Int?
     /// The food written by the last successful `save`, so a caller can use it right away.
     private(set) var savedFood: Food?
 
@@ -146,6 +148,23 @@ final class FoodFormModel {
         guard let original else { return false }
         do throws(DomainError) {
             try repository.delete(original.id)
+            return true
+        } catch {
+            if case .foodInUse(let recipeIDs) = error {
+                usedInRecipes = Set(recipeIDs).count
+                deleteError = nil
+            } else {
+                deleteError = error
+            }
+            return false
+        }
+    }
+
+    /// RM15's safe alternative: the food leaves the library but stays in recipes and history.
+    func archive(using repository: any FoodRepository) -> Bool {
+        guard let original else { return false }
+        do throws(DomainError) {
+            try repository.archive(original.id)
             return true
         } catch {
             deleteError = error

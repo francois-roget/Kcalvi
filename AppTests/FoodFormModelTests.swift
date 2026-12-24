@@ -82,8 +82,24 @@ struct FoodFormModelTests {
 
         let edit = FoodFormModel(editing: food)
         #expect(!edit.delete(using: env.foods))
-        #expect(edit.deleteError != nil)
+        #expect(edit.usedInRecipes == 1)  // the dialog offers "Archiver" instead
+        #expect(edit.deleteError == nil)
         #expect(try env.foods.search("").count == 1)
+    }
+
+    @Test func `Archiving a used food hides it from the library but keeps the recipe whole`() throws {
+        let env = try AppEnvironment(inMemory: true)
+        #expect(filled().save(using: env.foods))
+        let food = try #require(try env.foods.search("Skyr").first)
+        let recipe = Recipe(name: "Bowl", servings: 1)
+        _ = try env.recipes.create(recipe, ingredients: [
+            RecipeIngredient(recipeID: recipe.id, foodID: food.id, quantity: 100, unit: "g"),
+        ])
+
+        #expect(FoodFormModel(editing: food).archive(using: env.foods))
+        #expect(try env.foods.search("").isEmpty)
+        #expect(try env.foods.findByID(food.id).isArchived)
+        #expect(try env.recipes.ingredients(of: recipe.id).count == 1)
     }
 
     @Test func `A search term prefills the name and the saved food is exposed`() throws {

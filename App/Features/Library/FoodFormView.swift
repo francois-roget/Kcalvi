@@ -129,6 +129,17 @@ struct FoodFormView: View {
         .frame(maxWidth: .infinity)
         .confirmationDialog("food.delete.confirm", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("food.delete", role: .destructive) { if model.delete(using: env.foods) { dismiss() } }
+            Button("action.cancel", role: .cancel) {}
+        }
+        .confirmationDialog(
+            "food.inuse.title",
+            isPresented: Binding(get: { model.usedInRecipes != nil }, set: { if !$0 { model.usedInRecipes = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button("food.archive") { if model.archive(using: env.foods) { dismiss() } }
+            Button("action.cancel", role: .cancel) {}
+        } message: {
+            Text("food.inuse.message \(model.usedInRecipes ?? 0)")
         }
     }
 }

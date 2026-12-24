@@ -22,6 +22,7 @@ struct JournalView: View {
     @State private var showCalendar = false
     #endif
     @State private var selectedEntry: DiaryEntry?
+    @State private var editing: DiaryEntry?
     @State private var previousDayHasEntries = false
     @State private var toast: LocalizedStringKey?
 
@@ -99,6 +100,9 @@ struct JournalView: View {
             .sheet(item: $addRequest) { request in
                 AddEntryView(date: selectedDate, meal: request.meal, filter: request.filter) { toast = $0 }
             }
+            .sheet(item: $editing) { entry in
+                EntryEditSheet(entry: entry) { toast = "journal.edited" }
+            }
             .sheet(isPresented: $showCalendar) {
                 MonthCalendarSheet(selected: selectedDate) { selectedDate = $0 }
                     .presentationDetents([.medium, .large])
@@ -109,11 +113,13 @@ struct JournalView: View {
                 isPresented: Binding(get: { selectedEntry != nil }, set: { if !$0 { selectedEntry = nil } }),
                 titleVisibility: .visible, presenting: selectedEntry
             ) { entry in
+                Button("journal.edit") { editing = entry }
                 Button("journal.duplicate") { duplicate(entry, on: selectedDate) }
                 if !calendar.isDateInToday(selectedDate) {
                     Button("journal.copy_today") { duplicate(entry, on: Date()) }
                 }
                 Button("journal.delete", role: .destructive) { delete(entry) }
+                Button("action.cancel", role: .cancel) {}
             }
             .kToast($toast)
         }

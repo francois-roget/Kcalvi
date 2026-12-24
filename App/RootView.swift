@@ -55,6 +55,10 @@ struct RootView: View {
         // `-show-budget` / `-show-badges` open those screens directly (for screenshots).
         if ProcessInfo.processInfo.arguments.contains("-show-budget") {
             NavigationStack { WeeklyBudgetView() }
+        } else if ProcessInfo.processInfo.arguments.contains("-show-settings") {
+            NavigationStack { SettingsScreen() }
+        } else if ProcessInfo.processInfo.arguments.contains("-show-goals") {
+            NavigationStack { GoalsScreen() }
         } else if ProcessInfo.processInfo.arguments.contains("-show-badges") {
             NavigationStack { BadgesScreen() }
         } else {
@@ -63,15 +67,6 @@ struct RootView: View {
         #else
         TodayScreen()
         #endif
-    }
-
-    private func placeholder(_ title: LocalizedStringKey) -> some View {
-        NavigationStack {
-            KEmptyState(symbol: "hammer", title: "placeholder.title", message: "placeholder.message")
-                .frame(maxHeight: .infinity)
-                .background(KColor.sand100.ignoresSafeArea())
-                .navigationTitle(title)
-        }
     }
 }
 

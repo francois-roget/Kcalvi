@@ -15,6 +15,7 @@ struct ProgressScreen: View {
     /// The last five weeks, oldest first; the last one is the current week.
     @State private var weeks: [WeeklyStats] = []
     @State private var badges: [Badge] = []
+    @State private var showSettings = false
     @State private var toast: LocalizedStringKey?
 
     private var inRange: [WeightEntry] {
@@ -53,6 +54,13 @@ struct ProgressScreen: View {
             }
             .background(KColor.sand100.ignoresSafeArea())
             .navigationTitle("tab.progress")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { showSettings = true } label: { Image(systemName: "gearshape") }
+                        .accessibilityLabel("settings.title")
+                }
+            }
+            .navigationDestination(isPresented: $showSettings) { SettingsScreen() }
             .task {
                 for await result in env.weights.observeAll() { weighings = result }
             }

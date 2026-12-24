@@ -44,6 +44,7 @@ struct WeightHistoryView: View {
             titleVisibility: .hidden, presenting: toDelete
         ) { entry in
             Button("journal.delete", role: .destructive) { delete(entry) }
+            Button("action.cancel", role: .cancel) {}
         }
     }
 

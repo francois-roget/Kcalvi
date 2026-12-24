@@ -1,0 +1,173 @@
+import XCTest
+
+/// End-to-end flows that replace the Maestro ones (technical specs 16.2). Each launches the app
+/// with the debug sample data (`-seed-sample-data`): a profile, a few foods and a month of entries.
+@MainActor
+final class FlowUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["-reset-data", "-seed-sample-data"]
+        app.launch()
+    }
+
+    // MARK: Helpers
+
+    private func tab(_ name: String) {
+        let button = app.tabBars.buttons[name]
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "Tab \(name) missing")
+        button.tap()
+    }
+
+    /// Types into the n-th text field of the front sheet and leaves the keyboard open.
+    private func type(_ text: String, intoField index: Int) {
+        let field = app.textFields.element(boundBy: index)
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "Field \(index) missing")
+        field.tap()
+        field.typeText(text)
+    }
+
+    private func tapSave(_ label: String = "Enregistrer") {
+        // The keypad can cover the button: dismiss it by dragging the form. Without a keypad a
+        // downward swipe would close the sheet itself.
+        if app.keyboards.count > 0 { app.swipeDown() }
+        let button = app.buttons[label]
+        for _ in 0..<4 where !button.isHittable { app.swipeUp() }
+        XCTAssertTrue(button.waitForExistence(timeout: 5), "\(label) missing")
+        button.tap()
+    }
+
+    /// An element whose accessibility label contains `text` (merged rows read "title, detail",
+    /// and French numbers use a no-break space as thousands separator).
+    private func element(containing text: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    // MARK: Flows
+
+    func testCreateFoodAppearsInLibrary() {
+        tab("Bibliothèque")
+        app.navigationBars.buttons["Ajouter"].tap()
+        app.buttons["Nouvel aliment"].tap()
+        type("Poulet UITest", intoField: 0)
+        type("165", intoField: 1)
+        type("31", intoField: 2)
+        type("0", intoField: 3)
+        type("4", intoField: 4)
+        tapSave()
+        XCTAssertTrue(app.staticTexts["Poulet UITest"].waitForExistence(timeout: 5), "The new food is not listed")
+    }
+
+    func testRecordWeightFromProgress() {
+        tab("Progression")
+        let record = app.buttons["Enregistrer une pesée"]
+        for _ in 0..<5 where !record.isHittable { app.swipeUp() }
+        record.tap()
+        app.buttons["+0,5"].tap()
+        app.buttons["Enregistrer la pesée"].tap()
+        XCTAssertTrue(app.staticTexts["Pesée enregistrée"].waitForExistence(timeout: 5), "No confirmation after saving the weighing")
+    }
+
+    func testSettingsGoalStepperChangesTheGoal() {
+        tab("Progression")
+        app.navigationBars.buttons["Réglages"].tap()
+        XCTAssertTrue(element(containing: "600 kcal").waitForExistence(timeout: 5))
+        app.buttons["Augmenter de 50 calories"].tap()
+        XCTAssertTrue(element(containing: "650 kcal").waitForExistence(timeout: 5), "The goal did not move by 50")
+        app.buttons["Diminuer de 50 calories"].tap()
+        XCTAssertTrue(element(containing: "600 kcal").waitForExistence(timeout: 5))
+    }
+
+    func testResetAppAsksForConfirmationThenRestartsOnboarding() {
+        tab("Progression")
+        app.navigationBars.buttons["Réglages"].tap()
+        element(containing: "Réinitialiser l'application").tap()
+        // Cancelling must leave everything in place.
+        XCTAssertTrue(app.buttons["Tout effacer"].waitForExistence(timeout: 5), "No confirmation dialog")
+        // The dialog is anchored to its button and has no visible Cancel: a tap elsewhere dismisses it.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap()
+        XCTAssertTrue(app.buttons["Tout effacer"].waitForNonExistence(timeout: 5), "The dialog did not dismiss")
+        XCTAssertTrue(app.navigationBars["Réglages"].exists, "Cancelling left the settings screen")
+        element(containing: "Réinitialiser l'application").tap()
+        app.buttons["Tout effacer"].tap()
+        XCTAssertTrue(app.buttons["Commencer"].waitForExistence(timeout: 10), "Onboarding did not restart after the reset")
+    }
+
+    func testAddFoodToJournalFromToday() {
+        tab("Aujourd'hui")
+        app.navigationBars.buttons["Ajouter"].tap()
+        app.buttons["Ajouter un repas"].tap()
+        let banana = element(containing: "Banane")
+        XCTAssertTrue(banana.waitForExistence(timeout: 5), "The sample food is not offered")
+        banana.tap()
+        let add = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Ajouter au'")).firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 5), "The quantity sheet did not open")
+        add.tap()
+        XCTAssertTrue(element(containing: "Ajouté").waitForExistence(timeout: 5), "No confirmation after adding to the journal")
+    }
+
+    func testCreateRecipeAppearsInLibrary() {
+        tab("Bibliothèque")
+        app.navigationBars.buttons["Ajouter"].tap()
+        app.buttons["Nouvelle recette"].tap()
+        type("Recette UITest", intoField: 0)
+        app.buttons["+ Ajouter un ingrédient"].tap()
+        let skyr = element(containing: "Skyr")
+        XCTAssertTrue(skyr.waitForExistence(timeout: 5), "The ingredient picker lists no food")
+        skyr.tap()
+        // The library's own "Ajouter" stays in the tree behind the sheet: only the sheet's is hittable.
+        XCTAssertTrue(app.buttons["Ajouter"].waitForExistence(timeout: 5), "The ingredient quantity step did not open")
+        let confirm = app.buttons.matching(identifier: "Ajouter").allElementsBoundByIndex.first { $0.isHittable }
+        XCTAssertNotNil(confirm, "No reachable Ajouter button in the ingredient sheet")
+        confirm?.tap()
+        tapSave()
+        XCTAssertTrue(element(containing: "Recette UITest").waitForExistence(timeout: 5), "The new recipe is not listed")
+    }
+
+    func testEditQuantityOfAJournalEntry() {
+        tab("Journal")
+        let row = element(containing: "Granola")
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "The sample entry is not in the journal")
+        row.tap()
+        app.buttons["Modifier la quantité"].tap()
+        XCTAssertTrue(app.navigationBars["Modifier l'entrée"].waitForExistence(timeout: 5), "The editor did not open")
+        let field = app.textFields.element(boundBy: 0)
+        field.tap()
+        field.press(forDuration: 1.0)
+        if app.menuItems["Tout sélectionner"].waitForExistence(timeout: 2) { app.menuItems["Tout sélectionner"].tap() }
+        field.typeText("90")  // the sample entry is 60 g
+        // A swipe would drag the half-height sheet away: close the keypad by tapping its title.
+        app.navigationBars["Modifier l'entrée"].tap()
+        app.buttons["Enregistrer"].tap()
+        XCTAssertTrue(element(containing: "Entrée modifiée").waitForExistence(timeout: 5), "No confirmation after editing")
+        XCTAssertTrue(element(containing: "90 g").waitForExistence(timeout: 5), "The entry still shows its old quantity")
+    }
+
+    func testDeleteAJournalEntry() {
+        tab("Journal")
+        let row = element(containing: "Granola")
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        row.tap()
+        app.buttons["Retirer"].tap()
+        XCTAssertTrue(element(containing: "Ligne retirée").waitForExistence(timeout: 5), "No confirmation after deleting")
+        XCTAssertTrue(row.waitForNonExistence(timeout: 5), "The entry is still listed")
+    }
+
+    /// Acceptance: data survives closing and reopening the app (on-disk store, not in-memory).
+    func testDataSurvivesRelaunch() {
+        tab("Bibliothèque")
+        app.navigationBars.buttons["Ajouter"].tap()
+        app.buttons["Nouvel aliment"].tap()
+        type("Persistant UITest", intoField: 0)
+        type("100", intoField: 1)
+        tapSave()
+        XCTAssertTrue(element(containing: "Persistant UITest").waitForExistence(timeout: 5))
+        app.terminate()
+        app.launchArguments = ["-seed-sample-data"]  // no reset: the store must come back as it was
+        app.launch()
+        tab("Bibliothèque")
+        XCTAssertTrue(element(containing: "Persistant UITest").waitForExistence(timeout: 10), "The food did not survive a relaunch")
+    }
+}

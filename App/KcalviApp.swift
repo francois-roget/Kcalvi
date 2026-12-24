@@ -27,6 +27,8 @@ struct KcalviApp: App {
                 do {
                     let env = try AppEnvironment()
                     #if DEBUG
+                    // `-reset-data` starts from an empty store so UI tests do not see each other's data.
+                    if ProcessInfo.processInfo.arguments.contains("-reset-data") { try? env.eraseAllData() }
                     if ProcessInfo.processInfo.arguments.contains("-seed-sample-data") { env.seedSampleData() }
                     #endif
                     environment = env

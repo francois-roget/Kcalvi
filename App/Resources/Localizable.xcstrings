@@ -1601,26 +1601,6 @@
       }
     },
     "onboarding.step %lld 3": {},
-    "placeholder.message": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cet écran arrive dans une prochaine étape."
-          }
-        }
-      }
-    },
-    "placeholder.title": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bientôt disponible"
-          }
-        }
-      }
-    },
     "profile.activity": {
       "localizations": {
         "fr": {
@@ -2932,6 +2912,458 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvre tes badges et ta série"
+          }
+        }
+      }
+    },
+    "settings.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        }
+      }
+    },
+    "settings.goals": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objectifs"
+          }
+        }
+      }
+    },
+    "settings.goals.edit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mes objectifs"
+          }
+        }
+      }
+    },
+    "settings.goals.detail": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macros et poids cible"
+          }
+        }
+      }
+    },
+    "settings.data": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données"
+          }
+        }
+      }
+    },
+    "settings.reset": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser l'application"
+          }
+        }
+      }
+    },
+    "settings.reset.detail": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efface toutes tes données de cet appareil"
+          }
+        }
+      }
+    },
+    "settings.reset.confirm": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser l'application ?"
+          }
+        }
+      }
+    },
+    "settings.reset.action": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout effacer"
+          }
+        }
+      }
+    },
+    "settings.reset.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton profil, tes aliments, recettes, journal, activités, pesées et badges seront supprimés définitivement. Cette action est irréversible."
+          }
+        }
+      }
+    },
+    "settings.footer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kcalvi 1.0 · hors ligne, sans compte"
+          }
+        }
+      }
+    },
+    "settings.calorie_goal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objectif calorique"
+          }
+        }
+      }
+    },
+    "settings.pace.loss %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perte de poids · %@ kg / semaine"
+          }
+        }
+      }
+    },
+    "settings.pace.gain %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prise de poids · %@ kg / semaine"
+          }
+        }
+      }
+    },
+    "settings.pace.maintain": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintien du poids"
+          }
+        }
+      }
+    },
+    "settings.goal.value %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kcal"
+          }
+        }
+      }
+    },
+    "settings.goal.week %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "semaine %@"
+          }
+        }
+      }
+    },
+    "settings.goal.decrease": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diminuer de 50 calories"
+          }
+        }
+      }
+    },
+    "settings.goal.increase": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Augmenter de 50 calories"
+          }
+        }
+      }
+    },
+    "goals.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objectifs"
+          }
+        }
+      }
+    },
+    "goals.week %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "semaine %@"
+          }
+        }
+      }
+    },
+    "goals.recalculate": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recalculer"
+          }
+        }
+      }
+    },
+    "goals.save": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        }
+      }
+    },
+    "goals.mode.auto": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatique"
+          }
+        }
+      }
+    },
+    "goals.mode.manual": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manuel"
+          }
+        }
+      }
+    },
+    "goals.macro.share %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ des calories"
+          }
+        }
+      }
+    },
+    "goals.macro.decrease": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diminuer de 5 grammes"
+          }
+        }
+      }
+    },
+    "goals.macro.increase": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Augmenter de 5 grammes"
+          }
+        }
+      }
+    },
+    "goals.weight": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids"
+          }
+        }
+      }
+    },
+    "goals.weight.current": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids actuel"
+          }
+        }
+      }
+    },
+    "goals.weight.target": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids cible"
+          }
+        }
+      }
+    },
+    "goals.weight.pace": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rythme"
+          }
+        }
+      }
+    },
+    "goals.weight.pace.value %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kg / semaine"
+          }
+        }
+      }
+    },
+    "goals.weight.eta": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échéance estimée"
+          }
+        }
+      }
+    },
+    "goals.weight.eta.none": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non calculable"
+          }
+        }
+      }
+    },
+    "goals.target.decrease": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diminuer le poids cible de 0,5 kilo"
+          }
+        }
+      }
+    },
+    "goals.target.increase": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Augmenter le poids cible de 0,5 kilo"
+          }
+        }
+      }
+    },
+    "goals.macros": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macros"
+          }
+        }
+      }
+    },
+    "journal.edit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier la quantité"
+          }
+        }
+      }
+    },
+    "journal.edit.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier l'entrée"
+          }
+        }
+      }
+    },
+    "journal.edited": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrée modifiée"
+          }
+        }
+      }
+    },
+    "food.inuse.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet aliment est utilisé dans tes recettes"
+          }
+        }
+      }
+    },
+    "food.inuse.message %lld": {
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Il est utilisé dans %lld recette : le supprimer la fausserait. Archive-le : il disparaît de ta bibliothèque mais reste dans tes recettes et ton historique."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Il est utilisé dans %lld recettes : le supprimer les fausserait. Archive-le : il disparaît de ta bibliothèque mais reste dans tes recettes et ton historique."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "food.archive": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiver"
           }
         }
       }

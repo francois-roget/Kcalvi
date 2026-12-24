@@ -61,6 +61,26 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 ## Fixes after sprint 7
 - [x] Streak pill on Today opens the badges screen (was a plain label)
 - [x] First UI tests (`KcalviUITests`): streak pill, weekly budget card, Progress "Tout voir"
-- [x] `build/` was tracked by mistake (commit 2b9ac28): untracked and ignored; history purge pending the owner's decision
+- [x] `build/` was tracked by mistake: untracked, ignored and purged from the 12 branch commits (re-signed, pack 108 MB to 2 MB)
+## Sprint 8: settings, data management, hardening (F31, section 25, acceptance 38)
+Scope decisions (design vs product spec disagree, flagged to the owner):
+- No placeholder toggles: weekly budget is always on, Monday start is fixed by RM12, evening reminders need notifications (out of MVP). Only real settings ship.
+- "Exporter mes donnees" is V1.1 (SPRINTS "hors scope": CSV/PDF export): not built. Weight unit is kg only.
+- "Reinitialiser l'application" (spec 25) replaces the design's "Reinitialiser la journee".
+- Gear icon in Progress header opens Settings (4 tabs, TECHNICAL_SPECS 4).
+- [x] Persistence: `DataRepository.eraseAll()` + tests
+- [x] Domain: `GoalsDraft` rules (goal +/-50 clamp, auto macros, manual macros, implied pace, ETA) + tests
+- [x] App: `SettingsScreen` (2q): profile card, goal stepper, links, reset with confirmation, footer
+- [x] App: `GoalsScreen` (2r): hero +/-50 / recalculate, Auto/Manual chips, macro cards, weight list, save
+- [x] Goal change refreshes badges (open item from sprint 7)
+- [x] Section 25 audit: every destructive action confirmed (already: diary, activity, weight, food, recipe)
+- [x] Empty/error states review (spec 29-30): dead placeholder removed; "Journee a demarrer" title of design 2s not added
+- [x] Native UI tests replacing Maestro flows: create food, create recipe, add to journal, log weight, reset app
+- [x] QA matrix of the 28 criteria (`tasks/qa-38.md`) with evidence, honest about unverified ones
+- [x] Screenshots on iPhone 18 Pro, commit
+- [x] Added beyond the plan: F14 edit quantity/meal of a diary entry (acceptance criterion that was missing), RM15 Archive flow, explicit Cancel on every dialog
+- [x] Review: 12 UI tests, Domain 79, Persistence 56 tests; QA matrix in `tasks/qa-38.md`
+- [ ] Not done / owner decisions: export (V1.1), weight unit, settings toggles of the design, "Supprimer quand meme" of RM15
+
 ## Phase 5: sprints 8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code

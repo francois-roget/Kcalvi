@@ -72,6 +72,7 @@ struct TodayScreen: View {
             titleVisibility: .visible, presenting: activityToDelete
         ) { activity in
             Button("journal.delete", role: .destructive) { delete(activity) }
+            Button("action.cancel", role: .cancel) {}
         }
         .sheet(item: $addRequest) { request in
             AddEntryView(date: Date(), meal: request.meal, filter: request.filter) { toast = $0 }
