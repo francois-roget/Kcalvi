@@ -36,6 +36,15 @@ extension AppEnvironment {
             _ = try? weights.create(WeightEntry(date: day, weight: kilos))
         }
         _ = try? activities.create(ActivityEntry(date: Date(), name: "Marche", durationMinutes: 30, caloriesBurned: 141))
+        // A month of past lunches so the weekly figures and the 5-week chart have something to show.
+        for daysAgo in 2...30 {
+            let grams = 250.0 + Double(daysAgo * 37 % 160)
+            _ = try? diary.create(DiaryEntry(
+                date: dayBefore(Date(), days: daysAgo), mealType: .lunch, source: .food(id: granola.id, portionID: nil),
+                quantity: grams, unit: "g", nutrition: calculateProportionalNutrition(food: granola, quantity: grams),
+                label: granola.name
+            ))
+        }
         // `-seed-no-today` leaves today empty to see the "Reprendre plus vite" card.
         let skipToday = ProcessInfo.processInfo.arguments.contains("-seed-no-today")
         let days: [(Date, [(MealType, Food, Double)])] = [

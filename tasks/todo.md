@@ -45,5 +45,11 @@ French only via String Catalog. Old Expo code is removed at the final swap (via 
 - [x] Weight entry (2n): steps, delta, chart, last weighings, history with delete
 - [x] Progress tab (2d): weight hero + Swift Charts line with target, last weighings
 - [x] Tests, screenshots, commit
-## Phase 5: sprints 6-8 natively
+## Sprint 6: weekly budget and stats (F18-F20, F30, RM09-RM12): DONE
+- [x] Domain: `DayTotal`, `WeeklyStats` (net, remaining, averages, gap), `weekRemainingDays`, F20 average available + tests
+- [x] Persistence: diary and activity range reads + tests
+- [x] Today card wired on net calories, opens `WeeklyBudgetView` (2o)
+- [x] Progress: current-week stats (F30) and 5-week "calories vs goal" bar chart
+- [x] Day in progress excluded from averages and gap once a day is complete
+## Phase 5: sprints 7-8 natively
 ## Phase 6: QA (28 criteria), security audit, TestFlight via asc, swap + trash old Expo code

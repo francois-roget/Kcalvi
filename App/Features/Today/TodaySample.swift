@@ -27,15 +27,16 @@ struct TodaySnapshot {
     /// Calories per day of the week (Monday first); nil = nothing logged / not yet.
     var weekDays: [Int?]
     var weekBudget: Int
+    /// RM10: net calories of the week so far.
+    var weekConsumed: Int
     /// Today's activities (RM05), shown under the meals.
     var activities: [ActivityEntry] = []
 
     var remaining: Int { goal - consumed + burned }
-    var weekConsumed: Int { weekDays.compactMap { $0 }.reduce(0, +) }
 
     init(
         firstName: String, date: Date, streakDays: Int, consumed: Int, goal: Int, burned: Int,
-        macros: [Macro], meals: [Meal], weekDays: [Int?], weekBudget: Int
+        macros: [Macro], meals: [Meal], weekDays: [Int?], weekBudget: Int, weekConsumed: Int? = nil
     ) {
         self.firstName = firstName
         self.date = date
@@ -47,21 +48,21 @@ struct TodaySnapshot {
         self.meals = meals
         self.weekDays = weekDays
         self.weekBudget = weekBudget
+        self.weekConsumed = weekConsumed ?? weekDays.compactMap { $0 }.reduce(0, +)
     }
 
-    /// Builds the snapshot from stored data. `weekEntries` holds the diary entries of each day of
-    /// the current week, Monday first (empty for days without entries or in the future).
+    /// Builds the snapshot from stored data. `weekTotals` holds the totals of each day of the
+    /// current week, Monday first (RM12).
     init(
-        profile: UserProfile, date: Date, entries: [DiaryEntry], weekEntries: [[DiaryEntry]],
-        activities: [ActivityEntry] = [], today: Date = Date(), calendar: Calendar = .current
+        profile: UserProfile, date: Date, entries: [DiaryEntry], weekTotals: [DayTotal],
+        activities: [ActivityEntry] = []
     ) {
         let summary = DaySummary(entries: entries, goal: profile.dailyCalorieGoal, burned: calculateBurnedCalories(activities))
         let nutrition = summary.consumed
-        let week = weekBoundaries(containing: date, calendar: calendar).start
-        let days: [Int?] = weekEntries.enumerated().map { offset, dayEntries in
-            guard let day = calendar.date(byAdding: .day, value: offset, to: week) else { return nil }
-            if day > today && dayEntries.isEmpty { return nil }
-            return dayEntries.isEmpty ? nil : Int(calculateConsumedCalories(dayEntries).rounded())
+        // Net calories per day (RM06); days with nothing logged, and days to come, stay empty.
+        let days: [Int?] = (0..<7).map { index in
+            guard weekTotals.indices.contains(index), weekTotals[index].isLogged else { return nil }
+            return Int(weekTotals[index].net.rounded())
         }
         self.init(
             firstName: profile.name, date: date, streakDays: 0,
@@ -78,7 +79,8 @@ struct TodaySnapshot {
                     kcal: meal.entries.isEmpty ? nil : Int(meal.calories.rounded())
                 )
             },
-            weekDays: days, weekBudget: Int(calculateWeeklyBudget(dailyGoal: profile.dailyCalorieGoal))
+            weekDays: days, weekBudget: Int(calculateWeeklyBudget(dailyGoal: profile.dailyCalorieGoal)),
+            weekConsumed: Int(calculateWeeklyNetConsumption(dailyNets: weekTotals.map(\.net)).rounded())
         )
         self.activities = activities
     }

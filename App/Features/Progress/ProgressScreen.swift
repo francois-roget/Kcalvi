@@ -12,6 +12,8 @@ struct ProgressScreen: View {
     @State private var range: Range = .days30
     @State private var weighings: [WeightEntry] = []
     @State private var weightModel: WeightFormModel?
+    /// The last five weeks, oldest first; the last one is the current week.
+    @State private var weeks: [WeeklyStats] = []
     @State private var toast: LocalizedStringKey?
 
     private var inRange: [WeightEntry] {
@@ -29,6 +31,8 @@ struct ProgressScreen: View {
                     }
                     .pickerStyle(.segmented)
                     if let profile = env.profile { hero(profile) }
+                    weekStats
+                    weeksChart
                     if !weighings.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("weight.last")
@@ -50,6 +54,12 @@ struct ProgressScreen: View {
             .task {
                 for await result in env.weights.observeAll() { weighings = result }
             }
+            .task {
+                // Any save re-emits: the figures follow edits made elsewhere.
+                for await _ in env.diary.observeEntries(on: Date()) {
+                    weeks = env.recentWeeklyStats(count: 5, endingWith: Date())
+                }
+            }
             .sheet(item: $weightModel) { model in
                 WeightEntryView(model: model) { toast = "weight.saved" }
             }
@@ -58,6 +68,49 @@ struct ProgressScreen: View {
     }
 
     // MARK: Pieces
+
+    /// F30: the current week in four figures.
+    @ViewBuilder private var weekStats: some View {
+        if let week = weeks.last {
+            KCard(tone: .light) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("progress.week")
+                        .font(KFont.overline).textCase(.uppercase).tracking(1.2).foregroundStyle(KColor.textSecondary)
+                    if week.loggedDays.isEmpty {
+                        Text("progress.nodata").font(KFont.bodySm).foregroundStyle(KColor.textSecondary)
+                    } else {
+                        LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)], spacing: 14) {
+                            figure("progress.average", Text("value.kcal \(Text(week.averageNet ?? 0, format: .number.precision(.fractionLength(0))))"))
+                            figure("progress.total", Text("budget.total \(Text(week.totalNet, format: .number.precision(.fractionLength(0)))) \(Text(week.budget, format: .number.precision(.fractionLength(0))))"))
+                            figure("progress.gap", Text("value.kcal \(Text(week.cumulativeGap, format: .number.sign(strategy: .always()).precision(.fractionLength(0))))"))
+                            figure("progress.protein", Text("value.g \(Text(week.averageProtein ?? 0, format: .number.precision(.fractionLength(0))))"))
+                        }
+                    }
+                }
+            }
+            .accessibilityElement(children: .contain)
+        }
+    }
+
+    private func figure(_ label: LocalizedStringKey, _ value: Text) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(KFont.micro).foregroundStyle(KColor.textSecondary)
+            value.font(KFont.tileValue).foregroundStyle(KColor.textPrimary).minimumScaleFactor(0.7).lineLimit(1)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var weeksChart: some View {
+        if weeks.contains(where: { !$0.loggedDays.isEmpty }), let goal = env.profile?.dailyCalorieGoal {
+            KCard(tone: .light) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("progress.bars.title").font(KFont.rowTitle).foregroundStyle(KColor.textPrimary)
+                    Text("progress.bars.subtitle").font(KFont.caption).foregroundStyle(KColor.textSecondary)
+                    WeeklyBarsChart(weeks: weeks, goal: goal).padding(.top, 8)
+                }
+            }
+        }
+    }
 
     private func hero(_ profile: UserProfile) -> some View {
         let change = profile.currentWeight - profile.startWeight

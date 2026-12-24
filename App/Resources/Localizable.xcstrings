@@ -2403,6 +2403,216 @@
           }
         }
       }
+    },
+    "budget.screen.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget de la semaine"
+          }
+        }
+      }
+    },
+    "budget.week %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine %lld"
+          }
+        }
+      }
+    },
+    "budget.available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal disponibles"
+          }
+        }
+      }
+    },
+    "budget.over %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kcal au-dessus du budget"
+          }
+        }
+      }
+    },
+    "budget.day.current": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en cours"
+          }
+        }
+      }
+    },
+    "budget.day.upcoming": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "à venir"
+          }
+        }
+      }
+    },
+    "budget.day.none": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non renseigné"
+          }
+        }
+      }
+    },
+    "budget.per_day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste par jour"
+          }
+        }
+      }
+    },
+    "budget.gap": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écart cumulé"
+          }
+        }
+      }
+    },
+    "value.kcal %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kcal"
+          }
+        }
+      }
+    },
+    "value.g %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ g"
+          }
+        }
+      }
+    },
+    "budget.info": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton budget de la semaine est ton objectif quotidien multiplié par 7. Un jour plus chargé se rattrape les jours suivants, et les calories brûlées sont déduites."
+          }
+        }
+      }
+    },
+    "progress.week": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette semaine"
+          }
+        }
+      }
+    },
+    "progress.average": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne / jour"
+          }
+        }
+      }
+    },
+    "progress.total": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        }
+      }
+    },
+    "progress.gap": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écart à l'objectif"
+          }
+        }
+      }
+    },
+    "progress.protein": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protéines / jour"
+          }
+        }
+      }
+    },
+    "progress.nodata": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien d'encodé cette semaine."
+          }
+        }
+      }
+    },
+    "progress.bars.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories vs objectif"
+          }
+        }
+      }
+    },
+    "progress.bars.subtitle": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne par jour sur 5 semaines"
+          }
+        }
+      }
+    },
+    "progress.bars.a11y": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories moyennes par jour, par semaine"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

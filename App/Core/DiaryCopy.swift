@@ -2,8 +2,8 @@ import Domain
 import Foundation
 
 extension AppEnvironment {
-    func dayBefore(_ date: Date, calendar: Calendar = .current) -> Date {
-        calendar.date(byAdding: .day, value: -1, to: date) ?? date
+    func dayBefore(_ date: Date, days: Int = 1, calendar: Calendar = .current) -> Date {
+        calendar.date(byAdding: .day, value: -days, to: date) ?? date
     }
 
     /// F15: copies the entries of `source` onto `target`, keeping their meals. With `meal`, only

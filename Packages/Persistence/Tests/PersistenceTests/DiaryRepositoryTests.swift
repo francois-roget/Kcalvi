@@ -135,4 +135,14 @@ struct DiaryRepositoryTests {
         let days = try diary.daysWithEntries(from: try date(day: 1, hour: 0), to: try date(day: 8, hour: 0))
         #expect(days == [calendar.startOfDay(for: try date(day: 3)), calendar.startOfDay(for: try date(day: 5))])
     }
+
+    @Test func entriesInRangeCoverWholeDaysAndExcludeTheEnd() throws {
+        _ = try diary.create(makeDiaryEntry(date: try date(day: 2, hour: 23), label: "avant"))
+        _ = try diary.create(makeDiaryEntry(date: try date(day: 3, hour: 0), label: "début"))
+        _ = try diary.create(makeDiaryEntry(date: try date(day: 9, hour: 23), label: "fin"))
+        _ = try diary.create(makeDiaryEntry(date: try date(day: 10, hour: 0), label: "après"))
+
+        let week = try diary.entries(from: try date(day: 3, hour: 15), to: try date(day: 10, hour: 9))
+        #expect(week.map(\.label) == ["début", "fin"])
+    }
 }

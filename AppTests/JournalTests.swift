@@ -92,14 +92,15 @@ struct JournalTests {
             date: Date(), mealType: .breakfast, source: .food(id: UUID(), portionID: nil), quantity: 100, unit: "g",
             nutrition: .init(calories: 320, protein: 20, carbs: 30, fat: 8), label: "Skyr"
         )
-        var week = Array(repeating: [DiaryEntry](), count: 7)
-        week[0] = [entry]
-        let snapshot = TodaySnapshot(profile: profile, date: Date(), entries: [entry], weekEntries: week)
+        let monday = weekBoundaries(containing: Date()).start
+        let week = [DayTotal(date: monday, consumed: calculateConsumedNutrition([entry]), burned: 0)]
+        let snapshot = TodaySnapshot(profile: profile, date: Date(), entries: [entry], weekTotals: week)
         #expect(snapshot.consumed == 320)
         #expect(snapshot.remaining == 1280)
         #expect(snapshot.meals.first?.detail == "Skyr")
         #expect(snapshot.meals.last?.kcal == nil)
         #expect(snapshot.weekDays[0] == 320)
+        #expect(snapshot.weekConsumed == 320)
         #expect(snapshot.weekBudget == 11_200)
     }
 

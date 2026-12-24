@@ -55,6 +55,14 @@ struct ActivityRepositoryTests {
         #expect(throws: DomainError.notFound(entity: "ActivityEntry")) { try activities.delete(entry.id) }
     }
 
+    @Test("Lists activities of a range of days, end excluded")
+    func rangeListing() throws {
+        _ = try activities.create(makeActivity(date: try date(day: 2), name: "avant"))
+        _ = try activities.create(makeActivity(date: try date(day: 3), name: "dedans"))
+        _ = try activities.create(makeActivity(date: try date(day: 10), name: "après"))
+        #expect(try activities.entries(from: try date(day: 3), to: try date(day: 10)).map(\.name) == ["dedans"])
+    }
+
     @Test("Observing a day emits now and after a new entry")
     func observes() async throws {
         var iterator = activities.observeEntries(on: try date(day: 3)).makeAsyncIterator()

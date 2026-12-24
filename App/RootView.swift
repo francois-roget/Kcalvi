@@ -29,13 +29,26 @@ struct RootView: View {
 
     private var tabs: some View {
         TabView(selection: $selection) {
-            Tab("tab.today", systemImage: "sun.max.fill", value: 0) { TodayScreen() }
+            Tab("tab.today", systemImage: "sun.max.fill", value: 0) { todayTab }
             Tab("tab.journal", systemImage: "book.closed", value: 1) { JournalView() }
             Tab("tab.library", systemImage: "books.vertical", value: 2) { LibraryView() }
             Tab("tab.progress", systemImage: "chart.line.uptrend.xyaxis", value: 3) { ProgressScreen() }
         }
         .tint(KColor.azure600)
         .tabBarMinimizeBehavior(.onScrollDown)
+    }
+
+    @ViewBuilder private var todayTab: some View {
+        #if DEBUG
+        // `-show-budget` opens the weekly budget screen directly (for screenshots).
+        if ProcessInfo.processInfo.arguments.contains("-show-budget") {
+            NavigationStack { WeeklyBudgetView() }
+        } else {
+            TodayScreen()
+        }
+        #else
+        TodayScreen()
+        #endif
     }
 
     private func placeholder(_ title: LocalizedStringKey) -> some View {

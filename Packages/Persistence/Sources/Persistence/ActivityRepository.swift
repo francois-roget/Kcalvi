@@ -8,6 +8,8 @@ public protocol ActivityRepository {
     /// Activities of the local day containing `date`, oldest first.
     func entries(on date: Date) throws(DomainError) -> [ActivityEntry]
     func observeEntries(on date: Date) -> AsyncStream<[ActivityEntry]>
+    /// Activities of the local days in `[start, end)`, oldest first (weekly figures).
+    func entries(from start: Date, to end: Date) throws(DomainError) -> [ActivityEntry]
     /// RM14: duration and calories must not be negative.
     func create(_ entry: ActivityEntry) throws(DomainError) -> ActivityEntry
     func update(_ entry: ActivityEntry) throws(DomainError) -> ActivityEntry
@@ -33,6 +35,16 @@ public final class LocalActivityRepository: ActivityRepository {
         guard let end = calendar.date(byAdding: .day, value: 1, to: start) else { return [] }
         let descriptor = FetchDescriptor<ActivityEntryModel>(
             predicate: #Predicate { $0.date >= start && $0.date < end },
+            sortBy: [SortDescriptor(\.date)]
+        )
+        return try context.fetchOrThrow(descriptor).map { $0.toDomain() }
+    }
+
+    public func entries(from start: Date, to end: Date) throws(DomainError) -> [ActivityEntry] {
+        let from = calendar.startOfDay(for: start)
+        let to = calendar.startOfDay(for: end)
+        let descriptor = FetchDescriptor<ActivityEntryModel>(
+            predicate: #Predicate { $0.date >= from && $0.date < to },
             sortBy: [SortDescriptor(\.date)]
         )
         return try context.fetchOrThrow(descriptor).map { $0.toDomain() }

@@ -8,6 +8,8 @@ public protocol DiaryRepository {
     /// Entries of the local day containing `date`, ordered by creation.
     func entries(on date: Date) throws(DomainError) -> [DiaryEntry]
     func observeEntries(on date: Date) -> AsyncStream<[DiaryEntry]>
+    /// Entries of the local days in `[start, end)`, ordered by day then creation (weekly figures).
+    func entries(from start: Date, to end: Date) throws(DomainError) -> [DiaryEntry]
     /// F07: the foods and recipes used in the diary, most recently used first, one per item
     /// (a food logged with several portions appears once). Built from history, so it needs
     /// no storage of its own.
@@ -43,6 +45,16 @@ public final class LocalDiaryRepository: DiaryRepository {
         let descriptor = FetchDescriptor<DiaryEntryModel>(
             predicate: #Predicate { $0.date >= start && $0.date < end },
             sortBy: [SortDescriptor(\.createdAt)]
+        )
+        return try context.fetchOrThrow(descriptor).map { $0.toDomain() }
+    }
+
+    public func entries(from start: Date, to end: Date) throws(DomainError) -> [DiaryEntry] {
+        let from = calendar.startOfDay(for: start)
+        let to = calendar.startOfDay(for: end)
+        let descriptor = FetchDescriptor<DiaryEntryModel>(
+            predicate: #Predicate { $0.date >= from && $0.date < to },
+            sortBy: [SortDescriptor(\.date), SortDescriptor(\.createdAt)]
         )
         return try context.fetchOrThrow(descriptor).map { $0.toDomain() }
     }

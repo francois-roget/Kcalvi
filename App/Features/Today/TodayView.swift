@@ -25,9 +25,14 @@ struct TodayView: View {
                     mealsSection
                     activitySection
                     if let resume { resume }
-                    WeeklyBudgetCard(
-                        days: snapshot.weekDays, consumed: snapshot.weekConsumed, budget: snapshot.weekBudget
-                    )
+                    NavigationLink {
+                        WeeklyBudgetView()
+                    } label: {
+                        WeeklyBudgetCard(
+                            days: snapshot.weekDays, consumed: snapshot.weekConsumed, budget: snapshot.weekBudget
+                        )
+                    }
+                    .buttonStyle(.plain)
                 }
                 .padding(.horizontal, KSpace.screenH)
                 .padding(.bottom, 24)

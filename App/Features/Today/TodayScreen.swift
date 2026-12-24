@@ -5,7 +5,7 @@ import SwiftUI
 struct TodayScreen: View {
     @Environment(AppEnvironment.self) private var env
     @State private var entries: [DiaryEntry] = []
-    @State private var weekEntries: [[DiaryEntry]] = Array(repeating: [], count: 7)
+    @State private var weekTotals: [DayTotal] = []
     @State private var addRequest: AddRequest?
     @State private var activities: [ActivityEntry] = []
     #if DEBUG
@@ -26,7 +26,7 @@ struct TodayScreen: View {
         Group {
             if let profile = env.profile {
                 TodayView(
-                    snapshot: TodaySnapshot(profile: profile, date: Date(), entries: entries, weekEntries: weekEntries, activities: activities),
+                    snapshot: TodaySnapshot(profile: profile, date: Date(), entries: entries, weekTotals: weekTotals, activities: activities),
                     resume: entries.isEmpty ? QuickResumeCard(
                         canCopy: yesterdayHasEntries,
                         onCopy: copyYesterday,
@@ -48,7 +48,10 @@ struct TodayScreen: View {
             }
         }
         .task {
-            for await result in env.activities.observeEntries(on: Date()) { activities = result }
+            for await result in env.activities.observeEntries(on: Date()) {
+                activities = result
+                refreshWeek()
+            }
         }
         #if DEBUG
         .task {
@@ -94,9 +97,6 @@ struct TodayScreen: View {
 
     private func refreshWeek() {
         let start = weekBoundaries(containing: Date(), calendar: calendar).start
-        weekEntries = (0..<7).map { offset in
-            guard let day = calendar.date(byAdding: .day, value: offset, to: start) else { return [] }
-            return (try? env.diary.entries(on: day)) ?? []
-        }
+        weekTotals = (try? env.dayTotals(from: start, days: 7)) ?? []
     }
 }
