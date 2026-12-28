@@ -1,1 +1,0 @@
-export { JournalHeroCard } from './JournalHeroCard';

@@ -1,1 +1,0 @@
-export { EntryFilterBar } from './EntryFilterBar';

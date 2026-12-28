@@ -1,1 +1,0 @@
-export { JournalScreen } from './JournalScreen';

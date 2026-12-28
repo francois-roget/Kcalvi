@@ -1,1 +1,0 @@
-export { FoodsSection } from './FoodsSection';

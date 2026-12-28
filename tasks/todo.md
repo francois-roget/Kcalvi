@@ -2,7 +2,7 @@
 
 Decisions: iOS only (iOS 27, Xcode 27, Swift 6), SwiftUI + @Observable, SwiftData,
 Charts, `Domain` as a local SPM package, multi-portions in the model from day one,
-French only via String Catalog. Old Expo code is removed at the final swap (via `trash`).
+French only via String Catalog. Old Expo code was removed at the final swap (see git history).
 
 ## Phase 0: skeleton
 - [x] Worktree `../Kcalvi-native` on `to-native-swift`
@@ -91,4 +91,4 @@ Scope decisions (design vs product spec disagree, flagged to the owner):
 - [x] CI workflow `.github/workflows/ios.yml` (written and checked locally; not run on GitHub yet)
 - [x] Owner decisions: iOS default file protection, no app-switcher cover, archived-foods screen and weight unit moved to V1.1, stay on SQLite (no iCloud)
 - [ ] TestFlight via asc (needs signing team and owner confirmation)
-- [ ] Final swap: merge into master, trash old Expo code (needs owner confirmation)
+- [x] Final swap: old Expo code removed on this branch (PR to master opened; merge pending)

@@ -1,1 +1,0 @@
-export { EntryResultItem } from './EntryResultItem';

@@ -1,7 +1,7 @@
 # Kcalvi (native iOS)
 
 iOS 27 only, Swift 6 strict concurrency, SwiftUI + `@Observable`, SwiftData, Charts.
-The old Expo/React Native app is being replaced (see `tasks/todo.md`).
+Replaces the former Expo app (removed; see git history before the swap).
 
 # Before writing code
 
@@ -10,7 +10,7 @@ Use the installed skills in `.claude/skills/`: `swiftui-specialist` and `swiftui
 # Specs reference
 
 - Business/product: `specs/Kcalvi_Specifications_Produit_v1.0.md`.
-- Technical (historical, written for the Expo stack; business rules and data model still apply): `specs/TECHNICAL_SPECS.MD`.
+- Technical (historical, written for the former Expo stack; business rules and data model still apply): `specs/TECHNICAL_SPECS.MD`.
 - Screens and components: `specs/design_handoff_kcalvi/`.
 - Sprint planning: `specs/SPRINTS.MD`.
 
