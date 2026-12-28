@@ -1,22 +1,33 @@
-# Expo HAS CHANGED
+# Kcalvi (native iOS)
 
-Read the exact versioned docs at https://docs.expo.dev/versions/v57.0.0/ before writing any code.
+iOS 27 only, Swift 6 strict concurrency, SwiftUI + `@Observable`, SwiftData, Charts.
+Replaces the former Expo app (removed; see git history before the swap).
+
+# Before writing code
+
+Use the installed skills in `.claude/skills/`: `swiftui-specialist` and `swiftui-whats-new-27` for any SwiftUI work, `test-modernizer` for tests, `device-interaction` to verify on the simulator. Their guidance supersedes training knowledge (SDK 27 APIs changed, e.g. `@State` is now a macro).
 
 # Specs reference
 
-- Business/product questions (features, rules, MVP scope, roadmap): `specs/Kcalvi_Specifications_Produit_v1.0.md`.
-- Technical/architecture questions (stack, folder structure, data layer, conventions): `specs/TECHNICAL_SPECS.MD`.
-- Screens, components, interactions (design handoff): `specs/design_handoff_kcalvi/`.
-- Sprint planning and ticket breakdown: `specs/SPRINTS.MD` and `specs/SPRINT1-DETAILS.MD`.
+- Business/product: `specs/Kcalvi_Specifications_Produit_v1.0.md`.
+- Technical (historical, written for the former Expo stack; business rules and data model still apply): `specs/TECHNICAL_SPECS.MD`.
+- Screens and components: `specs/design_handoff_kcalvi/`.
+- Sprint planning: `specs/SPRINTS.MD`.
 
-Always check the relevant file above before answering a spec question or making a product/architecture decision — don't guess from memory of a previous conversation.
+Check the relevant file before answering a spec question; do not guess.
 
-# Internationalization
+# Architecture
 
-All user-facing text must go through i18next (`src/i18n/fr.json` + `t()`), with no hardcoded strings in components — this includes visible text, but also `accessibilityLabel`/`accessibilityHint`, screen/navigation titles, and form validation errors shown to the user.
+- `Packages/Domain`: pure Swift (calculations, validation, badges, `Result` errors). No UIKit/SwiftUI/SwiftData imports. Tested with Swift Testing, run with `swift test`.
+- `Packages/Persistence`: SwiftData models (internal, never exposed), repositories returning Domain value types and throwing `DomainError`, `PersistenceStack.makeContainer`. Depends on Domain only. Schema changes need a new `VersionedSchema` plus a migration stage. Tested with `swift test` on macOS (in-memory store).
+- `App/`: SwiftUI views and view models. Views never touch SwiftData models; they use repositories (`observeSearch`/`observeEntries` streams for live lists).
+- Project file is generated: edit `project.yml`, then `xcodegen generate` (the `.xcodeproj` is not committed).
+- Run everything with `scripts/test.sh`.
 
-`domain/` and `data/repositories/` stay framework- and locale-independent (see `TECHNICAL_SPECS.MD` §2.2): their `Result` error `message` field is a technical fallback only (English, for logs/tests), never displayed directly to the user. UI code must build the displayed text from `error.code` (and any structured fields like `min`/`max`) via `t()`.
+# Localization
+
+All user-facing text goes through the String Catalog (`App/Resources/Localizable.xcstrings`), French only. No hardcoded strings, including accessibility labels, titles and validation messages. `Domain` errors carry a code plus structured fields (never displayed text); the UI builds the message from the code.
 
 # Code comments
 
-All comments in the code must be written in English, regardless of the language used elsewhere (specs, commit messages, UI copy in `fr.json`).
+All code comments in English.

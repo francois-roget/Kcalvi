@@ -1,0 +1,122 @@
+import Domain
+import Persistence
+import SwiftData
+import SwiftUI
+
+/// Composition root: owns the SwiftData container and the repositories, and
+/// mirrors the (single) profile so the root view can gate on onboarding.
+@MainActor @Observable
+final class AppEnvironment {
+    let foods: any FoodRepository
+    let recipes: any RecipeRepository
+    let diary: any DiaryRepository
+    let activities: any ActivityRepository
+    let weights: any WeightRepository
+    let profiles: any ProfileRepository
+    let badges: any BadgeRepository
+    let data: any DataRepository
+
+    private(set) var profile: UserProfile?
+    private(set) var isLoaded = false
+    /// Badges added by the latest write; the root view turns them into a toast.
+    private(set) var lastEarned: [Badge] = []
+
+    @ObservationIgnored private let container: ModelContainer
+
+    init(inMemory: Bool = false) throws {
+        container = try PersistenceStack.makeContainer(inMemory: inMemory)
+        let context = container.mainContext
+        foods = LocalFoodRepository(context: context)
+        recipes = LocalRecipeRepository(context: context)
+        let diaryRepository = LocalDiaryRepository(context: context)
+        let activityRepository = LocalActivityRepository(context: context)
+        diary = diaryRepository
+        activities = activityRepository
+        weights = LocalWeightRepository(context: context)
+        profiles = LocalProfileRepository(context: context)
+        badges = LocalBadgeRepository(context: context)
+        data = LocalDataRepository(context: context)
+        // Badges follow the data (technical specs 8.3): every diary or activity write refreshes
+        // the weeks it touched, from this single place.
+        diaryRepository.onDaysChanged = { [weak self] in self?.reconcileBadges(for: $0) }
+        activityRepository.onDaysChanged = { [weak self] in self?.reconcileBadges(for: $0) }
+    }
+
+    /// Recomputes the badges of the weeks containing `days`, and remembers the new ones.
+    func reconcileBadges(for days: Set<Date>) {
+        guard let goal = (try? profiles.current())?.dailyCalorieGoal else { return }
+        var added: [Badge] = []
+        for weekStart in Set(days.map { weekBoundaries(containing: $0).start }) {
+            if let new = try? badges.reconcile(weekContaining: weekStart, dailyGoal: goal, today: Date()) { added += new }
+        }
+        if !added.isEmpty { lastEarned = added }
+    }
+
+    /// At launch: the week that just ended may have earned its weekly badges.
+    func reconcileRecentBadges() {
+        let now = Date()
+        reconcileBadges(for: [now, Calendar.current.date(byAdding: .day, value: -7, to: now) ?? now])
+    }
+
+    /// Moves the daily goal by `steps` x 50 kcal and refreshes the badges the new goal may change.
+    /// Macros that still equal the suggested ones (automatic mode of the goals screen) follow the
+    /// new goal; macros set by hand are left alone.
+    func adjustDailyGoal(steps: Int) throws(DomainError) {
+        // Read from the store, not the observed mirror, which lags a tap behind.
+        guard var updated = try profiles.current() else { return }
+        let followsSuggestion = updated.hasSuggestedMacros
+        updated.dailyCalorieGoal = adjustedDailyGoal(updated.dailyCalorieGoal, steps: steps)
+        if followsSuggestion {
+            let macros = calculateSuggestedMacros(dailyCalorieGoal: updated.dailyCalorieGoal, currentWeightKg: updated.currentWeight)
+            updated.proteinGoal = macros.protein
+            updated.carbGoal = macros.carbs
+            updated.fatGoal = macros.fat
+        }
+        _ = try profiles.update(updated)
+        reconcileRecentBadges()
+    }
+
+    /// Erases every stored record; the profile going away sends the root view back to onboarding.
+    func eraseAllData() throws(DomainError) {
+        try data.eraseAll()
+        lastEarned = []
+    }
+
+    /// F23: consecutive days with something encoded.
+    func currentStreak() -> Streak {
+        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date()
+        let days = (try? diary.daysWithEntries(from: .distantPast, to: tomorrow)) ?? []
+        return calculateStreak(loggedDays: days, today: Date())
+    }
+
+    /// Follows the profile for the lifetime of the calling task.
+    func observeProfile() async {
+        for await value in profiles.observe() {
+            profile = value
+            isLoaded = true
+        }
+    }
+
+    /// The profile's current weight follows the latest weighing, so goals and estimates that read
+    /// it stay current. Call after any weighing is added, edited or deleted.
+    func syncCurrentWeight() throws(DomainError) {
+        guard var updated = profile, let latest = try weights.all().first, updated.currentWeight != latest.weight else { return }
+        updated.currentWeight = latest.weight
+        _ = try profiles.update(updated)
+    }
+
+    /// A weighing draft that starts from the latest weighing (or the profile's weight).
+    func weightFormModel() -> WeightFormModel {
+        let latest = (try? weights.all())?.first?.weight
+        return WeightFormModel(initial: latest ?? profile?.currentWeight ?? 70, previous: latest)
+    }
+
+    /// In-memory environment for previews and tests. Only previews and tests call it (the force-try
+    /// is never reached by app code), but `#Preview` blocks are compiled in Release too.
+    static func preview(profile: UserProfile? = nil) -> AppEnvironment {
+        // An in-memory container cannot fail in practice; a crash here is a programmer error.
+        let env = try! AppEnvironment(inMemory: true) // swiftlint:disable:this force_try
+        if let profile { _ = try? env.profiles.create(profile) }
+        return env
+    }
+}

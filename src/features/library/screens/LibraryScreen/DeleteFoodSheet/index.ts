@@ -1,1 +1,0 @@
-export { DeleteFoodSheet } from './DeleteFoodSheet';

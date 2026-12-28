@@ -1,0 +1,74 @@
+name: Kcalvi
+options:
+  bundleIdPrefix: be.rogetconcept
+  deploymentTarget:
+    iOS: "27.0"
+  developmentLanguage: fr
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEVELOPMENT_TEAM: 6P5J82AM77
+    CODE_SIGN_STYLE: Automatic
+packages:
+  Domain:
+    path: Packages/Domain
+  Persistence:
+    path: Packages/Persistence
+targets:
+  Kcalvi:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        UIUserInterfaceStyle: Light
+        UIAppFonts:
+          - Manrope_500Medium.ttf
+          - Manrope_600SemiBold.ttf
+          - Manrope_700Bold.ttf
+          - Manrope_800ExtraBold.ttf
+    dependencies:
+      - package: Domain
+      - package: Persistence
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: be.rogetconcept.kcalvi
+        MARKETING_VERSION: "1.0.0"
+        # Build 1 of 1.0.0 was uploaded by the old Expo app (2026-09-03): App Store Connect refuses a duplicate.
+        CURRENT_PROJECT_VERSION: "3"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Kcalvi
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_EMIT_LOC_STRINGS: YES
+  KcalviTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AppTests]
+    dependencies:
+      - target: Kcalvi
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: be.rogetconcept.kcalvi.tests
+  KcalviUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AppUITests]
+    dependencies:
+      - target: Kcalvi
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: be.rogetconcept.kcalvi.uitests
+schemes:
+  Kcalvi:
+    build:
+      targets:
+        Kcalvi: all
+    test:
+      targets: [KcalviTests, KcalviUITests]
