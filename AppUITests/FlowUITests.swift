@@ -132,9 +132,8 @@ final class FlowUITests: XCTestCase {
         element(containing: "Réinitialiser l'application").tap()
         // Cancelling must leave everything in place.
         XCTAssertTrue(app.buttons["Tout effacer"].waitForExistence(timeout: 5), "No confirmation dialog")
-        // The dialog is anchored to its button and has no visible Cancel: a tap elsewhere dismisses it.
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap()
-        XCTAssertTrue(app.buttons["Tout effacer"].waitForNonExistence(timeout: 5), "The dialog did not dismiss")
+        app.buttons["Annuler"].tap()
+        XCTAssertTrue(app.buttons["Tout effacer"].waitForNonExistence(timeout: 5), "The alert did not dismiss")
         XCTAssertTrue(app.navigationBars["Réglages"].exists, "Cancelling left the settings screen")
         element(containing: "Réinitialiser l'application").tap()
         app.buttons["Tout effacer"].tap()
