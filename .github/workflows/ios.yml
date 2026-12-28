@@ -1,20 +1,11 @@
 name: iOS
 
-# Native app (SwiftUI + SwiftData). The Expo workflow in ci.yml is removed at the final swap.
+# Native app (SwiftUI + SwiftData).
+# Disabled on push and PR: GitHub-hosted macOS runners only have Xcode 26 and the app
+# needs Xcode 27. Run it by hand (workflow_dispatch) once an Xcode 27 image exists, then
+# restore the push and pull_request triggers (see git history for the path filters).
 on:
-  push:
-    branches: [master, to-native-swift]
-    paths: &native-paths
-      - "App/**"
-      - "AppTests/**"
-      - "AppUITests/**"
-      - "Packages/**"
-      - "project.yml"
-      - "scripts/**"
-      - ".github/workflows/ios.yml"
-  pull_request:
-    branches: [master]
-    paths: *native-paths
+  workflow_dispatch:
 
 concurrency:
   group: ios-${{ github.ref }}

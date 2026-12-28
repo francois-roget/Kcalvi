@@ -88,7 +88,7 @@ Scope decisions (design vs product spec disagree, flagged to the owner):
 - [x] QA matrix (`tasks/qa-38.md`)
 - [x] Security audit (`tasks/security-audit.md`): risk low; privacy manifest added; two owner decisions open (file protection, app-switcher cover)
 - [x] V1.1 list (`tasks/roadmap-v1.1.md`)
-- [x] CI workflow `.github/workflows/ios.yml` (written and checked locally; not run on GitHub yet)
+- [x] CI workflow `.github/workflows/ios.yml`: manual only (workflow_dispatch) until GitHub runners ship Xcode 27 (macos-latest has Xcode 26.6); run `./scripts/test.sh` locally before merging
 - [x] Owner decisions: iOS default file protection, no app-switcher cover, archived-foods screen and weight unit moved to V1.1, stay on SQLite (no iCloud)
 - [ ] TestFlight via asc (needs signing team and owner confirmation)
 - [x] Final swap: old Expo code removed on this branch (PR to master opened; merge pending)
