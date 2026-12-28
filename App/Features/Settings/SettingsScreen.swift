@@ -51,7 +51,8 @@ struct SettingsScreen: View {
         .navigationTitle("settings.title")
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $showGoals) { GoalsScreen() }
-        .confirmationDialog("settings.reset.confirm", isPresented: $confirmReset, titleVisibility: .visible) {
+        // An alert keeps both choices visible (an anchored confirmation dialog hides Cancel on iOS 27).
+        .alert("settings.reset.confirm", isPresented: $confirmReset) {
             Button("settings.reset.action", role: .destructive) {
                 do throws(DomainError) { try env.eraseAllData() } catch { self.error = error }
             }

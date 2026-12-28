@@ -5,6 +5,9 @@ set -e
 cd "$(dirname "$0")/.."
 # Simulator to test on; override with SIM_DEVICE="iPhone 17e" ./scripts/test.sh
 SIM_DEVICE="${SIM_DEVICE:-iPhone 18 Pro}"
+# Pick one device by id so that several simulators with the same name do not make xcodebuild fail.
+SIM_ID=$(xcrun simctl list devices available | grep -F "    $SIM_DEVICE (" | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | head -n 1)
+if [ -n "$SIM_ID" ]; then DESTINATION="platform=iOS Simulator,id=$SIM_ID"; else DESTINATION="platform=iOS Simulator,name=$SIM_DEVICE,OS=latest"; fi
 (cd Packages/Domain && swift test)
 (cd Packages/Persistence && swift test)
 xcodegen generate
@@ -20,4 +23,4 @@ if [ -n "${RESULT_BUNDLE:-}" ]; then
 fi
 # shellcheck disable=SC2086
 xcodebuild test -project Kcalvi.xcodeproj -scheme Kcalvi \
-  -destination "platform=iOS Simulator,name=$SIM_DEVICE,OS=latest" $ONLY $RESULT_ARGS -quiet
+  -destination "$DESTINATION" $ONLY $RESULT_ARGS -quiet
