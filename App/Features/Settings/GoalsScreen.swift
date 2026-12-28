@@ -6,6 +6,7 @@ struct GoalsScreen: View {
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @State private var model: GoalsModel?
+    @State private var confirmDiscard = false
 
     var body: some View {
         Group {
@@ -14,6 +15,27 @@ struct GoalsScreen: View {
         .background(KColor.sand100.ignoresSafeArea())
         .navigationTitle("goals.title")
         .navigationBarTitleDisplayMode(.inline)
+        // The draft is only written by "Enregistrer": leaving with edits asks first so they are not lost silently.
+        // Hiding the system back button also turns off the swipe-back gesture, which could not ask.
+        .navigationBarBackButtonHidden()
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    if model?.hasChanges == true { confirmDiscard = true } else { dismiss() }
+                } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "chevron.left").fontWeight(.semibold)
+                        Text("action.back")
+                    }
+                }
+            }
+        }
+        .alert("goals.discard.title", isPresented: $confirmDiscard) {
+            Button("goals.discard.action", role: .destructive) { dismiss() }
+            Button("goals.discard.keep", role: .cancel) {}
+        } message: {
+            Text("goals.discard.message")
+        }
         .onAppear {
             if model == nil, let profile = env.profile { model = GoalsModel(profile: profile) }
         }

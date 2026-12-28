@@ -2,6 +2,46 @@
   "sourceLanguage": "fr",
   "strings": {
     "": {},
+    "goals.discard.action": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner"
+          }
+        }
+      }
+    },
+    "goals.discard.keep": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer à modifier"
+          }
+        }
+      }
+    },
+    "goals.discard.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes changements d'objectifs n'ont pas été enregistrés. Si tu pars maintenant, ils seront perdus."
+          }
+        }
+      }
+    },
+    "goals.discard.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner les modifications ?"
+          }
+        }
+      }
+    },
     "·": {},
     "→": {},
     "×%@": {},

@@ -70,6 +70,52 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Pesée enregistrée"].waitForExistence(timeout: 5), "No confirmation after saving the weighing")
     }
 
+    /// Regression check for "the carb goal I set in the settings does not reach the Today circle".
+    func testManualCarbGoalReachesTheTodayScreen() {
+        tab("Aujourd'hui")
+        XCTAssertTrue(element(containing: "160 g").waitForExistence(timeout: 5), "Sample carb goal should start at 160 g")
+        tab("Progression")
+        app.navigationBars.buttons["Réglages"].tap()
+        let goals = element(containing: "Mes objectifs")
+        XCTAssertTrue(goals.waitForExistence(timeout: 5))
+        goals.tap()
+        app.buttons["Manuel"].tap()
+        // Protein, carbs and fat each have an increase button, in that order.
+        let increase = app.buttons.matching(identifier: "Augmenter de 5 grammes")
+        XCTAssertEqual(increase.count, 3)
+        increase.element(boundBy: 1).tap()
+        app.buttons["Enregistrer"].tap()
+        tab("Aujourd'hui")
+        XCTAssertTrue(element(containing: "165 g").waitForExistence(timeout: 5), "The new carb goal did not reach Today")
+    }
+
+    func testLeavingGoalsWithUnsavedChangesAsksFirst() {
+        tab("Progression")
+        app.navigationBars.buttons["Réglages"].tap()
+        element(containing: "Mes objectifs").tap()
+        // Nothing edited yet: going back leaves straight away.
+        app.navigationBars.buttons["Retour"].tap()
+        XCTAssertTrue(app.navigationBars["Réglages"].waitForExistence(timeout: 5), "Back with no change should leave")
+
+        element(containing: "Mes objectifs").tap()
+        app.buttons["Manuel"].tap()
+        app.buttons.matching(identifier: "Augmenter de 5 grammes").element(boundBy: 1).tap()
+        app.navigationBars.buttons["Retour"].tap()
+        XCTAssertTrue(app.staticTexts["Abandonner les modifications ?"].waitForExistence(timeout: 5), "No warning about unsaved changes")
+
+        // Keep editing: still on the goals screen, the edit is kept.
+        app.buttons["Continuer à modifier"].tap()
+        XCTAssertTrue(app.buttons["Enregistrer"].waitForExistence(timeout: 5))
+
+        // Discard: back on the settings, and Today keeps the old carb goal.
+        app.navigationBars.buttons["Retour"].tap()
+        app.buttons["Abandonner"].tap()
+        XCTAssertTrue(app.navigationBars["Réglages"].waitForExistence(timeout: 5), "Discarding should leave the screen")
+        tab("Aujourd'hui")
+        XCTAssertTrue(element(containing: "160 g").waitForExistence(timeout: 5))
+        XCTAssertFalse(element(containing: "165 g").exists, "A discarded change reached Today")
+    }
+
     func testSettingsGoalStepperChangesTheGoal() {
         tab("Progression")
         app.navigationBars.buttons["Réglages"].tap()

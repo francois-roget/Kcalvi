@@ -20,3 +20,11 @@ Rules written after a correction from the owner, so the same mistake is not repe
 
 ## 4. Do not track build output
 - `xcodebuild -derivedDataPath build` wrote into the repo and `git add -A` committed it. `build/` is ignored now. Check `git status --short | head` before `git add -A` when a new output folder appears.
+
+## 5. Warn before silently dropping a draft
+
+A screen that edits a draft and saves only from a button at the bottom (goals) loses the edit when the user goes back without noticing the button (reported 28 Dec 2026).
+
+- Rule: any draft screen with an explicit Save asks before leaving with unsaved changes.
+- Use `.alert`, not `.confirmationDialog`, when the user must see both choices: an anchored dialog on iOS 27 hides its cancel button.
+- A custom back button (an `HStack` of `Image` and `Text`, not a `Label`) is needed to intercept the back action; it also turns off swipe-back.
