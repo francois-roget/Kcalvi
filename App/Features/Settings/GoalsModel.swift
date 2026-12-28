@@ -30,9 +30,7 @@ final class GoalsModel {
         carbs = profile.carbGoal
         fat = profile.fatGoal
         targetWeight = profile.targetWeight
-        let suggested = calculateSuggestedMacros(dailyCalorieGoal: profile.dailyCalorieGoal, currentWeightKg: profile.currentWeight)
-        let matches = suggested.protein == profile.proteinGoal && suggested.carbs == profile.carbGoal && suggested.fat == profile.fatGoal
-        mode = matches ? .automatic : .manual
+        mode = profile.hasSuggestedMacros ? .automatic : .manual
     }
 
     // MARK: Derived figures

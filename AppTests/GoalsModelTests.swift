@@ -115,6 +115,28 @@ struct SettingsEnvironmentTests {
         #expect(try env.profiles.current()?.dailyCalorieGoal == 1650)
     }
 
+    @Test func `The settings stepper moves automatic macros with the goal`() throws {
+        let macros = calculateSuggestedMacros(dailyCalorieGoal: 1900, currentWeightKg: 80)
+        let env = AppEnvironment.preview(profile: UserProfile(
+            name: "A", dailyCalorieGoal: 1900, proteinGoal: macros.protein, carbGoal: macros.carbs, fatGoal: macros.fat,
+            startWeight: 80, currentWeight: 80, targetWeight: 72, sex: .male, age: 30, height: 180, activityLevel: .light
+        ))
+        try env.adjustDailyGoal(steps: 2)  // 2 000
+        let after = calculateSuggestedMacros(dailyCalorieGoal: 2000, currentWeightKg: 80)
+        let stored = try #require(try env.profiles.current())
+        #expect(stored.dailyCalorieGoal == 2000)
+        #expect(stored.carbGoal == after.carbs && stored.carbGoal > macros.carbs)
+        #expect(stored.proteinGoal == after.protein && stored.fatGoal == after.fat)
+    }
+
+    @Test func `The settings stepper leaves hand-set macros alone`() throws {
+        let env = environment()  // 160 g of carbs is not what the formula gives for 1 600 kcal
+        try env.adjustDailyGoal(steps: 2)
+        let stored = try #require(try env.profiles.current())
+        #expect(stored.dailyCalorieGoal == 1700)
+        #expect(stored.proteinGoal == 100 && stored.carbGoal == 160 && stored.fatGoal == 60)
+    }
+
     @Test func `The goal stops at its bounds`() throws {
         let env = environment()
         for _ in 0..<30 { try env.adjustDailyGoal(steps: -1) }

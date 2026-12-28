@@ -50,3 +50,19 @@ struct GoalsTests {
         #expect(recalculatedDailyGoal(for: profile(goal: 1950)) == 1898)
     }
 }
+
+struct SuggestedMacrosFlagTests {
+    private func profile(carbs: Double) -> UserProfile {
+        let macros = calculateSuggestedMacros(dailyCalorieGoal: 1900, currentWeightKg: 80)
+        return UserProfile(
+            name: "A", dailyCalorieGoal: 1900, proteinGoal: macros.protein, carbGoal: carbs, fatGoal: macros.fat,
+            startWeight: 80, currentWeight: 80, targetWeight: 72, sex: .male, age: 30, height: 180, activityLevel: .light
+        )
+    }
+
+    @Test func `Suggested macros are recognised, hand-set ones are not`() {
+        let suggested = calculateSuggestedMacros(dailyCalorieGoal: 1900, currentWeightKg: 80).carbs
+        #expect(profile(carbs: suggested).hasSuggestedMacros)
+        #expect(!profile(carbs: suggested + 5).hasSuggestedMacros)
+    }
+}

@@ -153,3 +153,12 @@ public func calculateSuggestedMacros(dailyCalorieGoal: Double, currentWeightKg: 
     let carbs = roundToNearest5(max(0, dailyCalorieGoal - protein * 4 - fat * 9) / 4)
     return NutritionValues(calories: dailyCalorieGoal, protein: protein, carbs: carbs, fat: fat)
 }
+
+extension UserProfile {
+    /// Whether the stored macros are exactly the suggested ones for the current goal and weight
+    /// (the "automatic" mode of the goals screen), as opposed to macros set by hand.
+    public var hasSuggestedMacros: Bool {
+        let suggested = calculateSuggestedMacros(dailyCalorieGoal: dailyCalorieGoal, currentWeightKg: currentWeight)
+        return suggested.protein == proteinGoal && suggested.carbs == carbGoal && suggested.fat == fatGoal
+    }
+}

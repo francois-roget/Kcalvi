@@ -59,10 +59,19 @@ final class AppEnvironment {
     }
 
     /// Moves the daily goal by `steps` x 50 kcal and refreshes the badges the new goal may change.
+    /// Macros that still equal the suggested ones (automatic mode of the goals screen) follow the
+    /// new goal; macros set by hand are left alone.
     func adjustDailyGoal(steps: Int) throws(DomainError) {
         // Read from the store, not the observed mirror, which lags a tap behind.
         guard var updated = try profiles.current() else { return }
+        let followsSuggestion = updated.hasSuggestedMacros
         updated.dailyCalorieGoal = adjustedDailyGoal(updated.dailyCalorieGoal, steps: steps)
+        if followsSuggestion {
+            let macros = calculateSuggestedMacros(dailyCalorieGoal: updated.dailyCalorieGoal, currentWeightKg: updated.currentWeight)
+            updated.proteinGoal = macros.protein
+            updated.carbGoal = macros.carbs
+            updated.fatGoal = macros.fat
+        }
         _ = try profiles.update(updated)
         reconcileRecentBadges()
     }
