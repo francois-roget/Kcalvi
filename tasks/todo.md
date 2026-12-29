@@ -92,3 +92,15 @@ Scope decisions (design vs product spec disagree, flagged to the owner):
 - [x] Owner decisions: iOS default file protection, no app-switcher cover, archived-foods screen and weight unit moved to V1.1, stay on SQLite (no iCloud)
 - [ ] TestFlight via asc (needs signing team and owner confirmation)
 - [x] Final swap: old Expo code removed on this branch (PR to master opened; merge pending)
+
+## Phase 7: Ciqual reference base (Sprint 9), plan to validate before coding
+Design and owner decisions (Q1 to Q10, 29 Dec 2026): `docs/nutrition-data-analysis.md`. Plan also in `specs/SPRINTS.MD` (Sprint 9).
+- [x] 1. Ciqual 2025_11_03 obtained and analysed (codes fixed: 328 = kcal, 327 = kJ; 143 foods without energy, see Q11). Licence of this edition still to read on the download page
+- [x] 2. `Domain`: `FoodTextNormalizer`, `NutrientValue` (with Ciqual cell parser), `ReferenceFood` (+ `makeFood` copy), `ReferenceEnergy` (Q11 b) + 28 Swift Testing tests; Domain: 107 tests pass
+- [x] 3. `Tools/BuildReferenceDB` (library + CLI + 16 tests): real run on 2025_11_03 gives 3400 foods, 59 calculated energies, 84 excluded, 1.88 MiB. Output not committed yet (goes to `Packages/Reference` in step 4)
+- [ ] 4. `Packages/Reference` (GRDB, read-only, FTS5, ranking) + tests on a reduced fixture database; add both packages to `scripts/test.sh`
+- [ ] 5. App: Ciqual section in the add-entry search, verification sheet, automatic copy to `Food` without duplicates + UI tests (tap every new control)
+- [ ] 6. `aliases.csv` (~200) and portions (~100), local table of empty searches
+- [ ] 7. Settings: "Sources de donnees" screen
+- [ ] 8. Coverage measurement on 200 real entries, acceptance criteria of the analysis (section 15)
+- [ ] Review section when done

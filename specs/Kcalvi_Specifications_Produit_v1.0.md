@@ -2168,6 +2168,17 @@ Le fournisseur doit pouvoir évoluer sans modifier :
 
 ---
 
+## Point ouvert (29 décembre 2026) : qui produit les valeurs nutritionnelles ?
+
+Les consignes de données nutritionnelles (`docs/nutrition-data-analysis.md`) interdisent à un modèle de langage de produire des calories ou des macros, alors que les règles RM-AI01 et RM-AI02 ci-dessus prévoient des estimations IA validées par l'utilisateur. Deux propositions, à trancher au démarrage de la V2 :
+
+- **A. Le modèle identifie, la base chiffre.** Le modèle renvoie seulement une liste structurée (libellé, quantité, unité). Chaque libellé passe par la recherche dans la base de référence (Ciqual) et l'utilisateur corrige chaque ligne avant validation. Aucune valeur nutritionnelle ne vient du modèle : résultat vérifiable, mais limité aux aliments présents dans la référence.
+- **B. Estimation IA explicite.** Le fournisseur propose kcal et macros, toujours présentés comme des estimations (RM-AI01) et validés par l'utilisateur (RM-AI02). Couvre les plats composés et la photo, mais lève l'interdit posé sur les modèles.
+
+Statut : **ouvert**. Aucun développement IA avant cette décision. La photo et la voix restent des idées conservées pour plus tard.
+
+---
+
 # 55. Gestion des données IA
 
 Avant toute intégration IA externe, documenter :

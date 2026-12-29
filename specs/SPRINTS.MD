@@ -147,9 +147,29 @@ Base sur laquelle s'appuient tous les sprints suivants :
 
 ---
 
+## Sprint 9 — Base Ciqual (après le MVP)
+
+**Objectif :** recherche d'aliments par nom dans la table Ciqual embarquée, hors ligne, avec copie dans la bibliothèque (décisions du 29 décembre 2026).
+**Réfère à :** `docs/nutrition-data-analysis.md` (sections 3 à 8 et 14).
+
+- [x] Édition Ciqual 2025_11_03 récupérée et analysée (licence de cette édition encore à lire sur la page de téléchargement)
+- [ ] `Tools/BuildReferenceDB` : XML vers `ciqual.sqlite` (10 constituants, qualificatifs measured/trace/lessThan/missing, FTS5), rapport de conversion
+- [ ] Tests du parseur : virgule décimale, `traces`, `< 0,5`, `-`, vide, format inconnu (échec du build)
+- [ ] `Domain` : `FoodTextNormalizer`, `ReferenceFood`, `NutrientValue` + tests
+- [ ] `Packages/Reference` : ouverture en lecture seule (GRDB), recherche FTS5, classement, tests
+- [ ] Écran d'ajout : section « Base Ciqual », fiche de vérification, copie automatique vers `Food` (`source = "ciqual:<code>"`, sans doublon)
+- [ ] `aliases.csv` (~200 aliments) et portions (~100 aliments) saisis à la main
+- [ ] Table locale des recherches sans résultat (aucun envoi)
+- [ ] Réglages : écran « Sources de données » (crédit Ciqual, licence, édition)
+- [ ] Mesure de couverture sur 200 saisies réelles ; seuils du document d'analyse
+
+**DoD :** les 50 aliments les plus courants sont premiers au classement, recherche sous 50 ms, aucun appel réseau, aucun crash sur valeurs manquantes ou en traces, historique inchangé après remplacement de la base.
+
+---
+
 ## Notes de PM
 
 - **Dépendances dures :** Sprint 3 (Journal) ne peut pas démarrer avant Sprint 1 (Food) et Sprint 2 (Recipe) — c'est le point de convergence de toute la boucle produit, à ne pas sous-estimer en temps.
 - **Risque principal :** `domain/badges` et les streaks (Sprint 7) sont les moins spécifiés dans le doc produit (conditions "indicatives") — prévoir un temps de calibrage plutôt qu'une estimation figée.
-- **Hors scope volontaire (V1.1+) :** scanner code-barres, Open Food Facts, Apple Health, iCloud, export CSV/PDF — à ne pas laisser rentrer par la fenêtre pendant ces 8 sprints.
+- **Hors scope volontaire (V1.1+) :** scanner code-barres (Open Food Facts, après le Sprint 9), Apple Health, iCloud, export CSV/PDF — à ne pas laisser rentrer par la fenêtre pendant ces 8 sprints.
 - Au moment de la rédaction de ce plan, le repo est sur `feature/onboarding` avec un statut propre : merger ce Sprint 0 avant d'ouvrir la branche du Sprint 1.

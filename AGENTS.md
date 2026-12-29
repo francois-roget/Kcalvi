@@ -20,6 +20,8 @@ Check the relevant file before answering a spec question; do not guess.
 
 - `Packages/Domain`: pure Swift (calculations, validation, badges, `Result` errors). No UIKit/SwiftUI/SwiftData imports. Tested with Swift Testing, run with `swift test`.
 - `Packages/Persistence`: SwiftData models (internal, never exposed), repositories returning Domain value types and throwing `DomainError`, `PersistenceStack.makeContainer`. Depends on Domain only. Schema changes need a new `VersionedSchema` plus a migration stage. Tested with `swift test` on macOS (in-memory store).
+- `Packages/Reference` (planned, Sprint 9): read-only Ciqual SQLite (`ciqual.sqlite`) opened with GRDB, FTS5 search, returns Domain value types. Depends on Domain and GRDB only. Never opened by the same module as the SwiftData store; chosen foods are copied into the user library (`Food.source = "ciqual:<code>"`), never referenced. Design: `docs/nutrition-data-analysis.md`.
+- `Tools/BuildReferenceDB` (planned): macOS Swift executable that converts the Ciqual XML to `ciqual.sqlite` (committed, not rebuilt at each build). Shares `FoodTextNormalizer` with the app.
 - `App/`: SwiftUI views and view models. Views never touch SwiftData models; they use repositories (`observeSearch`/`observeEntries` streams for live lists).
 - Project file is generated: edit `project.yml`, then `xcodegen generate` (the `.xcodeproj` is not committed).
 - Run everything with `scripts/test.sh`.
