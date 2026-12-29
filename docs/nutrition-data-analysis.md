@@ -260,13 +260,26 @@ Le script `scripts/test.sh` doit lancer `swift test` pour les deux nouveaux pack
 
 ### 6.3 Classement
 
-Score = pertinence `bm25` (poids : nom 10, alias 5) **puis** départage par :
+Implémenté dans `Packages/Reference/Sources/Reference/SearchRanking.swift` (poids regroupés dans `SearchRanking.Weight`). Tous les aliments retenus par FTS5 sont classés en Swift (quelques centaines au plus), puis les `limit` meilleurs sont lus avec leurs constituants. Score, en points :
 
-1. Correspondance exacte du nom normalisé, puis nom qui commence par la requête.
-2. `popularity` : 100 pour une liste manuelle d'environ 300 aliments courants, sinon calculée par heuristique de généricité (moins de virgules et de qualificatifs dans le libellé = plus générique : « Tomate, crue » avant « Tomate, farcie, surgelée »).
-3. Longueur du libellé.
+| Critère | Points |
+|---|---|
+| Libellé égal à la requête normalisée | +1000 |
+| Le nom de base du libellé (son premier mot : « Riz » dans « Riz blanc, cuit ») est un des mots tapés | +200, et +100 de plus si c'est le premier mot tapé |
+| Entrée « (aliment moyen) » dont le nom de base correspond | +50 |
+| Par mot tapé trouvé dans le premier segment du libellé (avant la première virgule) | +60 |
+| Le premier segment commence par les mots tapés, dans l'ordre | +100 |
+| Mot tapé avec son accent et présent tel quel dans le libellé (« pâtes » contre « pâté ») | +150 par mot |
+| Par mot en trop dans le libellé | -8 |
+| Par virgule dans le libellé | -6 |
+| `popularity` (0 à 100, section 6.4) | +1,5 par point |
+| Pertinence `bm25` de FTS5 | en appoint |
 
-Côté application, les **récents et favoris de l'utilisateur** remontent avant la référence : la bibliothèque personnelle reste la première section, la référence la seconde. Ce classement-là vit dans l'application, pas dans la base de référence, qui ne connaît rien de l'utilisateur.
+Égalité : libellé le plus court, puis identifiant. Résultat prouvé par des tests (`riz` donne « Riz blanc, cru » avant « Son de riz », « blanc de poulet » donne « Poulet blanc... » avant « Jambon de poulet... », « pâtes » donne des pâtes et non du pâté).
+
+Côté application, les **récents et favoris de l'utilisateur** remontent avant la référence : la bibliothèque personnelle reste la première section, la référence la seconde. Ce classement-là vit dans l'application.
+
+**Limites connues, pour le Sprint 9 étape 6** (alias et popularité) : « pomme » renvoie « Pomme de terre, cuite (aliment moyen) » avant « Pomme, chair sans peau, crue (aliment moyen) », « beurre » renvoie le beurre de cacahuète avant le beurre, « pates » sans accent renvoie du pâté, « farine » ne propose pas la farine de blé en premier, « crème fraîche » ne trouve rien (Ciqual écrit « Crème 30% MG, épaisse, rayon frais »). Ce sont des cas d'alias, pas de formule.
 
 ### 6.4 Table de synonymes
 

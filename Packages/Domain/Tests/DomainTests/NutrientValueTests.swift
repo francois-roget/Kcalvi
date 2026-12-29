@@ -60,4 +60,22 @@ struct NutrientValueTests {
         #expect(NutrientValue.calculated(264.7).amount == 264.7)
         #expect(NutrientValue.calculated(264.7).qualifier == .calculated)
     }
+
+    @Test(arguments: [
+        (NutrientQualifier.measured, 12.3 as Double?), (.measured, 0), (.lessThan, 0.5), (.calculated, 264.7),
+        (.trace, nil), (.missing, nil),
+    ])
+    func `A consistent stored pair rebuilds the same value`(qualifier: NutrientQualifier, value: Double?) {
+        let rebuilt = NutrientValue(qualifier: qualifier, value: value)
+        #expect(rebuilt?.qualifier == qualifier)
+        #expect(rebuilt?.value == value)
+    }
+
+    @Test(arguments: [
+        (NutrientQualifier.measured, nil as Double?), (.measured, -1), (.measured, .nan), (.measured, .infinity),
+        (.lessThan, nil), (.calculated, nil), (.trace, 1), (.missing, 0),
+    ])
+    func `An inconsistent stored pair is rejected`(qualifier: NutrientQualifier, value: Double?) {
+        #expect(NutrientValue(qualifier: qualifier, value: value) == nil)
+    }
 }

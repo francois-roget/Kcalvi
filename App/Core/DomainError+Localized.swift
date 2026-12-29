@@ -13,6 +13,8 @@ extension DomainError {
         case .notFound: String(localized: "error.not_found")
         case .profileAlreadyExists: String(localized: "error.profile_exists")
         case .storageFailure: String(localized: "error.storage")
+        case .referenceUnavailable: String(localized: "error.reference_unavailable")
+        case .referenceCorrupt: String(localized: "error.reference_corrupt")
         }
     }
 }

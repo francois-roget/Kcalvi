@@ -765,6 +765,26 @@
         }
       }
     },
+    "error.reference_corrupt": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La base d'aliments est illisible"
+          }
+        }
+      }
+    },
+    "error.reference_unavailable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La base d'aliments est indisponible"
+          }
+        }
+      }
+    },
     "error.storage": {
       "localizations": {
         "fr": {

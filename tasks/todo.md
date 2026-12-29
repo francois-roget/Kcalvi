@@ -98,7 +98,7 @@ Design and owner decisions (Q1 to Q10, 29 Dec 2026): `docs/nutrition-data-analys
 - [x] 1. Ciqual 2025_11_03 obtained and analysed (codes fixed: 328 = kcal, 327 = kJ; 143 foods without energy, see Q11). Licence of this edition still to read on the download page
 - [x] 2. `Domain`: `FoodTextNormalizer`, `NutrientValue` (with Ciqual cell parser), `ReferenceFood` (+ `makeFood` copy), `ReferenceEnergy` (Q11 b) + 28 Swift Testing tests; Domain: 107 tests pass
 - [x] 3. `Tools/BuildReferenceDB` (library + CLI + 16 tests): real run on 2025_11_03 gives 3400 foods, 59 calculated energies, 84 excluded, 1.88 MiB. Output not committed yet (goes to `Packages/Reference` in step 4)
-- [ ] 4. `Packages/Reference` (GRDB, read-only, FTS5, ranking) + tests on a reduced fixture database; add both packages to `scripts/test.sh`
+- [x] 4. `Packages/Reference` (`FoodReferenceStore` actor, GRDB read-only, FTS5, ranking) + 33 tests on the bundled database; `DomainError.referenceUnavailable/referenceCorrupt` + French strings; Domain 109, Persistence 56, tool 16 tests pass; app builds
 - [ ] 5. App: Ciqual section in the add-entry search, verification sheet, automatic copy to `Food` without duplicates + UI tests (tap every new control)
 - [ ] 6. `aliases.csv` (~200) and portions (~100), local table of empty searches
 - [ ] 7. Settings: "Sources de donnees" screen

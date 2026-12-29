@@ -22,19 +22,19 @@ public struct NutrientValue: Sendable, Equatable, Codable {
     /// nil for `trace` and `missing`.
     public let value: Double?
 
-    public static let trace = NutrientValue(qualifier: .trace, value: nil)
-    public static let missing = NutrientValue(qualifier: .missing, value: nil)
+    public static let trace = NutrientValue(trusted: .trace, value: nil)
+    public static let missing = NutrientValue(trusted: .missing, value: nil)
 
     public static func measured(_ value: Double) -> NutrientValue {
-        NutrientValue(qualifier: .measured, value: value)
+        NutrientValue(trusted: .measured, value: value)
     }
 
     public static func lessThan(_ threshold: Double) -> NutrientValue {
-        NutrientValue(qualifier: .lessThan, value: threshold)
+        NutrientValue(trusted: .lessThan, value: threshold)
     }
 
     public static func calculated(_ value: Double) -> NutrientValue {
-        NutrientValue(qualifier: .calculated, value: value)
+        NutrientValue(trusted: .calculated, value: value)
     }
 
     /// The number to use in calculations: traces and thresholds count for 0 (product decision
@@ -47,10 +47,25 @@ public struct NutrientValue: Sendable, Equatable, Codable {
         }
     }
 
-    private init(qualifier: NutrientQualifier, value: Double?) {
+    /// For values built by this type itself, which are consistent by construction.
+    private init(trusted qualifier: NutrientQualifier, value: Double?) {
         self.qualifier = qualifier
         self.value = value
     }
+
+    /// Rebuilds a stored value. Returns nil when the pair is inconsistent (a measured value
+    /// without a number, a negative or non-finite number, a number on a trace or a missing
+    /// value), so a damaged database is detected instead of read.
+    public init?(qualifier: NutrientQualifier, value: Double?) {
+        switch qualifier {
+        case .measured, .lessThan, .calculated:
+            guard let value, value.isFinite, value >= 0 else { return nil }
+        case .trace, .missing:
+            guard value == nil else { return nil }
+        }
+        self.init(trusted: qualifier, value: value)
+    }
+
 
     /// Parses one Ciqual `teneur` cell. Never goes through a naive `Double(...)`: Ciqual uses
     /// decimal commas, `-` for "not provided", `traces`, and `< x` thresholds.
