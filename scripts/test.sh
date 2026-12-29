@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the Domain and Persistence package tests (fast, no simulator) then the app unit tests and
+# Runs the Domain, Persistence and BuildReferenceDB tool tests (fast, no simulator) then the app unit tests and
 # the UI flows. UI_TESTS=0 skips the UI flows (about 3 minutes).
 set -e
 cd "$(dirname "$0")/.."
@@ -10,6 +10,7 @@ SIM_ID=$(xcrun simctl list devices available | grep -F "    $SIM_DEVICE (" | gre
 if [ -n "$SIM_ID" ]; then DESTINATION="platform=iOS Simulator,id=$SIM_ID"; else DESTINATION="platform=iOS Simulator,name=$SIM_DEVICE,OS=latest"; fi
 (cd Packages/Domain && swift test)
 (cd Packages/Persistence && swift test)
+(cd Tools/BuildReferenceDB && swift test)
 xcodegen generate
 if [ "${UI_TESTS:-1}" = "0" ]; then
   ONLY="-only-testing:KcalviTests"
