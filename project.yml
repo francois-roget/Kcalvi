@@ -41,7 +41,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: be.rogetconcept.kcalvi
         MARKETING_VERSION: "1.0.0"
         # Build 1 of 1.0.0 was uploaded by the old Expo app (2026-09-03): App Store Connect refuses a duplicate.
-        CURRENT_PROJECT_VERSION: "4"
+        CURRENT_PROJECT_VERSION: "5"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_CFBundleDisplayName: Kcalvi
