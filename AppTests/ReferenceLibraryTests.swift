@@ -68,4 +68,43 @@ struct ReferenceLibraryTests {
         for _ in 0..<10 { model.showMore() }
         #expect(model.limit == ReferenceSearchModel.maxResults)
     }
+
+    @Test func `A search that stays empty is counted in the local log`() async throws {
+        let env = AppEnvironment.preview()
+        let model = ReferenceSearchModel()
+        let key = model.key(for: "  Stoemp  ")
+        await model.run(key, repository: env.reference, foods: env.foods)
+        await model.recordIfStillEmpty(key, delay: .milliseconds(5), alsoEmpty: { true }, log: env.searchLog)
+        await model.recordIfStillEmpty(key, delay: .milliseconds(5), alsoEmpty: { true }, log: env.searchLog)
+
+        let logged = try env.searchLog.allEmpty()
+        #expect(logged.map(\.query) == ["stoemp"])
+        #expect(logged.first?.count == 2)
+    }
+
+    @Test func `A search with a result, or with a hit in the user library, is not counted`() async throws {
+        let env = AppEnvironment.preview()
+        let model = ReferenceSearchModel()
+
+        let found = model.key(for: "riz")
+        await model.run(found, repository: env.reference, foods: env.foods)
+        await model.recordIfStillEmpty(found, delay: .milliseconds(5), alsoEmpty: { true }, log: env.searchLog)
+
+        let mine = model.key(for: "bowl maison")
+        await model.run(mine, repository: env.reference, foods: env.foods)
+        await model.recordIfStillEmpty(mine, delay: .milliseconds(5), alsoEmpty: { false }, log: env.searchLog)
+
+        #expect(try env.searchLog.allEmpty().isEmpty)
+    }
+
+    @Test func `A query changed during the wait is never counted`() async throws {
+        let env = AppEnvironment.preview()
+        let model = ReferenceSearchModel()
+        let key = model.key(for: "stoe")
+        await model.run(key, repository: env.reference, foods: env.foods)
+        let wait = Task { await model.recordIfStillEmpty(key, delay: .seconds(5), alsoEmpty: { true }, log: env.searchLog) }
+        wait.cancel()
+        await wait.value
+        #expect(try env.searchLog.allEmpty().isEmpty)
+    }
 }

@@ -39,7 +39,9 @@ struct ReferenceLibraryPicker: View {
                 ToolbarItem(placement: .cancellationAction) { Button("action.close") { dismiss() } }
             }
             .task(id: model.key(for: query)) {
-                await model.run(model.key(for: query), repository: env.reference, foods: env.foods)
+                let key = model.key(for: query)
+                await model.run(key, repository: env.reference, foods: env.foods)
+                await model.recordIfStillEmpty(key, alsoEmpty: { true }, log: env.searchLog)
             }
             .onChange(of: query) { model.resetLimit() }
             .sheet(item: $chosen) { food in

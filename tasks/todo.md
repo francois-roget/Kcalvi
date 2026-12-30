@@ -100,7 +100,7 @@ Design and owner decisions (Q1 to Q10, 29 Dec 2026): `docs/nutrition-data-analys
 - [x] 3. `Tools/BuildReferenceDB` (library + CLI + 16 tests): real run on 2025_11_03 gives 3400 foods, 59 calculated energies, 84 excluded, 1.88 MiB. Output not committed yet (goes to `Packages/Reference` in step 4)
 - [x] 4. `Packages/Reference` (`FoodReferenceStore` actor, GRDB read-only, FTS5, ranking) + 33 tests on the bundled database; `DomainError.referenceUnavailable/referenceCorrupt` + French strings; Domain 109, Persistence 56, tool 16 tests pass; app builds
 - [x] 5. App: "Base Ciqual" section in the add-entry search (10 rows + "Voir plus", max 50), quantity sheet as verification sheet (source, calculated-energy and missing-value notices), copy to `Food` on add without duplicates (`FoodRepository.findBySource`, `AppEnvironment.addToLibrary`), library entry point "Ajouter depuis Ciqual" (`ReferenceLibraryPicker`) + 5 unit tests, 1 Persistence test, 2 UI tests; `scripts/test.sh` green
-- [ ] 6. `aliases.csv` (~200) and portions (~100), local table of empty searches
+- [x] 6. Curation files (`Tools/BuildReferenceDB/curation/`: 292 aliases, 170 portions, 146 popularity values, each row repeats the Ciqual name and is checked at build), alias-aware ranking, local log of empty searches (`SchemaV2` + lightweight migration, `SearchLogRepository`, `EmptySearch.csv` for the export); Domain 112, Persistence 63, Reference 44, tool 24 tests
 - [ ] 7. Settings: "Sources de donnees" screen
 - [ ] 8. Coverage measurement on 200 real entries, acceptance criteria of the analysis (section 15)
 - [ ] Review section when done

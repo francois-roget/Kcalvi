@@ -16,6 +16,8 @@ final class AppEnvironment {
     let profiles: any ProfileRepository
     let badges: any BadgeRepository
     let data: any DataRepository
+    /// Searches that found nothing, kept on the device only (Q9).
+    let searchLog: any SearchLogRepository
     /// Read-only Ciqual database; chosen foods are copied into `foods`, never referenced (D4).
     let reference: any FoodReferenceRepository
 
@@ -40,6 +42,7 @@ final class AppEnvironment {
         profiles = LocalProfileRepository(context: context)
         badges = LocalBadgeRepository(context: context)
         data = LocalDataRepository(context: context)
+        searchLog = LocalSearchLogRepository(context: context)
         // Badges follow the data (technical specs 8.3): every diary or activity write refreshes
         // the weeks it touched, from this single place.
         diaryRepository.onDaysChanged = { [weak self] in self?.reconcileBadges(for: $0) }

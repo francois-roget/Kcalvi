@@ -239,3 +239,23 @@ final class BadgeModel {
         periodEnd = badge.periodEnd
     }
 }
+
+/// A search that found nothing, counted per query (see `EmptySearch`). Local only.
+@Model
+final class EmptySearchModel {
+    @Attribute(.unique) var query: String
+    var count: Int
+    var firstSeen: Date
+    var lastSeen: Date
+
+    init(query: String, at date: Date) {
+        self.query = query
+        count = 1
+        firstSeen = date
+        lastSeen = date
+    }
+
+    func toDomain() -> EmptySearch {
+        EmptySearch(query: query, count: count, firstSeen: firstSeen, lastSeen: lastSeen)
+    }
+}

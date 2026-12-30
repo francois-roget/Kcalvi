@@ -16,9 +16,17 @@ enum SchemaV1: VersionedSchema {
     }
 }
 
+/// Sprint 9: adds the local log of searches that found nothing. A new entity only, so the
+/// migration is lightweight.
+enum SchemaV2: VersionedSchema {
+    static var versionIdentifier: Schema.Version { Schema.Version(2, 0, 0) }
+
+    static var models: [any PersistentModel.Type] { SchemaV1.models + [EmptySearchModel.self] }
+}
+
 enum KcalviMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self] }
-    static var stages: [MigrationStage] { [] }
+    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self] }
+    static var stages: [MigrationStage] { [.lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self)] }
 }
 
 public enum PersistenceStack {
@@ -31,8 +39,14 @@ public enum PersistenceStack {
             inMemory
             ? ModelConfiguration(UUID().uuidString, isStoredInMemoryOnly: true)
             : ModelConfiguration()
-        return try ModelContainer(
-            for: Schema(versionedSchema: SchemaV1.self),
+        return try makeContainer(configuration: configuration)
+    }
+
+    /// The container for an explicit store location (the migration test opens an old file with it).
+    @MainActor
+    static func makeContainer(configuration: ModelConfiguration) throws -> ModelContainer {
+        try ModelContainer(
+            for: Schema(versionedSchema: SchemaV2.self),
             migrationPlan: KcalviMigrationPlan.self,
             configurations: configuration
         )

@@ -1,4 +1,5 @@
 import Domain
+import Foundation
 import Observation
 import Persistence
 import Reference
@@ -55,5 +56,17 @@ final class ReferenceSearchModel {
     /// Re-reads which results are already copied (after an add).
     func refreshLibrary(foods: any FoodRepository) {
         inLibrary = Set(results.map(\.librarySource).filter { (try? foods.findBySource($0)) != nil })
+    }
+
+    /// Counts the search in the local log once it has stayed empty for `delay` (a query still being
+    /// typed is cancelled by the next keystroke and never counted). `alsoEmpty` says whether
+    /// everything else on the screen (the user's own foods and recipes) found nothing too.
+    func recordIfStillEmpty(
+        _ key: Key, delay: Duration = .seconds(2), alsoEmpty: () -> Bool, log: any SearchLogRepository
+    ) async {
+        guard !key.query.isEmpty else { return }
+        try? await Task.sleep(for: delay)
+        guard !Task.isCancelled, results.isEmpty, failure == nil, alsoEmpty() else { return }
+        try? log.recordEmpty(query: key.query, at: Date())
     }
 }

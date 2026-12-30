@@ -135,7 +135,12 @@ struct AddEntryView: View {
                 }
             }
             .task(id: reference.key(for: query)) {
-                await reference.run(reference.key(for: query), repository: env.reference, foods: env.foods)
+                let key = reference.key(for: query)
+                await reference.run(key, repository: env.reference, foods: env.foods)
+                guard filter == .all || filter == .foods else { return }
+                await reference.recordIfStillEmpty(
+                    key, alsoEmpty: { shownFoods.isEmpty && recipes.isEmpty }, log: env.searchLog
+                )
             }
             .onChange(of: query) { reference.resetLimit() }
             .task(id: meal) { loadHistory() }
