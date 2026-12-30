@@ -160,7 +160,7 @@ Base sur laquelle s'appuient tous les sprints suivants :
 - [x] Écran d'ajout et bibliothèque : section « Base Ciqual », fiche de vérification, copie automatique vers `Food` (`source = "ciqual:<code>"`, sans doublon)
 - [x] Alias, portions et popularité saisis à la main (`Tools/BuildReferenceDB/curation/` : 292 alias, 170 portions, 146 aliments)
 - [x] Table locale des recherches sans résultat (aucun envoi)
-- [ ] Réglages : écran « Sources de données » (crédit Ciqual, licence, édition)
+- [x] Réglages : écran « Sources de données » (crédit Ciqual, licence, édition)
 - [ ] Mesure de couverture sur 200 saisies réelles ; seuils du document d'analyse
 
 **DoD :** les 50 aliments les plus courants sont premiers au classement, recherche sous 50 ms, aucun appel réseau, aucun crash sur valeurs manquantes ou en traces, historique inchangé après remplacement de la base.

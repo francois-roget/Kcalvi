@@ -3076,6 +3076,126 @@
         }
       }
     },
+    "settings.sources": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources de données"
+          }
+        }
+      }
+    },
+    "settings.sources.detail": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origine des valeurs nutritionnelles"
+          }
+        }
+      }
+    },
+    "sources.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources de données"
+          }
+        }
+      }
+    },
+    "sources.ciqual.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table Ciqual"
+          }
+        }
+      }
+    },
+    "sources.ciqual.credit %@ %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anses. Table de composition nutritionnelle Ciqual, édition %1$@. Données originales téléchargées sur https://ciqual.anses.fr/, mise à jour du %2$@."
+          }
+        }
+      }
+    },
+    "sources.ciqual.count %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld aliments sont embarqués dans l'app et consultables hors ligne."
+          }
+        }
+      }
+    },
+    "sources.ciqual.adapted": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces données ont été adaptées par Kcalvi : conversion dans un format propre à l'app, énergie recalculée pour certains aliments, traces comptées pour 0, et portions usuelles ajoutées."
+          }
+        }
+      }
+    },
+    "sources.licence.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence"
+          }
+        }
+      }
+    },
+    "sources.licence.text": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence Ouverte v2.0 (Etalab) : réutilisation libre, y compris commerciale, à condition de citer la source et la date de mise à jour."
+          }
+        }
+      }
+    },
+    "sources.licence.link": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire la licence"
+          }
+        }
+      }
+    },
+    "sources.disclaimer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette mention ne confère aucun caractère officiel à Kcalvi et ne suggère aucune caution de l'Anses."
+          }
+        }
+      }
+    },
+    "sources.unavailable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les informations de la base de référence sont indisponibles."
+          }
+        }
+      }
+    },
     "settings.footer": {
       "localizations": {
         "fr": {

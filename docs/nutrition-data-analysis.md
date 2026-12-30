@@ -6,7 +6,7 @@ Entrées : `NUTRITION_DATA_INSTRUCTIONS.md` (consignes), `specs/Kcalvi_Specifica
 ## 0. État de vérification
 
 - **Fichier Ciqual obtenu le 29 décembre 2026** : édition **2025_11_03**, 5 fichiers XML (`alim`, `alim_grp`, `const`, `compo`, `sources`), 3 484 aliments, 74 constituants, 257 816 lignes de composition. Les sections 3, 8 et 10 sont maintenant **mesurées sur ce fichier** (prototype dans le dossier temporaire de session, pas dans le dépôt).
-- **Toujours non vérifié : la licence de cette édition.** Aucun texte de licence n'accompagne les fichiers, et la page de dépôt (recherche.data.gouv, DOI `10.57745/RDMHWY`) était en maintenance. À lire sur la page de téléchargement avant la sortie (section 2.1).
+- **Licence de cette édition : toujours non confirmée sur la page de dépôt** (recherche.data.gouv, DOI `10.57745/RDMHWY`, en maintenance). L'app applique le texte de la Licence Ouverte v2.0 (Etalab), lu dans le PDF officiel : mention de la source et de la date de mise à jour, sans suggérer de caution. À reconfirmer sur la page avant la sortie (section 2.1).
 - Vérifié pendant la rédaction : FTS5 avec `unicode61 remove_diacritics 2`, champs de l'API Open Food Facts v2 (appel réel), documentation GRDB, conditions de licence Open Food Facts, fiche data.gouv de Ciqual.
 - **Correction par rapport à la première version de ce document** : les codes d'énergie étaient inversés (327 est le kJ, 328 est le kcal). Corrigé en 3.2.
 

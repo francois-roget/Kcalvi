@@ -126,6 +126,18 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(element(containing: "600 kcal").waitForExistence(timeout: 5))
     }
 
+    func testSettingsShowsCiqualCreditAndLicence() {
+        tab("Progression")
+        app.navigationBars.buttons["Réglages"].tap()
+        element(containing: "Origine des valeurs nutritionnelles").tap()
+        XCTAssertTrue(element(containing: "Anses. Table de composition nutritionnelle Ciqual").waitForExistence(timeout: 5), "No Ciqual credit")
+        XCTAssertTrue(element(containing: "3 novembre 2025").exists, "No update date")
+        XCTAssertTrue(element(containing: "Licence Ouverte v2.0").exists, "No licence")
+        XCTAssertTrue(app.links["Lire la licence"].exists || app.buttons["Lire la licence"].exists, "No licence link")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.navigationBars["Réglages"].waitForExistence(timeout: 5), "Back did not return to the settings")
+    }
+
     func testResetAppAsksForConfirmationThenRestartsOnboarding() {
         tab("Progression")
         app.navigationBars.buttons["Réglages"].tap()
@@ -203,7 +215,9 @@ final class FlowUITests: XCTestCase {
             Set(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Riz'")).allElementsBoundByIndex.map(\.label))
         }
         // The keypad covers the lower rows: its search key closes it.
-        app.keyboards.buttons["search"].tap()
+        // The search key is not always hittable in a full run, so send Return to the field instead.
+        search.typeText("\n")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "The keypad did not close")
         for _ in 0..<4 { app.swipeUp() }
         let before = riceLabels()
         XCTAssertTrue(more.isHittable, "The more-results button is not reachable")
