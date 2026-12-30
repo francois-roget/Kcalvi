@@ -29,6 +29,19 @@ struct FoodRepositoryTests {
         #expect(loaded.portions.allSatisfy { $0.foodID == id })
     }
 
+    @Test func `Finds a food by its reference source, ignoring archived ones`() throws {
+        var copy = makeFood()
+        copy.source = "ciqual:9100"
+        _ = try foods.create(copy)
+        _ = try foods.create(makeFood())
+
+        #expect(try foods.findBySource("ciqual:9100")?.id == copy.id)
+        #expect(try foods.findBySource("ciqual:9101") == nil)
+
+        try foods.archive(copy.id)
+        #expect(try foods.findBySource("ciqual:9100") == nil)
+    }
+
     @Test func `Rejects negative nutrition values (RM14)`() {
         #expect(throws: DomainError.negativeValue(field: "calories")) {
             try foods.create(makeFood(calories: -1))

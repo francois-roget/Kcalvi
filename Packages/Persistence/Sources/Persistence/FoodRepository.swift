@@ -5,6 +5,9 @@ import SwiftData
 @MainActor
 public protocol FoodRepository {
     func findByID(_ id: UUID) throws(DomainError) -> Food
+    /// The non-archived food copied from a reference source (`Food.source`, e.g. "ciqual:20047"),
+    /// so a reference food is never copied twice. Portions are loaded.
+    func findBySource(_ source: String) throws(DomainError) -> Food?
     /// Non-archived foods whose name or brand contains `query` (case and diacritics
     /// insensitive); an empty query returns all of them. Portions are not loaded.
     func search(_ query: String) throws(DomainError) -> [Food]
@@ -29,6 +32,13 @@ public final class LocalFoodRepository: FoodRepository {
 
     public func findByID(_ id: UUID) throws(DomainError) -> Food {
         try model(id).toDomain()
+    }
+
+    public func findBySource(_ source: String) throws(DomainError) -> Food? {
+        let descriptor = FetchDescriptor<FoodModel>(
+            predicate: #Predicate { !$0.isArchived && $0.source == source }
+        )
+        return try context.fetchOrThrow(descriptor).first?.toDomain()
     }
 
     public func search(_ query: String) throws(DomainError) -> [Food] {

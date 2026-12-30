@@ -19,6 +19,7 @@ struct QuantitySheet: View {
                     .foregroundStyle(KColor.azure600)
                     .contentTransition(.numericText())
             }
+            if let note = model.reference { ReferenceNoticeView(note: note) }
             KField(label: "ingredient.quantity", unit: LocalizedStringKey(model.unit)) {
                 TextField("", value: $model.quantity, format: .number)
                     .keyboardType(.decimalPad)
@@ -35,7 +36,7 @@ struct QuantitySheet: View {
                     }
                 }
             }
-            macros
+            MacroSummary(nutrition: model.nutrition)
             Toggle("quantity.favorite", isOn: $model.addToFavorites)
                 .font(KFont.body)
                 .tint(KColor.azure600)
@@ -47,26 +48,5 @@ struct QuantitySheet: View {
         .padding(KSpace.screenH)
         .padding(.top, 8)
         .background(KColor.sand100.ignoresSafeArea())
-    }
-
-    private var macros: some View {
-        let n = model.nutrition
-        return HStack(spacing: 14) {
-            macro(.protein, n.protein)
-            macro(.carbs, n.carbs)
-            macro(.fat, n.fat)
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    private func macro(_ kind: MacroKind, _ value: Double) -> some View {
-        HStack(spacing: 4) {
-            Circle().fill(kind.tint).frame(width: 8, height: 8).accessibilityHidden(true)
-            Text("quantity.macro \(Text(kind.name)) \(Text(value, format: .number.precision(.fractionLength(1))))")
-                .font(KFont.caption)
-                .foregroundStyle(KColor.textSecondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
     }
 }

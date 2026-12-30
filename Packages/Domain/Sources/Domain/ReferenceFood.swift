@@ -60,6 +60,9 @@ public struct ReferenceFood: Sendable, Equatable, Identifiable {
         nutrients[nutrient] ?? .missing
     }
 
+    /// Value stored in `Food.source` by the copy, used to find a copy that already exists.
+    public var librarySource: String { "\(source):\(sourceID)" }
+
     /// Foods without any energy value are not searchable (decision Q2/Q11).
     public var hasEnergy: Bool {
         value(.energyKcal).amount != nil
@@ -94,7 +97,7 @@ public struct ReferenceFood: Sendable, Equatable, Identifiable {
             referenceQuantity: 100,
             referenceUnit: "g",
             category: groupName,
-            source: "\(source):\(sourceID)",
+            source: librarySource,
             portions: portions.enumerated().map { index, portion in
                 FoodPortion(foodID: foodID, label: portion.label, quantity: portion.grams, unit: "g", position: index)
             }

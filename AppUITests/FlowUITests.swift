@@ -153,6 +153,81 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(element(containing: "Ajouté").waitForExistence(timeout: 5), "No confirmation after adding to the journal")
     }
 
+    /// Sprint 9: a Ciqual result opens the quantity sheet with its source, is copied into
+    /// "Mes aliments" when added, and is not copied a second time.
+    func testAddCiqualFoodToJournalCopiesItOnce() {
+        for round in 1...2 {
+            tab("Aujourd'hui")
+            app.navigationBars.buttons["Ajouter"].tap()
+            app.buttons["Ajouter un repas"].tap()
+            let search = app.searchFields.firstMatch
+            XCTAssertTrue(search.waitForExistence(timeout: 5), "Search field missing")
+            search.tap()
+            search.typeText("riz blanc cuit")
+            XCTAssertTrue(element(containing: "Table de composition nutritionnelle").waitForExistence(timeout: 10), "No Ciqual section")
+            let rice = element(containing: "Riz blanc, cuit")
+            XCTAssertTrue(rice.waitForExistence(timeout: 5), "The Ciqual rice is not offered")
+            rice.tap()
+            let note = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Source : table Ciqual'")).firstMatch
+            if round == 1 {
+                XCTAssertTrue(note.waitForExistence(timeout: 5), "The source note is missing on a new copy")
+            }
+            let add = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Ajouter au'")).firstMatch
+            XCTAssertTrue(add.waitForExistence(timeout: 5), "The quantity sheet did not open")
+            if round == 2 { XCTAssertFalse(note.exists, "A food already in the library must not show the copy note") }
+            add.tap()
+            XCTAssertTrue(element(containing: "Ajouté").waitForExistence(timeout: 5), "No confirmation after adding")
+        }
+        tab("Bibliothèque")
+        let search = app.searchFields.firstMatch
+        search.tap()
+        search.typeText("Riz blanc, cuit")
+        let copies = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Riz blanc, cuit'"))
+        XCTAssertTrue(copies.firstMatch.waitForExistence(timeout: 5), "The copy is not in the library")
+        XCTAssertEqual(copies.count, 1, "The Ciqual food was copied twice")
+    }
+
+    /// Sprint 9: the library menu opens the Ciqual picker, "Voir plus" adds rows, and adding
+    /// copies the food into "Mes aliments".
+    func testLibraryPickerAddsCiqualFood() {
+        tab("Bibliothèque")
+        app.navigationBars.buttons["Ajouter"].tap()
+        app.buttons["Ajouter depuis Ciqual"].tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5), "The Ciqual picker did not open")
+        search.tap()
+        search.typeText("riz")
+        let more = app.buttons["Voir plus de résultats Ciqual"]
+        XCTAssertTrue(more.waitForExistence(timeout: 10), "No \"Voir plus\" after a broad search")
+        func riceLabels() -> Set<String> {
+            Set(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Riz'")).allElementsBoundByIndex.map(\.label))
+        }
+        // The keypad covers the lower rows: its search key closes it.
+        app.keyboards.buttons["search"].tap()
+        for _ in 0..<4 { app.swipeUp() }
+        let before = riceLabels()
+        XCTAssertTrue(more.isHittable, "The more-results button is not reachable")
+        more.tap()
+        var grew = false
+        for _ in 0..<6 where !grew {
+            app.swipeUp()
+            grew = !riceLabels().subtracting(before).isEmpty
+        }
+        XCTAssertTrue(grew, "Tapping more results did not add rows")
+
+        search.tap()
+        search.typeText(" blanc cuit")
+        let rice = element(containing: "Riz blanc, cuit")
+        XCTAssertTrue(rice.waitForExistence(timeout: 10), "The Ciqual rice is not offered")
+        rice.tap()
+        let add = app.buttons["Ajouter à Mes aliments"]
+        XCTAssertTrue(add.waitForExistence(timeout: 5), "The add button is missing")
+        add.tap()
+        XCTAssertTrue(app.images["Déjà dans Mes aliments"].waitForExistence(timeout: 5), "The row is not marked as added")
+        app.buttons["Fermer"].tap()
+        XCTAssertTrue(element(containing: "Riz blanc, cuit").waitForExistence(timeout: 5), "The copy is not listed in the library")
+    }
+
     func testCreateRecipeAppearsInLibrary() {
         tab("Bibliothèque")
         app.navigationBars.buttons["Ajouter"].tap()

@@ -3437,6 +3437,146 @@
           }
         }
       }
+    },
+    "library.new.reference": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter depuis Ciqual"
+          }
+        }
+      }
+    },
+    "reference.add": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter à Mes aliments"
+          }
+        }
+      }
+    },
+    "reference.calculated.note": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Énergie calculée : Ciqual ne donne pas les kcal de cet aliment, elles sont recalculées à partir des protéines, glucides et lipides."
+          }
+        }
+      }
+    },
+    "reference.inlibrary": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà dans Mes aliments"
+          }
+        }
+      }
+    },
+    "reference.missing.note": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certaines valeurs ne sont pas renseignées par Ciqual et comptent pour 0."
+          }
+        }
+      }
+    },
+    "reference.more": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir plus de résultats Ciqual"
+          }
+        }
+      }
+    },
+    "reference.per100": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour 100 g"
+          }
+        }
+      }
+    },
+    "reference.picker.hint.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tape un nom pour chercher dans la table Ciqual de l'Anses."
+          }
+        }
+      }
+    },
+    "reference.picker.hint.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherche un aliment"
+          }
+        }
+      }
+    },
+    "reference.picker.noresult.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun aliment Ciqual ne correspond. Essaie un autre nom."
+          }
+        }
+      }
+    },
+    "reference.picker.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base Ciqual"
+          }
+        }
+      }
+    },
+    "reference.section.subtitle": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table de composition nutritionnelle, Anses"
+          }
+        }
+      }
+    },
+    "reference.section.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base Ciqual"
+          }
+        }
+      }
+    },
+    "reference.source.note": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source : table Ciqual, Anses. À l'ajout, l'aliment est copié dans Mes aliments avec ces valeurs."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
