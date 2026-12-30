@@ -153,13 +153,13 @@ Base sur laquelle s'appuient tous les sprints suivants :
 **Réfère à :** `docs/nutrition-data-analysis.md` (sections 3 à 8 et 14).
 
 - [x] Édition Ciqual 2025_11_03 récupérée et analysée (licence de cette édition encore à lire sur la page de téléchargement)
-- [ ] `Tools/BuildReferenceDB` : XML vers `ciqual.sqlite` (10 constituants, qualificatifs measured/trace/lessThan/missing, FTS5), rapport de conversion
-- [ ] Tests du parseur : virgule décimale, `traces`, `< 0,5`, `-`, vide, format inconnu (échec du build)
-- [ ] `Domain` : `FoodTextNormalizer`, `ReferenceFood`, `NutrientValue` + tests
-- [ ] `Packages/Reference` : ouverture en lecture seule (GRDB), recherche FTS5, classement, tests
-- [ ] Écran d'ajout : section « Base Ciqual », fiche de vérification, copie automatique vers `Food` (`source = "ciqual:<code>"`, sans doublon)
-- [ ] `aliases.csv` (~200 aliments) et portions (~100 aliments) saisis à la main
-- [ ] Table locale des recherches sans résultat (aucun envoi)
+- [x] `Tools/BuildReferenceDB` : XML vers `ciqual.sqlite` (10 constituants, qualificatifs measured/trace/lessThan/missing, FTS5), rapport de conversion
+- [x] Tests du parseur : virgule décimale, `traces`, `< 0,5`, `-`, vide, format inconnu (échec du build)
+- [x] `Domain` : `FoodTextNormalizer`, `ReferenceFood`, `NutrientValue` + tests
+- [x] `Packages/Reference` : ouverture en lecture seule (GRDB), recherche FTS5, classement, tests
+- [x] Écran d'ajout et bibliothèque : section « Base Ciqual », fiche de vérification, copie automatique vers `Food` (`source = "ciqual:<code>"`, sans doublon)
+- [x] Alias, portions et popularité saisis à la main (`Tools/BuildReferenceDB/curation/` : 292 alias, 170 portions, 146 aliments)
+- [x] Table locale des recherches sans résultat (aucun envoi)
 - [ ] Réglages : écran « Sources de données » (crédit Ciqual, licence, édition)
 - [ ] Mesure de couverture sur 200 saisies réelles ; seuils du document d'analyse
 

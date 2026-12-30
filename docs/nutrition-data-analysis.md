@@ -273,19 +273,32 @@ Implémenté dans `Packages/Reference/Sources/Reference/SearchRanking.swift` (po
 | Par mot en trop dans le libellé | -8 |
 | Par virgule dans le libellé | -6 |
 | `popularity` (0 à 100, section 6.4) | +1,5 par point |
+| Alias égal aux mots tapés, accents compris (« pâtes » tapé, « pâtes » listé) | +900 |
+| Alias égal aux mots tapés une fois accents et pluriels repliés (« pates » pour « pâtes ») ; refusé si le mot tapé porte un accent que l'alias n'a pas (« pâté ») | +400 |
+| Le nom de base est le mot tapé entier, pas seulement son préfixe (« lait » contre « laitue ») | +60 |
 | Pertinence `bm25` de FTS5 | en appoint |
 
 Égalité : libellé le plus court, puis identifiant. Résultat prouvé par des tests (`riz` donne « Riz blanc, cru » avant « Son de riz », « blanc de poulet » donne « Poulet blanc... » avant « Jambon de poulet... », « pâtes » donne des pâtes et non du pâté).
 
 Côté application, les **récents et favoris de l'utilisateur** remontent avant la référence : la bibliothèque personnelle reste la première section, la référence la seconde. Ce classement-là vit dans l'application.
 
-**Limites connues, pour le Sprint 9 étape 6** (alias et popularité) : « pomme » renvoie « Pomme de terre, cuite (aliment moyen) » avant « Pomme, chair sans peau, crue (aliment moyen) », « beurre » renvoie le beurre de cacahuète avant le beurre, « pates » sans accent renvoie du pâté, « farine » ne propose pas la farine de blé en premier, « crème fraîche » ne trouve rien (Ciqual écrit « Crème 30% MG, épaisse, rayon frais »). Ce sont des cas d'alias, pas de formule.
+**Cas faibles du prototype, résolus à l'étape 6** par les alias et la popularité (tests sur la vraie base) : « pomme », « beurre », « pates », « farine », « crème fraîche », « lait ». Un préfixe d'alias ne rapporte rien : le libellé répond déjà à ce qui est tapé (sinon l'alias « laitue » ferait passer la laitue avant le lait).
 
-### 6.4 Table de synonymes
+### 6.4 Données saisies à la main
 
-`food_alias` est maintenue à la main (un fichier source versionné `Tools/BuildReferenceDB/aliases.csv`, ligne = alias + code Ciqual). Amorçage prévu : les ~200 aliments les plus courants, puis enrichissement par les échecs mesurés.
+Dossier versionné `Tools/BuildReferenceDB/curation/`, lu par le builder (troisième argument) :
 
-**Instrumentation des recherches sans résultat : stockée localement uniquement** (table de la base utilisateur, jamais envoyée). L'app n'a ni compte ni serveur ; le propriétaire exporte la liste depuis son propre appareil pour enrichir les alias. Un envoi automatique serait une décision de confidentialité à part (Q9).
+| Fichier | Colonnes | Rôle |
+|---|---|---|
+| `aliases.csv` | `code;name;alias` | mots que les gens tapent et que le libellé Ciqual ne contient pas (« blanc de poulet », « crème fraîche ») |
+| `portions.csv` | `code;name;label;grams;default` | portions rapides ; la première ligne d'un aliment est sa portion par défaut |
+| `popularity.csv` | `code;name;popularity` | 0 à 100, ajouté au score (1,5 point par unité) |
+
+Chaque ligne répète le **nom Ciqual exact** de son code : le build échoue si le code est inconnu, exclu faute d'énergie, ou si le nom ne correspond pas. Un code faux ne peut donc pas attacher une portion à un autre aliment. Le build refuse aussi les doublons, une portion par défaut en double, des grammes nuls ou une popularité hors de 0 à 100.
+
+État de l'étape 6 : 146 aliments courants, 292 alias, 170 portions (plus que les ~200 alias et ~100 portions prévus pour les aliments, car chaque aliment a souvent deux portions). Les poids des portions sont des valeurs usuelles saisies, pas des données Ciqual. Enrichissement ensuite par les échecs mesurés (étape 8 et liste des recherches sans résultat).
+
+**Instrumentation des recherches sans résultat : stockée localement uniquement** (entité `EmptySearchModel` de la base utilisateur, `SchemaV2` avec migration légère, jamais envoyée). Une recherche est comptée quand elle reste sans résultat 2 secondes (ni Ciqual, ni bibliothèque, ni recettes) : une saisie en cours n'est jamais comptée. On ne garde que le texte normalisé, le nombre et les dates de première et dernière occurrence. `EmptySearch.csv` produit le fichier d'export. L'app n'a ni compte ni serveur ; le propriétaire exporte la liste depuis son propre appareil pour enrichir les alias. Un envoi automatique serait une décision de confidentialité à part (Q9).
 
 ### 6.5 Cas d'échec identifiés
 

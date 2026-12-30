@@ -13,6 +13,10 @@ public enum BuildError: Error, Equatable, CustomStringConvertible {
     case unparsableValues(count: Int, entries: [String])
     case unknownFoodInComposition(count: Int, firstCodes: [String])
     case staleTemporaryFile(path: String)
+    /// A problem in a curation file; `line` is 0 when the whole file is at fault.
+    case curation(file: String, line: Int, reason: String)
+    case curatedFoodUnknown(file: String, line: Int, code: String)
+    case curatedNameMismatch(file: String, line: Int, code: String, expected: String, found: String)
 
     public var description: String {
         switch self {
@@ -34,6 +38,12 @@ public enum BuildError: Error, Equatable, CustomStringConvertible {
             "\(count) composition row(s) refer to unknown foods: \(firstCodes.joined(separator: ", "))"
         case .staleTemporaryFile(let path):
             "A leftover temporary file exists at \(path); move it to the Trash and run again"
+        case .curation(let file, let line, let reason):
+            "\(file)\(line > 0 ? ":\(line)" : ""): \(reason)"
+        case .curatedFoodUnknown(let file, let line, let code):
+            "\(file):\(line): \(code) is not an exported Ciqual food (wrong code, or excluded for lack of energy)"
+        case .curatedNameMismatch(let file, let line, let code, let expected, let found):
+            "\(file):\(line): \(code) is \"\(found)\" in Ciqual, not \"\(expected)\""
         }
     }
 }

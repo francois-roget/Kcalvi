@@ -3,10 +3,12 @@ import Testing
 @testable import Reference
 
 struct SearchRankingTests {
-    private func candidate(_ id: Int, _ name: String, popularity: Int = 0, relevance: Double = -1) -> SearchCandidate {
+    private func candidate(
+        _ id: Int, _ name: String, popularity: Int = 0, aliases: [String] = [], relevance: Double = -1
+    ) -> SearchCandidate {
         SearchCandidate(
             id: id, name: name, normalizedName: FoodTextNormalizer.normalize(name),
-            popularity: popularity, relevance: relevance
+            popularity: popularity, aliases: aliases, relevance: relevance
         )
     }
 
@@ -52,5 +54,49 @@ struct SearchRankingTests {
 
     @Test func `An empty candidate list stays empty`() {
         #expect(SearchRanking.rank([], for: "riz").isEmpty)
+    }
+
+    @Test func `An exact alias puts a food first even when its label does not start with the word`() {
+        let candidates = [
+            candidate(1, "Pomme de terre, cuite (aliment moyen)"),
+            candidate(2, "Pomme, chair sans peau, crue (aliment moyen)", aliases: ["pomme"]),
+        ]
+        #expect(names(candidates, for: "pomme").first == "Pomme, chair sans peau, crue (aliment moyen)")
+    }
+
+    @Test func `An alias finds a food whose label has none of the typed words`() {
+        let candidates = [candidate(1, "Crème 30% MG, épaisse, rayon frais", aliases: ["crème fraîche"])]
+        #expect(names(candidates, for: "creme fraiche") == ["Crème 30% MG, épaisse, rayon frais"])
+    }
+
+    @Test func `A folded alias counts less than an exact one`() {
+        let pasta = candidate(1, "Pâtes sèches, cuites", aliases: ["pates"])
+        let other = candidate(2, "Pates fraîches", aliases: ["pâtes"])
+        let exact = SearchRanking.score(pasta, queryTokens: ["pate"], queryWords: ["pates"])
+        let folded = SearchRanking.score(other, queryTokens: ["pate"], queryWords: ["pates"])
+        #expect(exact - folded >= SearchRanking.Weight.exactAlias - SearchRanking.Weight.foldedAlias - 100)
+    }
+
+    @Test func `A typed accent that the alias lacks cancels the folded alias (pâté is not pâtes)`() {
+        let candidates = [
+            candidate(1, "Pâtes sèches, cuites", popularity: 95, aliases: ["pâtes", "pates"]),
+            candidate(2, "Pâté (aliment moyen)"),
+        ]
+        #expect(names(candidates, for: "pâté").first == "Pâté (aliment moyen)")
+        #expect(names(candidates, for: "pates").first == "Pâtes sèches, cuites")
+        #expect(names(candidates, for: "pâtes").first == "Pâtes sèches, cuites")
+    }
+
+    @Test func `The start of an alias earns nothing, so lait does not favour laitue`() {
+        let candidates = [
+            candidate(1, "Laitue, crue", popularity: 70, aliases: ["salade", "laitue"]),
+            candidate(2, "Lait entier, UHT", popularity: 60, aliases: ["lait entier"]),
+        ]
+        #expect(names(candidates, for: "lait").first == "Lait entier, UHT")
+    }
+
+    @Test func `Popularity orders foods that match equally`() {
+        let candidates = [candidate(1, "Riz long, cru"), candidate(2, "Riz rond, cru", popularity: 40)]
+        #expect(names(candidates, for: "riz").first == "Riz rond, cru")
     }
 }

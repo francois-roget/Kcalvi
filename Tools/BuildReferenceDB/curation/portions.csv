@@ -1,0 +1,173 @@
+# Quick portions in grams. The first row of a food is its default portion (default = 1).
+# Weights are typical edible portions, not Ciqual data.
+code;name;label;grams;default
+13396;Pomme, chair sans peau, crue (aliment moyen);1 pomme;150;1
+13396;Pomme, chair sans peau, crue (aliment moyen);1 petite pomme;100;0
+13005;Banane, chair sans peau, crue;1 banane;120;1
+13005;Banane, chair sans peau, crue;1 petite banane;90;0
+13034;Orange, chair sans peau, sans pépins, crue;1 orange;130;1
+13024;Clémentine ou mandarine, chair sans peau, sans pépins, crue;1 clémentine;70;1
+13037;Poire, chair et peau, crue;1 poire;150;1
+13014;Fraise, crue;1 portion;100;1
+13014;Fraise, crue;1 barquette;250;0
+13021;Kiwi, chair sans peau, avec pépins, cru;1 kiwi;75;1
+13045;Raisin noir, cru;1 poignée;100;1
+13043;Pêche, chair et peau, sans noyau, crue;1 pêche;150;1
+13000;Abricot, dénoyauté, cru;1 abricot;45;1
+13002;Ananas, chair sans peau, cru;1 tranche;80;1
+13026;Melon cantaloup (par ex.: Charentais), chair sans peau, sans pépins, cru;1 tranche;150;1
+13026;Melon cantaloup (par ex.: Charentais), chair sans peau, sans pépins, cru;1/2 melon;250;0
+13036;Pastèque, chair sans peau, sans pépins, crue;1 tranche;200;1
+13004;Avocat, chair sans peau, sans noyau, cru;1/2 avocat;70;1
+13004;Avocat, chair sans peau, sans noyau, cru;1 avocat;140;0
+13025;Mangue, chair sans peau, sans noyau, crue;1/2 mangue;120;1
+13015;Framboise, crue;1 poignée;80;1
+13028;Myrtille, crue;1 poignée;80;1
+13009;Citron, chair sans peau, sans pépins, cru;1 citron;60;1
+13038;Compote de pomme, préemballée;1 pot;100;1
+20276;Tomate ronde, crue;1 tomate;120;1
+20172;Tomate cerise, crue;1 poignée;80;1
+20009;Carotte, crue;1 carotte;80;1
+20020;Courgette, chair et peau, crue;1 courgette;200;1
+20034;Oignon, cru;1 oignon;100;1
+20019;Concombre, chair et peau, cru;1/2 concombre;150;1
+20087;Poivron rouge, cru;1 poivron;150;1
+20030;Haricot vert, cuit;1 portion;150;1
+20304;Brocoli, cuit à la vapeur;1 portion;150;1
+20312;Chou-fleur, cuit à la vapeur;1 portion;150;1
+20027;Épinard, cuit;1 portion;150;1
+20010;Champignon, tout type, cru;1 portion;100;1
+20031;Laitue, crue;1 portion;50;1
+20002;Aubergine, cuite;1 portion;150;1
+20039;Poireau, cru;1 poireau;150;1
+4048;Pomme de terre, cuite (aliment moyen);1 pomme de terre;120;1
+4048;Pomme de terre, cuite (aliment moyen);1 portion;200;0
+4003;Pomme de terre, bouillie/cuite à l'eau;1 pomme de terre;120;1
+4032;Frites de pommes de terre, surgelées, cuites en friteuse;1 portion;150;1
+4102;Patate douce, cuite;1 patate douce;150;1
+20066;Maïs doux, appertisé, égoutté;1 portion;100;1
+20037;Petits pois, cuits;1 portion;100;1
+9104;Riz blanc, cuit, sans sel ajouté;1 portion;150;1
+9104;Riz blanc, cuit, sans sel ajouté;1 assiette;200;0
+9125;Riz basmati, cuit, sans sel ajouté;1 portion;150;1
+9103;Riz complet, cuit, sans sel ajouté;1 portion;150;1
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;1 portion;150;1
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;1 assiette;220;0
+9683;Semoule ou graine de couscous, cuite, sans sel ajouté;1 portion;150;1
+9341;Quinoa, bouilli/cuit à l'eau, sans sel ajouté;1 portion;150;1
+9691;Boulgour de blé, cuit, sans sel ajouté;1 portion;150;1
+20360;Lentille, bouillie/cuite à l'eau (aliment moyen);1 portion;150;1
+7001;Pain blanc (par ex. : baguette, boule…);1 tranche;30;1
+7001;Pain blanc (par ex. : baguette, boule…);1/4 de baguette;60;0
+7001;Pain blanc (par ex. : baguette, boule…);1 baguette;250;0
+7100;Pain de campagne;1 tranche;40;1
+7110;Pain complet ou intégral (à la farine T150);1 tranche;35;1
+7200;Pain de mie blanc, préemballé;1 tranche;25;1
+7300;Biscotte classique;1 biscotte;9;1
+7615;Croissant ordinaire, artisanal;1 croissant;60;1
+7730;Pain au chocolat, artisanal;1 pain au chocolat;70;1
+32140;Flocons d'avoine;1 bol;50;1
+32004;Muesli (aliment moyen);1 bol;50;1
+32003;Céréales pour petit déjeuner (aliment moyen);1 bol;40;1
+9435;Farine de blé tendre ou froment T65;1 c. à soupe;10;1
+19041;Lait demi-écrémé, UHT;1 verre;200;1
+19041;Lait demi-écrémé, UHT;1 bol;250;0
+19023;Lait entier, UHT;1 verre;200;1
+19023;Lait entier, UHT;1 bol;250;0
+19050;Lait écrémé, UHT;1 verre;200;1
+19050;Lait écrémé, UHT;1 bol;250;0
+19593;Yaourt ou lait fermenté, nature;1 pot;125;1
+19860;Yaourt à la grecque nature;1 pot;150;1
+19646;Fromage blanc, nature, 2-3% MG;1 pot;100;1
+19644;Fromage blanc, nature, 0% MG;1 pot;100;1
+19664;Fromage frais type petit suisse, nature, 4% MG environ;1 pot;60;1
+19410;Crème 30% MG, épaisse, rayon frais;1 c. à soupe;15;1
+19410;Crème 30% MG, épaisse, rayon frais;1 pot;200;0
+19417;Crème 30% MG, fluide, UHT;1 c. à soupe;15;1
+12007;Camembert au lait pasteurisé;1 portion;30;1
+12115;Emmental ou emmenthal;1 tranche;30;1
+12118;Emmental ou emmenthal, râpé;1 poignée;30;1
+19590;Mozzarella au lait de vache;1 boule;125;1
+12110;Comté;1 tranche;30;1
+12120;Parmesan;1 c. à soupe;8;1
+12066;Feta, au lait de brebis 70% minimum et lait de chèvre 30% maximum;1 portion;40;1
+12021;Brie de Meaux;1 portion;30;1
+12812;Fromage de chèvre bûche;1 portion;30;1
+12114;Gruyère, sans précision (origine France ou Suisse);1 tranche;30;1
+12500;Roquefort (fromage de brebis);1 portion;30;1
+19585;Ricotta;1 portion;100;1
+19584;Mascarpone;1 c. à soupe;25;1
+16400;Beurre à 80% MG minimum, doux;1 noisette;10;1
+16400;Beurre à 80% MG minimum, doux;1 c. à café;5;0
+16400;Beurre à 80% MG minimum, doux;1 c. à soupe;15;0
+16403;Beurre à 80% MG, salé;1 noisette;10;1
+16402;Beurre à 80% MG, demi-sel;1 noisette;10;1
+22000;Oeuf cru;1 oeuf;55;1
+22000;Oeuf cru;1 gros oeuf;63;0
+22010;Oeuf dur;1 oeuf;50;1
+22014;Oeuf à la coque;1 oeuf;50;1
+36018;Poulet, filet sans peau grillé/poêlé;1 blanc;120;1
+36006;Poulet, cuisse, viande rôtie/cuite au four;1 cuisse;100;1
+36306;Dinde, escalope grillée/poêlée;1 escalope;120;1
+6255;Boeuf, steak haché 15% MG cuit;1 steak;100;1
+6251;Boeuf, steak haché 5% MG cuit;1 steak;100;1
+6201;Boeuf, steak ou bifteck cru;1 steak;150;1
+28910;Jambon cuit, choix;1 tranche;40;1
+28812;Jambon sec;1 tranche;20;1
+28725;Lardon fumé, cuit;1 poignée;40;1
+30134;Saucisse de Francfort;1 saucisse;50;1
+26036;Saumon, élevage, cru;1 pavé;130;1
+26037;Saumon fumé;1 tranche;30;1
+26039;Thon, au naturel, appertisé, égoutté;1 boîte égouttée;112;1
+26025;Cabillaud, cuit à la vapeur;1 filet;130;1
+26034;Sardine, à l'huile, appertisée, égouttée;1 boîte égouttée;90;1
+10007;Crevette, cuite;1 portion;80;1
+20507;Pois chiche, bouilli/cuit à l'eau;1 portion;120;1
+20503;Haricot rouge, bouilli/cuit à l'eau;1 portion;120;1
+20904;Tofu nature, préemballé;1 portion;100;1
+25621;Houmous, préemballé;1 c. à soupe;25;1
+18900;Boisson au soja, nature, non enrichie, préemballée;1 verre;200;1
+18899;Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée;1 verre;200;1
+18107;Boisson à l'amande, nature, sans sucres ajoutés, non enrichie, préemballée;1 verre;200;1
+18041;Lait de coco;1 c. à soupe;15;1
+17270;Huile d'olive vierge extra;1 c. à soupe;10;1
+17270;Huile d'olive vierge extra;1 c. à café;4;0
+17440;Huile de tournesol;1 c. à soupe;10;1
+17440;Huile de tournesol;1 c. à café;4;0
+11054;Mayonnaise (70% MG min.), préemballée;1 c. à soupe;15;1
+11008;Ketchup, préemballé;1 c. à soupe;15;1
+11013;Moutarde;1 c. à café;5;1
+31016;Sucre blanc;1 c. à café;5;1
+31016;Sucre blanc;1 morceau;6;0
+31008;Miel;1 c. à café;7;1
+31008;Miel;1 c. à soupe;20;0
+31032;Pâte à tartiner chocolat et noisette;1 c. à café;10;1
+31032;Pâte à tartiner chocolat et noisette;1 c. à soupe;20;0
+15202;Beurre de cacahuète ou pâte d'arachide;1 c. à soupe;16;1
+31005;Chocolat noir 50 % de cacao environ, tablette;1 carré;10;1
+31004;Chocolat au lait, tablette;1 carré;10;1
+15000;Amande, avec peau, sans sel ajouté;1 poignée;30;1
+15005;Noix, cerneau, séchée;1 poignée;30;1
+15002;Cacahuète, grillée, salée;1 poignée;30;1
+13033;Olive verte, en saumure, égouttée;1 poignée;30;1
+18073;Café, instantané, sans sucres ajoutés, prêt à boire;1 tasse;120;1
+18020;Thé infusé, sans sucres ajoutés;1 tasse;200;1
+18018;Cola, sucré;1 canette;330;1
+18018;Cola, sucré;1 verre;200;0
+2070;Jus d'orange, pur jus;1 verre;200;1
+2074;Jus de pomme, pur jus;1 verre;200;1
+5010;Bière "spéciale" (5-6° alcool);1 bouteille;330;1
+5010;Bière "spéciale" (5-6° alcool);1 demi;250;0
+5214;Vin rouge;1 verre;125;1
+5215;Vin blanc sec;1 verre;125;1
+5207;Champagne;1 flûte;100;1
+18044;Eau minérale (aliment moyen);1 verre;200;1
+25516;Pizza (aliment moyen);1 part;150;1
+25516;Pizza (aliment moyen);1 pizza;350;0
+25405;Quiche lorraine, préemballée;1 part;150;1
+25522;Sandwich (aliment moyen);1 sandwich;200;1
+25413;Hamburger, de restauration rapide;1 burger;190;1
+23000;Gâteau (aliment moyen);1 part;80;1
+24001;Biscuit sec nature;1 biscuit;8;1
+39515;Glace ou crème glacée, en bac;1 boule;50;1
+4004;Chips de pommes de terre nature ou aromatisées;1 poignée;30;1

@@ -32,7 +32,8 @@ public actor FoodReferenceStore: FoodReferenceRepository {
             let rows = try Row.fetchAll(
                 db,
                 sql: """
-                    SELECT f.id, f.name_fr, f.name_norm, f.popularity, bm25(food_fts, 10.0, 5.0) AS relevance
+                    SELECT f.id, f.name_fr, f.name_norm, f.popularity, bm25(food_fts, 10.0, 5.0) AS relevance,
+                           (SELECT group_concat(alias, '|') FROM food_alias WHERE food_id = f.id) AS aliases
                     FROM food_fts JOIN food f ON f.id = food_fts.rowid
                     WHERE food_fts MATCH ?
                     """,
@@ -41,7 +42,9 @@ public actor FoodReferenceStore: FoodReferenceRepository {
             let candidates = rows.map {
                 SearchCandidate(
                     id: $0["id"], name: $0["name_fr"], normalizedName: $0["name_norm"],
-                    popularity: $0["popularity"], relevance: $0["relevance"]
+                    popularity: $0["popularity"],
+                    aliases: ($0["aliases"] as String?)?.split(separator: "|").map(String.init) ?? [],
+                    relevance: $0["relevance"]
                 )
             }
             let best = SearchRanking.rank(candidates, for: query).prefix(limit).map(\.id)

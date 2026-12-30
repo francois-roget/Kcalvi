@@ -12,7 +12,7 @@ public struct ReferenceBuilder {
     /// The file is built beside the destination and moved into place only when complete, so a
     /// failed run never leaves a half-written database.
     @discardableResult
-    public func build(inputDirectory: URL, output: URL) throws -> ConversionReport {
+    public func build(inputDirectory: URL, output: URL, curation: Curation = Curation()) throws -> ConversionReport {
         let files = try CiqualFiles.locate(in: inputDirectory)
         var report = ConversionReport()
         report.edition = files.edition
@@ -47,13 +47,33 @@ public struct ReferenceBuilder {
         report.qualifierCounts = Self.qualifierCounts(foods: foods, composition: composition.values)
         prepared.removeAll { !$0.food.hasEnergy }
         report.exportedFoods = prepared.count
+        try Self.check(curation, against: prepared)
+        report.aliasCount = curation.aliases.count
+        report.aliasedFoods = Set(curation.aliases.map(\.code)).count
+        report.portionCount = curation.portions.count
+        report.portionedFoods = Set(curation.portions.map(\.code)).count
+        report.popularFoods = curation.popularity.count
 
-        try Self.write(prepared: prepared, groupTable: groupTable, files: files, output: output)
+        try Self.write(prepared: prepared, groupTable: groupTable, files: files, curation: curation, output: output)
         report.fileSizeBytes = (try? FileManager.default.attributesOfItem(atPath: output.path)[.size] as? Int) ?? 0
         return report
     }
 
     // MARK: - Source checks
+
+    /// Every curated row must point at an exported food and repeat its exact Ciqual name.
+    static func check(_ curation: Curation, against prepared: [PreparedFood]) throws {
+        let names = Dictionary(prepared.map { ($0.food.sourceID, $0.food.name) }, uniquingKeysWith: { first, _ in first })
+        func verify(_ file: String, _ line: Int, _ code: String, _ name: String) throws {
+            guard let found = names[code] else { throw BuildError.curatedFoodUnknown(file: file, line: line, code: code) }
+            guard found == name else {
+                throw BuildError.curatedNameMismatch(file: file, line: line, code: code, expected: name, found: found)
+            }
+        }
+        for item in curation.aliases { try verify(Curation.aliasesFile, item.line, item.code, item.name) }
+        for item in curation.portions { try verify(Curation.portionsFile, item.line, item.code, item.name) }
+        for item in curation.popularity { try verify(Curation.popularityFile, item.line, item.code, item.name) }
+    }
 
     private static func checkConstituents(_ names: [String: String]) throws {
         for constituent in Constituents.kept {
@@ -139,7 +159,7 @@ public struct ReferenceBuilder {
 
     private static func write(
         prepared: [PreparedFood], groupTable: [String: (name: String, parent: String?)],
-        files: CiqualFiles, output: URL
+        files: CiqualFiles, curation: Curation, output: URL
     ) throws {
         let fileManager = FileManager.default
         let temporary = output.deletingLastPathComponent().appending(path: ".\(output.lastPathComponent).building")
@@ -151,7 +171,7 @@ public struct ReferenceBuilder {
             let queue = try DatabaseQueue(path: temporary.path)
             try queue.write { db in
                 try createSchema(db)
-                try insertReference(db, prepared: prepared, groupTable: groupTable, files: files)
+                try insertReference(db, prepared: prepared, groupTable: groupTable, files: files, curation: curation)
             }
             try queue.writeWithoutTransaction { db in
                 try db.execute(sql: "PRAGMA journal_mode = DELETE")
@@ -228,7 +248,7 @@ public struct ReferenceBuilder {
 
     private static func insertReference(
         _ db: Database, prepared: [PreparedFood], groupTable: [String: (name: String, parent: String?)],
-        files: CiqualFiles
+        files: CiqualFiles, curation: Curation
     ) throws {
         let meta: [(String, String)] = [
             ("dataset_name", "Ciqual"),
@@ -251,18 +271,32 @@ public struct ReferenceBuilder {
                 arguments: [constituent.nutrient.rawValue, constituent.code, constituent.unit]
             )
         }
-        let insertFood = try db.makeStatement(sql: "INSERT INTO food (id, source, source_id, name_fr, name_norm, group_code) VALUES (?, ?, ?, ?, ?, ?)")
+        let insertFood = try db.makeStatement(sql: "INSERT INTO food (id, source, source_id, name_fr, name_norm, group_code, popularity) VALUES (?, ?, ?, ?, ?, ?, ?)")
+        let insertAlias = try db.makeStatement(sql: "INSERT INTO food_alias (food_id, alias, alias_norm) VALUES (?, ?, ?)")
+        let insertPortion = try db.makeStatement(sql: "INSERT INTO food_portion (food_id, label, grams, is_default) VALUES (?, ?, ?, ?)")
+        let popularity = Dictionary(uniqueKeysWithValues: curation.popularity.map { ($0.code, $0.value) })
+        let aliases = Dictionary(grouping: curation.aliases, by: \.code)
+        let portions = Dictionary(grouping: curation.portions, by: \.code)
         let insertNutrient = try db.makeStatement(sql: "INSERT INTO food_nutrient VALUES (?, ?, ?, ?)")
         let insertDoc = try db.makeStatement(sql: "INSERT INTO food_search_doc VALUES (?, ?, ?)")
         for item in prepared {
             let food = item.food
             let normalized = FoodTextNormalizer.normalize(food.name)
-            try insertFood.execute(arguments: [food.id, food.source, food.sourceID, food.name, normalized, item.groupCode])
+            try insertFood.execute(arguments: [food.id, food.source, food.sourceID, food.name, normalized, item.groupCode, popularity[food.sourceID] ?? 0])
             for nutrient in ReferenceNutrient.allCases {
                 let value = food.value(nutrient)
                 try insertNutrient.execute(arguments: [food.id, nutrient.rawValue, value.value, value.qualifier.rawValue])
             }
-            try insertDoc.execute(arguments: [food.id, normalized, ""])
+            var aliasNorms: [String] = []
+            for alias in aliases[food.sourceID] ?? [] {
+                let norm = FoodTextNormalizer.normalize(alias.alias)
+                aliasNorms.append(norm)
+                try insertAlias.execute(arguments: [food.id, alias.alias, norm])
+            }
+            for portion in portions[food.sourceID] ?? [] {
+                try insertPortion.execute(arguments: [food.id, portion.label, portion.grams, portion.isDefault ? 1 : 0])
+            }
+            try insertDoc.execute(arguments: [food.id, normalized, aliasNorms.joined(separator: " ")])
         }
         try db.execute(sql: "INSERT INTO food_fts(food_fts) VALUES('rebuild')")
     }

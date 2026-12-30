@@ -24,6 +24,11 @@ public struct ConversionReport: Sendable {
     /// every food in the source.
     public var qualifierCounts: [(name: String, counts: [NutrientQualifier: Int])] = []
     public var fileSizeBytes = 0
+    public var aliasCount = 0
+    public var aliasedFoods = 0
+    public var portionCount = 0
+    public var portionedFoods = 0
+    public var popularFoods = 0
 
     public func rendered() -> String {
         var lines: [String] = []
@@ -38,6 +43,9 @@ public struct ConversionReport: Sendable {
         lines.append("Groups: \(groupCount)")
         lines.append("Constituents in source: \(constituentsInSource)")
         lines.append("Composition rows kept: \(compositionRowsKept)")
+        lines.append("Aliases: \(aliasCount) on \(aliasedFoods) foods")
+        lines.append("Portions: \(portionCount) on \(portionedFoods) foods")
+        lines.append("Foods with a popularity: \(popularFoods)")
         lines.append("File size: \(fileSizeBytes) bytes (\(String(format: "%.2f", Double(fileSizeBytes) / 1_048_576)) MiB)")
         lines.append("")
         lines.append("## Values per constituent (all foods of the source)")

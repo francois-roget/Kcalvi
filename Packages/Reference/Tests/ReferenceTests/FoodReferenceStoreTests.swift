@@ -50,7 +50,55 @@ struct BundledDatabaseTests {
         #expect(results.contains { $0.name.lowercased().contains("blanc") && $0.name.hasPrefix("Poulet") })
     }
 
-    @Test func `The limit is respected`() async throws {
+    @Test(arguments: [
+    ("pomme", "Pomme, chair sans peau, crue (aliment moyen)"),
+    ("beurre", "Beurre à 80% MG minimum, doux"),
+    ("pates", "Pâtes sèches, standard, cuites, sans sel ajouté"),
+    ("pâtes", "Pâtes sèches, standard, cuites, sans sel ajouté"),
+    ("spaghetti", "Pâtes sèches, standard, cuites, sans sel ajouté"),
+    ("farine", "Farine de blé tendre ou froment T65"),
+    ("crème fraîche", "Crème 30% MG, épaisse, rayon frais"),
+    ("creme fraiche", "Crème 30% MG, épaisse, rayon frais"),
+    ("riz", "Riz blanc, cuit, sans sel ajouté"),
+    ("blanc de poulet", "Poulet, filet sans peau grillé/poêlé"),
+    ("lait", "Lait demi-écrémé, UHT"),
+    ("oeufs", "Oeuf cru"),
+    ("pomme de terre", "Pomme de terre, cuite (aliment moyen)"),
+    ("coca", "Cola, sucré"),
+    ("jambon", "Jambon cuit, choix"),
+    ("pain", "Pain blanc (par ex. : baguette, boule…)"),
+])
+func `Common words give the everyday food first`(query: String, expected: String) async throws {
+    let results = try await store.search(query, limit: 3)
+    #expect(results.first?.name == expected)
+}
+
+@Test func `A typed pâté with its accent finds pâté, not pasta`() async throws {
+    let results = try await store.search("pâté", limit: 3)
+    #expect(results.first?.name.hasPrefix("Pâté") == true)
+}
+
+@Test func `Typing the start of lait does not favour laitue`() async throws {
+    let results = try await store.search("lait", limit: 2)
+    #expect(results.map(\.name).contains("Laitue, crue") == false)
+}
+
+@Test func `Curated portions come with the food, the default one first`() async throws {
+    let egg = try #require(try await store.search("oeuf", limit: 1).first)
+    #expect(egg.portions.first?.label == "1 oeuf")
+    #expect(egg.portions.first?.grams == 55)
+    let oil = try #require(try await store.search("huile d'olive", limit: 1).first)
+    #expect(oil.portions.map(\.grams) == [10, 4])
+}
+
+@Test func `A curated portion reaches the library copy`() async throws {
+    let egg = try #require(try await store.search("oeuf", limit: 1).first)
+    let copy = egg.makeFood()
+    #expect(copy.portions.first?.label == "1 oeuf")
+    #expect(copy.portions.first?.quantity == 55)
+}
+
+@Test func `The limit is respected`() async throws {
         let three = try await store.search("fromage", limit: 3)
         let none = try await store.search("fromage", limit: 0)
         #expect(three.count == 3)

@@ -6,6 +6,8 @@ struct SearchCandidate {
     let name: String
     let normalizedName: String
     let popularity: Int
+    /// Hand-written aliases of the food, as typed (accents kept).
+    var aliases: [String] = []
     /// FTS5 `bm25` value: negative, the lower the better.
     let relevance: Double
 }
@@ -22,6 +24,8 @@ enum SearchRanking {
         static let baseNoun = 200.0
         /// ... and it is the first typed word.
         static let baseNounIsFirstWord = 100.0
+        /// ... and it is that word whole, not only a prefix of it ("lait" is not "laitue").
+        static let baseNounIsWholeWord = 60.0
         /// Per typed word found in the label's first segment.
         static let wordInHead = 60.0
         /// The first segment begins with the typed words, in order.
@@ -31,6 +35,11 @@ enum SearchRanking {
         static let perExtraToken = 8.0
         static let perComma = 6.0
         static let popularity = 1.5
+        /// An alias equals the typed words, accents included ("pâtes" typed, "pâtes" listed).
+        static let exactAlias = 900.0
+        /// An alias equals the typed words once accents and plurals are folded ("pates" for "pâtes").
+        /// Not granted when the typed words carry an accent the alias lacks ("pâté" is not "pâtes").
+        static let foldedAlias = 400.0
     }
 
     static func rank(_ candidates: [SearchCandidate], for query: String) -> [SearchCandidate] {
@@ -53,6 +62,7 @@ enum SearchRanking {
         if let baseNounIndex {
             score += Weight.baseNoun
             if baseNounIndex == 0 { score += Weight.baseNounIsFirstWord }
+            if head.first == queryTokens[baseNounIndex] { score += Weight.baseNounIsWholeWord }
             if candidate.name.lowercased().contains("aliment moyen") { score += Weight.averageFood }
         }
         let wordsInHead = queryTokens.indices.filter { index in head.contains { matches($0, queryTokens, at: index) } }.count
@@ -63,12 +73,29 @@ enum SearchRanking {
         score -= Weight.perExtraToken * Double(max(0, nameTokens - queryTokens.count))
         score -= Weight.perComma * Double(candidate.name.filter { $0 == "," }.count)
         score += Weight.popularity * Double(candidate.popularity)
+        score += aliasScore(candidate.aliases, queryTokens: queryTokens, queryWords: queryWords)
         score -= candidate.relevance
 
         // Folding makes "pâtes" and "pâté" the same token: a word typed with its accent breaks the tie.
         let nameWords = Set(words(candidate.name))
         score += Weight.accentedWord * Double(queryWords.filter { nameWords.contains($0) && hasAccent($0) }.count)
         return score
+    }
+
+    /// The best credit among the aliases: exact beats folded. A prefix of an alias earns nothing:
+    /// the label already answers what is typed so far ("lait" must not favour the alias "laitue").
+    private static func aliasScore(_ aliases: [String], queryTokens: [String], queryWords: [String]) -> Double {
+        guard !queryTokens.isEmpty else { return 0 }
+        var best = 0.0
+        for alias in aliases {
+            let aliasWords = words(alias)
+            if aliasWords == queryWords { return Weight.exactAlias }
+            let accentKept = queryWords.allSatisfy { !hasAccent($0) || aliasWords.contains($0) }
+            if accentKept, FoodTextNormalizer.tokens(alias) == queryTokens {
+                best = Weight.foldedAlias
+            }
+        }
+        return best
     }
 
     /// True when `token` is the query token at `index` (the last query token also matches as a prefix).

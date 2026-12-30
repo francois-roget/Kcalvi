@@ -228,6 +228,23 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(element(containing: "Riz blanc, cuit").waitForExistence(timeout: 5), "The copy is not listed in the library")
     }
 
+    /// Sprint 9 step 6: an alias finds a food whose label lacks the typed words ("crème fraîche"),
+    /// and its hand-set portions appear as chips on the quantity sheet.
+    func testAliasFindsCiqualFoodAndPortionsAreOffered() {
+        tab("Aujourd'hui")
+        app.navigationBars.buttons["Ajouter"].tap()
+        app.buttons["Ajouter un repas"].tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5), "Search field missing")
+        search.tap()
+        search.typeText("crème fraîche")
+        let cream = element(containing: "Crème 30% MG, épaisse")
+        XCTAssertTrue(cream.waitForExistence(timeout: 10), "The alias did not find the cream")
+        cream.tap()
+        XCTAssertTrue(app.buttons["1 c. à soupe"].waitForExistence(timeout: 5), "The curated portion is not offered")
+        XCTAssertTrue(app.buttons["1 pot"].exists, "The second curated portion is not offered")
+    }
+
     func testCreateRecipeAppearsInLibrary() {
         tab("Bibliothèque")
         app.navigationBars.buttons["Ajouter"].tap()

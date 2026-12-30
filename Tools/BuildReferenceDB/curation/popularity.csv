@@ -1,0 +1,148 @@
+# Popularity from 0 to 100, added to the search score (1.5 points each) to rank common foods first.
+code;name;popularity
+13396;Pomme, chair sans peau, crue (aliment moyen);90
+13005;Banane, chair sans peau, crue;90
+13034;Orange, chair sans peau, sans pépins, crue;85
+13024;Clémentine ou mandarine, chair sans peau, sans pépins, crue;70
+13037;Poire, chair et peau, crue;70
+13014;Fraise, crue;70
+13021;Kiwi, chair sans peau, avec pépins, cru;60
+13045;Raisin noir, cru;50
+13043;Pêche, chair et peau, sans noyau, crue;50
+13000;Abricot, dénoyauté, cru;40
+13002;Ananas, chair sans peau, cru;40
+13026;Melon cantaloup (par ex.: Charentais), chair sans peau, sans pépins, cru;45
+13036;Pastèque, chair sans peau, sans pépins, crue;40
+13004;Avocat, chair sans peau, sans noyau, cru;60
+13025;Mangue, chair sans peau, sans noyau, crue;40
+13015;Framboise, crue;35
+13028;Myrtille, crue;35
+13009;Citron, chair sans peau, sans pépins, cru;30
+13038;Compote de pomme, préemballée;55
+20276;Tomate ronde, crue;85
+20172;Tomate cerise, crue;45
+20009;Carotte, crue;85
+20020;Courgette, chair et peau, crue;70
+20034;Oignon, cru;75
+20019;Concombre, chair et peau, cru;60
+20087;Poivron rouge, cru;55
+20085;Poivron vert, cru;40
+20030;Haricot vert, cuit;60
+20304;Brocoli, cuit à la vapeur;60
+20312;Chou-fleur, cuit à la vapeur;45
+20027;Épinard, cuit;45
+20010;Champignon, tout type, cru;55
+20031;Laitue, crue;70
+20002;Aubergine, cuite;40
+20039;Poireau, cru;40
+4048;Pomme de terre, cuite (aliment moyen);90
+4003;Pomme de terre, bouillie/cuite à l'eau;60
+4032;Frites de pommes de terre, surgelées, cuites en friteuse;65
+4102;Patate douce, cuite;40
+20066;Maïs doux, appertisé, égoutté;40
+20037;Petits pois, cuits;45
+9104;Riz blanc, cuit, sans sel ajouté;90
+9125;Riz basmati, cuit, sans sel ajouté;60
+9103;Riz complet, cuit, sans sel ajouté;45
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;95
+9683;Semoule ou graine de couscous, cuite, sans sel ajouté;45
+9341;Quinoa, bouilli/cuit à l'eau, sans sel ajouté;35
+9691;Boulgour de blé, cuit, sans sel ajouté;30
+20360;Lentille, bouillie/cuite à l'eau (aliment moyen);45
+7001;Pain blanc (par ex. : baguette, boule…);90
+7100;Pain de campagne;60
+7110;Pain complet ou intégral (à la farine T150);55
+7200;Pain de mie blanc, préemballé;55
+7300;Biscotte classique;40
+7615;Croissant ordinaire, artisanal;60
+7730;Pain au chocolat, artisanal;55
+32140;Flocons d'avoine;55
+32004;Muesli (aliment moyen);45
+32003;Céréales pour petit déjeuner (aliment moyen);50
+9435;Farine de blé tendre ou froment T65;55
+19041;Lait demi-écrémé, UHT;90
+19023;Lait entier, UHT;60
+19050;Lait écrémé, UHT;40
+19593;Yaourt ou lait fermenté, nature;80
+19860;Yaourt à la grecque nature;55
+19646;Fromage blanc, nature, 2-3% MG;50
+19644;Fromage blanc, nature, 0% MG;40
+19664;Fromage frais type petit suisse, nature, 4% MG environ;30
+19410;Crème 30% MG, épaisse, rayon frais;60
+19417;Crème 30% MG, fluide, UHT;40
+12007;Camembert au lait pasteurisé;60
+12115;Emmental ou emmenthal;70
+12118;Emmental ou emmenthal, râpé;55
+19590;Mozzarella au lait de vache;55
+12110;Comté;50
+12120;Parmesan;50
+12066;Feta, au lait de brebis 70% minimum et lait de chèvre 30% maximum;45
+12021;Brie de Meaux;45
+12812;Fromage de chèvre bûche;40
+12114;Gruyère, sans précision (origine France ou Suisse);35
+12500;Roquefort (fromage de brebis);30
+19585;Ricotta;25
+19584;Mascarpone;25
+16400;Beurre à 80% MG minimum, doux;90
+16403;Beurre à 80% MG, salé;40
+16402;Beurre à 80% MG, demi-sel;40
+22000;Oeuf cru;95
+22010;Oeuf dur;70
+22014;Oeuf à la coque;35
+36018;Poulet, filet sans peau grillé/poêlé;80
+36006;Poulet, cuisse, viande rôtie/cuite au four;45
+36306;Dinde, escalope grillée/poêlée;45
+6255;Boeuf, steak haché 15% MG cuit;70
+6251;Boeuf, steak haché 5% MG cuit;45
+6201;Boeuf, steak ou bifteck cru;35
+28910;Jambon cuit, choix;80
+28812;Jambon sec;40
+28725;Lardon fumé, cuit;45
+30134;Saucisse de Francfort;30
+26036;Saumon, élevage, cru;55
+26037;Saumon fumé;55
+26039;Thon, au naturel, appertisé, égoutté;60
+26025;Cabillaud, cuit à la vapeur;45
+26034;Sardine, à l'huile, appertisée, égouttée;35
+10007;Crevette, cuite;40
+20507;Pois chiche, bouilli/cuit à l'eau;40
+20503;Haricot rouge, bouilli/cuit à l'eau;35
+20904;Tofu nature, préemballé;35
+25621;Houmous, préemballé;35
+18900;Boisson au soja, nature, non enrichie, préemballée;40
+18899;Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée;30
+18107;Boisson à l'amande, nature, sans sucres ajoutés, non enrichie, préemballée;30
+18041;Lait de coco;25
+17270;Huile d'olive vierge extra;80
+17440;Huile de tournesol;50
+11054;Mayonnaise (70% MG min.), préemballée;45
+11008;Ketchup, préemballé;40
+11013;Moutarde;35
+31016;Sucre blanc;70
+31008;Miel;45
+31032;Pâte à tartiner chocolat et noisette;45
+15202;Beurre de cacahuète ou pâte d'arachide;35
+31005;Chocolat noir 50 % de cacao environ, tablette;45
+31004;Chocolat au lait, tablette;45
+15000;Amande, avec peau, sans sel ajouté;45
+15005;Noix, cerneau, séchée;40
+15002;Cacahuète, grillée, salée;35
+13033;Olive verte, en saumure, égouttée;35
+18073;Café, instantané, sans sucres ajoutés, prêt à boire;50
+18020;Thé infusé, sans sucres ajoutés;35
+18018;Cola, sucré;50
+2070;Jus d'orange, pur jus;60
+2074;Jus de pomme, pur jus;35
+5010;Bière "spéciale" (5-6° alcool);50
+5214;Vin rouge;45
+5215;Vin blanc sec;40
+5207;Champagne;25
+18044;Eau minérale (aliment moyen);15
+25516;Pizza (aliment moyen);60
+25405;Quiche lorraine, préemballée;35
+25522;Sandwich (aliment moyen);40
+25413;Hamburger, de restauration rapide;40
+23000;Gâteau (aliment moyen);35
+24001;Biscuit sec nature;40
+39515;Glace ou crème glacée, en bac;45
+4004;Chips de pommes de terre nature ou aromatisées;40
