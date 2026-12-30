@@ -161,7 +161,7 @@ Base sur laquelle s'appuient tous les sprints suivants :
 - [x] Alias, portions et popularité saisis à la main (`Tools/BuildReferenceDB/curation/` : 292 alias, 170 portions, 146 aliments)
 - [x] Table locale des recherches sans résultat (aucun envoi)
 - [x] Réglages : écran « Sources de données » (crédit Ciqual, licence, édition)
-- [ ] Mesure de couverture sur 200 saisies réelles ; seuils du document d'analyse
+- [x] Mesure de couverture sur 200 saisies réelles ; seuils du document d'analyse (85 % en première position avant correction, 91,5 % dans les 5 premiers après 10 alias)
 
 **DoD :** les 50 aliments les plus courants sont premiers au classement, recherche sous 50 ms, aucun appel réseau, aucun crash sur valeurs manquantes ou en traces, historique inchangé après remplacement de la base.
 

@@ -385,9 +385,26 @@ Contrepartie assumée : la bibliothèque se remplit au fil des choix (Q1). Le ch
 | Produits de marque précis (« Nutella ») | nulle : scan OFF ou création manuelle |
 | Spécialités belges (« stoemp », « carbonnade », « pistolet ») | absentes de cet échantillon |
 
-Hypothèse de travail, **toujours non mesurée sur des saisies réelles** : entre 70 et 85 % de ce qu'un utilisateur francophone saisit au quotidien, une fois les alias en place.
+Hypothèse de travail (mesurée depuis : 85 % en première position sur 200 saisies réelles, voir plus bas) : entre 70 et 85 % de ce qu'un utilisateur francophone saisit au quotidien, une fois les alias en place.
 
 **Protocole de mesure** (étape 8 du plan) : corpus de 200 saisies réelles (aliments déjà créés par le propriétaire, puis entrées de journal), recherche sur chacune, noter : bon résultat en première position, dans les 5 premiers, absent. Seuils proposés : 80 % en première position pour les 50 aliments les plus courants (critère d'acceptation : 100 %), 90 % dans les 5 premiers sur l'ensemble.
+
+**Résultat de la mesure (30 décembre 2026, 200 saisies du propriétaire, base 2025_11_03 avec la curation de l'étape 6).** Le fichier n'est pas versionné (journal alimentaire personnel).
+
+| | Première position | Dans les 5 premiers |
+|---|---|---|
+| Avant correction | 170 / 200 (85 %) | 173 / 200 (86,5 %) |
+| Après 10 alias ajoutés | 180 / 200 (90 %) | 183 / 200 (91,5 %) |
+
+Les chiffres « après » sont optimistes : les alias ont été choisis sur ce même corpus. **Le chiffre qui généralise est « avant » : 85 %.**
+
+Les 30 échecs initiaux se répartissent ainsi :
+- **10 marques** (Nutella, Boursin, Philadelphia, Babybel, Kiri, Danette, Actimel, Big Mac, Kinder Bueno, Oreo) : hors périmètre de Ciqual par décision D2, c'est le scan Open Food Facts ou la création manuelle. Sans elles, 170 / 190 (89 %) avant correction, 180 / 190 (95 %) après.
+- **4 spécialités belges** (pistolet, filet américain, carbonnade flamande, stoemp) : absentes de Ciqual, création manuelle.
+- **10 aliments présents sous un autre nom, corrigés par alias** : crêpe, omelette (premier résultat : omelette norvégienne), cerises (premier : acérola), chicon, maïs en boîte, kebab (premier : sauce kebab), sushi saumon, glace vanille, Coca zéro, bière blonde.
+- **6 aliments absents de Ciqual** : skyr, edamame, granola (le muesli sert de substitut), pad thaï, poke bowl, barre protéinée. À nourrir par la création manuelle, et par le journal local des recherches sans résultat.
+
+Seuils : 90 % dans les 5 premiers sur l'ensemble est atteint après correction (91,5 %), pas avant (86,5 %). Le critère « 100 % pour les 50 aliments les plus courants » est couvert par `AcceptanceTests` (50 sur 50). Les 10 corrections sont gardées par un test de non-régression.
 
 ## 9. Produits de marque : Open Food Facts (phase ultérieure, après Ciqual)
 
