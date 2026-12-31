@@ -29,6 +29,7 @@ public final class LocalDataRepository: DataRepository {
         try erase(FoodModel.self)  // cascades to its portions
         try erase(UserProfileModel.self)
         try erase(EmptySearchModel.self)
+        try erase(HealthSyncStateModel.self)
         try context.saveOrRollback()
     }
 
