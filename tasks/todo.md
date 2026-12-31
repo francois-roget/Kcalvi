@@ -161,3 +161,26 @@ Question to settle (step 4): `resolveDailyWeights` from #47 keeps one weight per
 - Done (31 December 2026): option A. `resolveDailyWeights` replaced by `visibleWeights` in #47 (PR #57). `SchemaV1` and `SchemaV2` now use frozen copies of the weight and activity models (`LegacyModels`): without them a change to an existing model would not match the stores already written by builds 1 to 5. Migration tests open real V1 and V2 files. `LocalWeightRepository` takes a `calendar`. Domain 129, Persistence 78 (was 63), Reference 50, tool 24, app unit and UI: `scripts/test.sh` green.
 - Not covered: a failing save leaving the anchors unchanged (SwiftData offers no easy way to force a save failure); `saveOrRollback` is the single write, so anchors and rows move together.
 - For #50: call `syncCurrentWeight` and the badge reconciliation (`HealthImportResult.activityDays`) after each import.
+
+### Issue #49: Packages/Health (HealthKit, anchored sync), plan to validate before coding
+Branch `feature/health-kit`, stacked on `feature/health-persistence` (#48, PR #58). HealthKit facts checked in Apple's documentation on 31 December 2026: `HKAnchoredObjectQueryDescriptor` (async, iOS 15.4+) with `result(for:)` for a one-shot read and a `limit` for batches; `HKQueryAnchor` is `NSSecureCoding`; a workout's energy comes from `statistics(for:)` (`totalEnergyBurned` is deprecated).
+- [x] 1. New package `Packages/Health`: depends on `Domain` only (no GRDB, no Persistence), platforms iOS 27 and macOS 27 like `Reference`, so `swift test` runs on the Mac. Added to `scripts/test.sh`, to the architecture list in `AGENTS.md`, and checked like `Reference` (no network code).
+- [x] 2. `HealthKitRepository` (actor) implements `HealthRepository.changes(since:)`
+  - Reads body mass and workouts with one anchored query per type, in batches of 500, until a call returns nothing new and nothing deleted (the loop in Apple's example stops with `&&`; it must stop when both are empty).
+  - First import (no anchor) is bounded by a date predicate: 12 months of weight, 90 days of workouts. Later reads have no predicate, so a sample added later with an older date is still read.
+  - Anchors are archived with `NSKeyedArchiver` (secure coding). An anchor that cannot be decoded counts as none: the next sync re-reads the window, and the import is idempotent (#48), so nothing is duplicated.
+  - Deleted samples come back as ids (`HKDeletedObject`).
+- [x] 3. Mapping (internal, tested)
+  - body mass: kilograms (`HKUnit.gramUnit(with: .kilo)`).
+  - workout: id, start, duration in minutes, activity code, active energy from `statistics(for: activeEnergyBurned)` in kcal (nil when absent: 0 kcal in Domain, see #47).
+  - activity code: a small stable list (running, walking, cycling, swimming, hiking, yoga, strength, hiit, dance, rowing, elliptical, pilates, tennis, football, basketball, other). The app turns a code into a French name in #50.
+- [x] 4. Permission: `requestAccess()` asks to read body mass, workouts and active energy burned, to share nothing (read only). Called by the settings switch in #50. The usage text and the entitlement are #50.
+- [x] 5. Failures: Health not available on the device, or any HealthKit error, becomes `DomainError.healthUnavailable(reason:)`. No HealthKit type leaves the package.
+- [x] 6. Tests (Swift Testing, on the Mac, with a fake reader behind an internal seam; `HKQuantitySample` can be built without a store)
+  - kilogram mapping; activity code mapping; anchor archive round trip; a corrupt anchor reads as none
+  - batches are all read and merged; deletions are returned; the window applies only without an anchor; the returned anchors feed the next call
+  - not available gives `HEALTH_UNAVAILABLE`; the package has no network code
+- [x] 7. Check: `swift test` in the package, then `scripts/test.sh`; commit `feat: add Apple Health package`
+- Not testable on the Mac, left to #52 on a real device: the energy read from `statistics(for:)` of a real workout, the permission sheet, deletions made in the Health app.
+- Out of scope: settings switch, permission text, entitlement, calling the import (#50); background delivery (dropped, see the roadmap).
+- Done (31 December 2026): `Packages/Health` with `HealthKitRepository`, `SampleReader` seam, mapping, activity codes (`HealthActivityCode.all`), anchor archiving. 18 tests on the Mac; the one test that builds an `HKWorkout` uses a deprecated initializer (a real workout needs a store), which prints one warning.

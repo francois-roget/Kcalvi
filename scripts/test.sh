@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the Domain, Persistence, Reference and BuildReferenceDB tool tests (fast, no simulator) then the app unit tests and
+# Runs the Domain, Persistence, Reference, Health and BuildReferenceDB tool tests (fast, no simulator) then the app unit tests and
 # the UI flows. UI_TESTS=0 skips the UI flows (about 3 minutes).
 set -e
 cd "$(dirname "$0")/.."
@@ -11,6 +11,7 @@ if [ -n "$SIM_ID" ]; then DESTINATION="platform=iOS Simulator,id=$SIM_ID"; else 
 (cd Packages/Domain && swift test)
 (cd Packages/Persistence && swift test)
 (cd Packages/Reference && swift test)
+(cd Packages/Health && swift test)
 (cd Tools/BuildReferenceDB && swift test)
 xcodegen generate
 if [ "${UI_TESTS:-1}" = "0" ]; then
