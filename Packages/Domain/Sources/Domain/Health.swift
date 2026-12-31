@@ -73,23 +73,15 @@ public struct HealthWorkoutSample: Sendable, Equatable {
     }
 }
 
-/// One weight per calendar day. Apple Health wins over a hand-made entry (owner decision,
-/// 31 December 2026), without destroying it: the inputs are untouched, so the hand-made value
-/// is shown again the day the Health value disappears. Within one source the latest entry wins.
-/// Returns the chosen entries, oldest day first.
-public func resolveDailyWeights(manual: [WeightEntry], health: [WeightEntry], calendar: Calendar = .current) -> [WeightEntry] {
-    func latestPerDay(_ entries: [WeightEntry]) -> [Date: WeightEntry] {
-        var result: [Date: WeightEntry] = [:]
-        for entry in entries {
-            let day = calendar.startOfDay(for: entry.date)
-            if let current = result[day], current.date >= entry.date { continue }
-            result[day] = entry
-        }
-        return result
-    }
-    let fromHealth = latestPerDay(health)
-    let merged = latestPerDay(manual).merging(fromHealth) { _, healthEntry in healthEntry }
-    return merged.sorted { $0.key < $1.key }.map(\.value)
+/// The weighings to list. Apple Health wins over hand-made ones (owner decision, 31 December
+/// 2026) without destroying them: a hand-made weighing is hidden only on a calendar day that has
+/// a Health weighing. Every other weighing is kept, so two weigh-ins on the same day still both
+/// show. Inputs are untouched: a hand-made weighing is listed again the day the Health one
+/// disappears. Newest first, like the weight repository.
+public func visibleWeights(manual: [WeightEntry], health: [WeightEntry], calendar: Calendar = .current) -> [WeightEntry] {
+    let healthDays = Set(health.map { calendar.startOfDay(for: $0.date) })
+    let kept = manual.filter { !healthDays.contains(calendar.startOfDay(for: $0.date)) }
+    return (kept + health).sorted { $0.date > $1.date }
 }
 
 /// Opaque sync positions, one per sample type (an archived `HKQueryAnchor`). Nil means the

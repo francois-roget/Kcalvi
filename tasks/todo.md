@@ -121,8 +121,8 @@ Decisions: `tasks/roadmap-v1.1.md` (version 1.1). Issues #47 to #52 in milestone
   - `HealthWeightSample.makeWeightEntry()`: nil when the weight fails `assertValidWeight` (zero, absurd, not finite).
   - `HealthWorkoutSample.makeActivityEntry(name:)`: the caller supplies the displayed name (Domain holds no text, see Localization). Duration of 0 or less: nil. Missing energy: 0 kcal (the session is shown, the budget is unchanged).
   - Energy is the workout's active energy only, never the daily active energy (no double counting).
-- [x] 3. Conflict rule `resolveDailyWeights(manual:health:calendar:)`
-  - One weight per calendar day: the Health value if the day has one, else the manual value. Several values from one source on a day: the latest.
+- [x] 3. Conflict rule `visibleWeights(manual:health:calendar:)` (replaced `resolveDailyWeights`, 31 December 2026, option A)
+  - A hand-made weighing is hidden only on a day that has a Health weighing; every other weighing is kept (two weigh-ins on one day both show, as today). Newest first.
   - Pure function: inputs are not changed, so a manual entry comes back if the Health value disappears.
 - [x] 4. Protocol `HealthRepository` (in `Domain`, as the issue says) and the values it returns
   - `changes(since: HealthAnchors) async throws(DomainError) -> HealthChanges` (new weight and workout samples, deleted uuids, new anchors); `HealthAnchors` holds one opaque `Data?` per type.

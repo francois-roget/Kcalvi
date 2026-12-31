@@ -72,25 +72,28 @@ struct HealthConversionTests {
     }
 }
 
-struct DailyWeightTests {
-    @Test func `Health wins over a hand-made weight on the same day`() {
-        let chosen = resolveDailyWeights(manual: [manual("2026-12-30T08:00:00Z", 82.0)], health: [health("2026-12-30T07:00:00Z", 81.4)], calendar: utc)
-        #expect(chosen.map(\.weight) == [81.4])
+struct VisibleWeightTests {
+    @Test func `A Health weighing hides the hand-made ones of the same day`() {
+        let shown = visibleWeights(
+            manual: [manual("2026-12-30T08:00:00Z", 82.0), manual("2026-12-30T20:00:00Z", 82.3)],
+            health: [health("2026-12-30T07:00:00Z", 81.4)], calendar: utc
+        )
+        #expect(shown.map(\.weight) == [81.4])
     }
 
-    @Test func `A hand-made weight stays when Health has nothing that day`() {
-        let chosen = resolveDailyWeights(manual: [manual("2026-12-29T08:00:00Z", 82.0)], health: [health("2026-12-30T07:00:00Z", 81.4)], calendar: utc)
-        #expect(chosen.map(\.weight) == [82.0, 81.4])
+    @Test func `Hand-made weighings stay on days without a Health one`() {
+        let shown = visibleWeights(manual: [manual("2026-12-29T08:00:00Z", 82.0)], health: [health("2026-12-30T07:00:00Z", 81.4)], calendar: utc)
+        #expect(shown.map(\.weight) == [81.4, 82.0])
     }
 
-    @Test func `Two Health values the same day give the latest`() {
-        let chosen = resolveDailyWeights(manual: [], health: [health("2026-12-30T21:00:00Z", 81.9), health("2026-12-30T06:00:00Z", 81.2)], calendar: utc)
-        #expect(chosen.map(\.weight) == [81.9])
+    @Test func `Two hand-made weighings the same day both stay`() {
+        let shown = visibleWeights(manual: [manual("2026-12-30T06:00:00Z", 82.5), manual("2026-12-30T20:00:00Z", 82.1)], health: [], calendar: utc)
+        #expect(shown.map(\.weight) == [82.1, 82.5])
     }
 
-    @Test func `Two hand-made values the same day give the latest`() {
-        let chosen = resolveDailyWeights(manual: [manual("2026-12-30T06:00:00Z", 82.5), manual("2026-12-30T20:00:00Z", 82.1)], health: [], calendar: utc)
-        #expect(chosen.map(\.weight) == [82.1])
+    @Test func `Two Health weighings the same day both stay`() {
+        let shown = visibleWeights(manual: [], health: [health("2026-12-30T21:00:00Z", 81.9), health("2026-12-30T06:00:00Z", 81.2)], calendar: utc)
+        #expect(shown.map(\.weight) == [81.9, 81.2])
     }
 
     @Test func `The day boundary follows the calendar`() {
@@ -99,22 +102,22 @@ struct DailyWeightTests {
         // 23:30 UTC on 29 December is already 30 December in Paris.
         let entries = [manual("2026-12-29T23:30:00Z", 82.0)]
         let other = [health("2026-12-30T08:00:00Z", 81.4)]
-        #expect(resolveDailyWeights(manual: entries, health: other, calendar: paris).map(\.weight) == [81.4])
-        #expect(resolveDailyWeights(manual: entries, health: other, calendar: utc).map(\.weight) == [82.0, 81.4])
+        #expect(visibleWeights(manual: entries, health: other, calendar: paris).map(\.weight) == [81.4])
+        #expect(visibleWeights(manual: entries, health: other, calendar: utc).map(\.weight) == [81.4, 82.0])
     }
 
-    @Test func `The hand-made weight comes back when the Health value is gone`() {
+    @Test func `The hand-made weighing comes back when the Health one is gone`() {
         let handMade = [manual("2026-12-30T08:00:00Z", 82.0)]
-        #expect(resolveDailyWeights(manual: handMade, health: [health("2026-12-30T07:00:00Z", 81.4)], calendar: utc).map(\.weight) == [81.4])
-        #expect(resolveDailyWeights(manual: handMade, health: [], calendar: utc).map(\.weight) == [82.0])
+        #expect(visibleWeights(manual: handMade, health: [health("2026-12-30T07:00:00Z", 81.4)], calendar: utc).map(\.weight) == [81.4])
+        #expect(visibleWeights(manual: handMade, health: [], calendar: utc).map(\.weight) == [82.0])
     }
 
-    @Test func `Days come back oldest first`() {
-        let chosen = resolveDailyWeights(
-            manual: [manual("2026-12-30T08:00:00Z", 82.0), manual("2026-12-28T08:00:00Z", 83.0)],
+    @Test func `The list is newest first`() {
+        let shown = visibleWeights(
+            manual: [manual("2026-12-28T08:00:00Z", 83.0), manual("2026-12-30T08:00:00Z", 82.0)],
             health: [health("2026-12-29T08:00:00Z", 82.5)], calendar: utc
         )
-        #expect(chosen.map(\.weight) == [83.0, 82.5, 82.0])
+        #expect(shown.map(\.weight) == [82.0, 82.5, 83.0])
     }
 }
 
