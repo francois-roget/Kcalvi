@@ -110,3 +110,29 @@ Design and owner decisions (Q1 to Q10, 29 Dec 2026): `docs/nutrition-data-analys
   - Measured coverage on 200 real entries: 85 % first position before fixes (89 % once brands are excluded), 90 % first and 91.5 % in the top 5 after 10 aliases (optimistic, tuned on the same corpus).
   - Still open: licence of the 2025 publication not confirmed on its page (Licence Ouverte v2.0 applied); update date taken from the edition date; portion weights are hand-entered and need a read-through; 6 foods absent from Ciqual (skyr, edamame, granola, pad thai, poke bowl, protein bar); brands and Belgian specialties wait for the Open Food Facts barcode scan and manual creation.
   - Lessons: probing real queries before writing expectations found two wrong first results; a UI test that taps a keypad key can pass alone and fail in the full run (lesson 6 updated).
+
+## Phase 8: Apple Santé (version 1.1), plan to validate before coding
+Decisions: `tasks/roadmap-v1.1.md` (version 1.1). Issues #47 to #52 in milestone 1.1. This plan covers #47 only (fondation, `Domain`, no HealthKit).
+- [x] 1. Domain types in `Packages/Domain/Sources/Domain/Health.swift`
+  - `HealthWeightSample` (uuid, date, kilograms) and `HealthWorkoutSample` (uuid, start, durationMinutes, activeEnergyKcal optional, activity code). Plain values: no HealthKit import.
+  - `HealthSource`: `"health:<uuid>"` builder and parser (same idea as `ciqual:<code>`).
+  - `source: String?` added to `WeightEntry` and `ActivityEntry` (default nil, so nothing else changes). Persistence stores it in #48.
+- [x] 2. Conversion
+  - `HealthWeightSample.makeWeightEntry()`: nil when the weight fails `assertValidWeight` (zero, absurd, not finite).
+  - `HealthWorkoutSample.makeActivityEntry(name:)`: the caller supplies the displayed name (Domain holds no text, see Localization). Duration of 0 or less: nil. Missing energy: 0 kcal (the session is shown, the budget is unchanged).
+  - Energy is the workout's active energy only, never the daily active energy (no double counting).
+- [x] 3. Conflict rule `resolveDailyWeights(manual:health:calendar:)`
+  - One weight per calendar day: the Health value if the day has one, else the manual value. Several values from one source on a day: the latest.
+  - Pure function: inputs are not changed, so a manual entry comes back if the Health value disappears.
+- [x] 4. Protocol `HealthRepository` (in `Domain`, as the issue says) and the values it returns
+  - `changes(since: HealthAnchors) async throws(DomainError) -> HealthChanges` (new weight and workout samples, deleted uuids, new anchors); `HealthAnchors` holds one opaque `Data?` per type.
+  - Deviation to note: `FoodReferenceRepository` lives in its own package; this one lives in `Domain` so the app and tests can use it without linking the future `Packages/Health`.
+  - A fake in the tests (no production code).
+- [x] 5. Tests (`Packages/Domain/Tests/DomainTests/HealthTests.swift`, Swift Testing)
+  - source id round trip and a malformed one; weight conversion valid and invalid (0, 500 kg, NaN); workout conversion (no energy, zero duration, caller name)
+  - conflict: Health beats manual on the same day; manual kept when no Health; two Health values the same day give the latest; day boundary with a fixed calendar and time zone; inputs unchanged
+  - fake repository returns changes and deletions through the protocol
+  - `Domain` has no `import HealthKit` (same kind of source scan as the network test of `Reference`)
+- [x] 6. Check: `swift test` in `Packages/Domain`, then `scripts/test.sh`; commit `feat: add Apple Health domain types`
+- Out of scope: persistence (#48), `HKHealthStore` (#49), settings and permission (#50), privacy (#51), device test (#52).
+  - Done: `DomainError.healthUnavailable` (code `HEALTH_UNAVAILABLE`, French text `error.health_unavailable`) added for the protocol; Domain 129 tests, Persistence 63, Reference 50, tool 24, app unit and UI: `scripts/test.sh` green.

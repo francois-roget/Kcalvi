@@ -775,6 +775,16 @@
         }
       }
     },
+    "error.health_unavailable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Santé est indisponible"
+          }
+        }
+      }
+    },
     "error.reference_unavailable": {
       "localizations": {
         "fr": {
