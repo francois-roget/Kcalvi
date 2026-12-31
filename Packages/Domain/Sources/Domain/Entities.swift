@@ -202,14 +202,17 @@ public struct ActivityEntry: Sendable, Equatable, Identifiable {
     public var durationMinutes: Double
     public var caloriesBurned: Double
     public var notes: String?
+    /// Where the entry came from: nil for a hand-made entry, `HealthSource.make(...)` for Apple Health.
+    public var source: String?
 
-    public init(id: UUID = UUID(), date: Date, name: String, durationMinutes: Double, caloriesBurned: Double, notes: String? = nil) {
+    public init(id: UUID = UUID(), date: Date, name: String, durationMinutes: Double, caloriesBurned: Double, notes: String? = nil, source: String? = nil) {
         self.id = id
         self.date = date
         self.name = name
         self.durationMinutes = durationMinutes
         self.caloriesBurned = caloriesBurned
         self.notes = notes
+        self.source = source
     }
 }
 
@@ -218,12 +221,15 @@ public struct WeightEntry: Sendable, Equatable, Identifiable {
     public var date: Date
     public var weight: Double
     public var notes: String?
+    /// Where the entry came from: nil for a hand-made entry, `HealthSource.make(...)` for Apple Health.
+    public var source: String?
 
-    public init(id: UUID = UUID(), date: Date, weight: Double, notes: String? = nil) {
+    public init(id: UUID = UUID(), date: Date, weight: Double, notes: String? = nil, source: String? = nil) {
         self.id = id
         self.date = date
         self.weight = weight
         self.notes = notes
+        self.source = source
     }
 }
 

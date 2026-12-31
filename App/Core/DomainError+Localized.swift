@@ -15,6 +15,7 @@ extension DomainError {
         case .storageFailure: String(localized: "error.storage")
         case .referenceUnavailable: String(localized: "error.reference_unavailable")
         case .referenceCorrupt: String(localized: "error.reference_corrupt")
+        case .healthUnavailable: String(localized: "error.health_unavailable")
         }
     }
 }

@@ -16,6 +16,8 @@ public enum DomainError: Error, Sendable, Equatable {
     case referenceUnavailable(reason: String)
     /// The reference database opened but its content or schema version is not usable.
     case referenceCorrupt(reason: String)
+    /// Apple Health cannot be read (not available on this device, or the query failed); `reason` is for logs only.
+    case healthUnavailable(reason: String)
 
     /// Stable key the UI maps to a localized string.
     public var code: String {
@@ -29,6 +31,7 @@ public enum DomainError: Error, Sendable, Equatable {
         case .storageFailure: "STORAGE_FAILURE"
         case .referenceUnavailable: "REFERENCE_UNAVAILABLE"
         case .referenceCorrupt: "REFERENCE_CORRUPT"
+        case .healthUnavailable: "HEALTH_UNAVAILABLE"
         }
     }
 
@@ -43,6 +46,7 @@ public enum DomainError: Error, Sendable, Equatable {
         case .storageFailure(let reason): "Storage failure: \(reason)"
         case .referenceUnavailable(let reason): "Reference database unavailable: \(reason)"
         case .referenceCorrupt(let reason): "Reference database unusable: \(reason)"
+        case .healthUnavailable(let reason): "Apple Health unavailable: \(reason)"
         }
     }
 }
