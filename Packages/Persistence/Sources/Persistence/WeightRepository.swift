@@ -5,7 +5,8 @@ import SwiftData
 @MainActor
 public protocol WeightRepository {
     func findByID(_ id: UUID) throws(DomainError) -> WeightEntry
-    /// Every weighing, newest first.
+    /// Every weighing, newest first, except the hand-made ones on a day that has an Apple Health
+    /// weighing (see `visibleWeights`). A hidden one is still stored and reachable by `findByID`.
     func all() throws(DomainError) -> [WeightEntry]
     /// Emits `all()` now and after every later save.
     func observeAll() -> AsyncStream<[WeightEntry]>
@@ -18,9 +19,11 @@ public protocol WeightRepository {
 @MainActor
 public final class LocalWeightRepository: WeightRepository {
     private let context: ModelContext
+    private let calendar: Calendar
 
-    public init(context: ModelContext) {
+    public init(context: ModelContext, calendar: Calendar = .current) {
         self.context = context
+        self.calendar = calendar
     }
 
     public func findByID(_ id: UUID) throws(DomainError) -> WeightEntry {
@@ -29,7 +32,10 @@ public final class LocalWeightRepository: WeightRepository {
 
     public func all() throws(DomainError) -> [WeightEntry] {
         let descriptor = FetchDescriptor<WeightEntryModel>(sortBy: [SortDescriptor(\.date, order: .reverse)])
-        return try context.fetchOrThrow(descriptor).map { $0.toDomain() }
+        let entries = try context.fetchOrThrow(descriptor).map { $0.toDomain() }
+        let fromHealth = entries.filter { HealthSource.sampleID(from: $0.source) != nil }
+        let handMade = entries.filter { HealthSource.sampleID(from: $0.source) == nil }
+        return visibleWeights(manual: handMade, health: fromHealth, calendar: calendar)
     }
 
     public func observeAll() -> AsyncStream<[WeightEntry]> {

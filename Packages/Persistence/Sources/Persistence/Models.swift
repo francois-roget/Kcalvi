@@ -197,6 +197,8 @@ final class ActivityEntryModel {
     var durationMinutes: Double
     var caloriesBurned: Double
     var notes: String?
+    /// Nil for a hand-made entry, `HealthSource.make(...)` for one imported from Apple Health.
+    var source: String?
 
     init(_ entry: ActivityEntry) {
         id = entry.id
@@ -205,6 +207,7 @@ final class ActivityEntryModel {
         durationMinutes = entry.durationMinutes
         caloriesBurned = entry.caloriesBurned
         notes = entry.notes
+        source = entry.source
     }
 }
 
@@ -214,12 +217,15 @@ final class WeightEntryModel {
     var date: Date
     var weight: Double
     var notes: String?
+    /// Nil for a hand-made entry, `HealthSource.make(...)` for one imported from Apple Health.
+    var source: String?
 
     init(_ entry: WeightEntry) {
         id = entry.id
         date = entry.date
         weight = entry.weight
         notes = entry.notes
+        source = entry.source
     }
 }
 
@@ -258,4 +264,15 @@ final class EmptySearchModel {
     func toDomain() -> EmptySearch {
         EmptySearch(query: query, count: count, firstSeen: firstSeen, lastSeen: lastSeen)
     }
+}
+
+/// Where the Apple Health sync stopped: one opaque anchor per sample type, so the next sync only
+/// reads what is new. A single row, created on the first import. Local only.
+@Model
+final class HealthSyncStateModel {
+    var weightAnchor: Data?
+    var workoutAnchor: Data?
+    var lastSync: Date?
+
+    init() {}
 }

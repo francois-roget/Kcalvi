@@ -136,3 +136,28 @@ Decisions: `tasks/roadmap-v1.1.md` (version 1.1). Issues #47 to #52 in milestone
 - [x] 6. Check: `swift test` in `Packages/Domain`, then `scripts/test.sh`; commit `feat: add Apple Health domain types`
 - Out of scope: persistence (#48), `HKHealthStore` (#49), settings and permission (#50), privacy (#51), device test (#52).
   - Done: `DomainError.healthUnavailable` (code `HEALTH_UNAVAILABLE`, French text `error.health_unavailable`) added for the protocol; Domain 129 tests, Persistence 63, Reference 50, tool 24, app unit and UI: `scripts/test.sh` green.
+
+### Issue #48: persistence (SchemaV3 and sync anchors), plan to validate before coding
+Branch `feature/health-persistence`, stacked on `feature/health-foundation` (#47, PR #57).
+- [x] 1. `SchemaV3` with a lightweight stage V2 to V3
+  - `source: String?` on `WeightEntryModel` and `ActivityEntryModel` (optional, so existing rows migrate untouched).
+  - New model `HealthSyncStateModel` (one row: weight anchor, workout anchor, last sync date).
+  - Test: open a real V2 store file, migrate, check the old rows are intact (same method as the V1 to V2 test).
+- [x] 2. Mapping and repositories carry `source`
+  - `create` stores it; `update` never changes it (a Health entry stays a Health entry).
+- [x] 3. `HealthImportRepository` (in `Persistence`, `@MainActor`, Domain only)
+  - `anchors()` and `apply(_ changes: HealthChanges, activityName:)`, all in one save: anchors only move when the import succeeded.
+  - Idempotent: an entry whose `source` already exists is not added again. A deletion removes only entries whose marker matches (never a hand-made one).
+  - Returns what it did (added, removed, days whose activities changed) so the app can reconcile badges, as `onDaysChanged` does for hand-made activities.
+- [x] 4. Weight list rule, option A chosen (see the question below), used by `all()` and `observeAll()` so the history, the chart and `syncCurrentWeight` (latest weighing) all follow it.
+- [x] 5. `DataRepository.eraseAll` also erases the sync state (the next sync starts from scratch).
+- [x] 6. Tests: migration V2 to V3; source kept through create and update; import twice gives the same rows; a deletion removes only its entry; anchors saved with the import and not saved when it fails; weight rule in both cases; erase clears everything.
+- [x] 7. Check `scripts/test.sh`, commit `feat: store Apple Health imports`.
+- Out of scope: `HKHealthStore` (#49), the settings switch and calling `syncCurrentWeight` after an import (#50), privacy text (#51).
+
+Question to settle (step 4): `resolveDailyWeights` from #47 keeps one weight per day, even among hand-made ones. Today the history lists every weighing, so two weigh-ins on the same day are both shown.
+- Option A (recommended): hide a hand-made weighing only on days that have a Health one; keep everything else as today. It needs a small replacement of `resolveDailyWeights` in #47 (it would become unused).
+- Option B: one weight per day everywhere. Simpler, but a second weigh-in of the day disappears from the list.
+- Done (31 December 2026): option A. `resolveDailyWeights` replaced by `visibleWeights` in #47 (PR #57). `SchemaV1` and `SchemaV2` now use frozen copies of the weight and activity models (`LegacyModels`): without them a change to an existing model would not match the stores already written by builds 1 to 5. Migration tests open real V1 and V2 files. `LocalWeightRepository` takes a `calendar`. Domain 129, Persistence 78 (was 63), Reference 50, tool 24, app unit and UI: `scripts/test.sh` green.
+- Not covered: a failing save leaving the anchors unchanged (SwiftData offers no easy way to force a save failure); `saveOrRollback` is the single write, so anchors and rows move together.
+- For #50: call `syncCurrentWeight` and the badge reconciliation (`HealthImportResult.activityDays`) after each import.

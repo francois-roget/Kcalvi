@@ -142,14 +142,14 @@ extension ActivityEntryModel {
     func toDomain() -> ActivityEntry {
         ActivityEntry(
             id: id, date: date, name: name, durationMinutes: durationMinutes,
-            caloriesBurned: caloriesBurned, notes: notes
+            caloriesBurned: caloriesBurned, notes: notes, source: source
         )
     }
 }
 
 extension WeightEntryModel {
     func toDomain() -> WeightEntry {
-        WeightEntry(id: id, date: date, weight: weight, notes: notes)
+        WeightEntry(id: id, date: date, weight: weight, notes: notes, source: source)
     }
 }
 
