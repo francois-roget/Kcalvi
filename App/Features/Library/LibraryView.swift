@@ -7,12 +7,14 @@ struct LibraryView: View {
     enum Sheet: Identifiable {
         case newFood
         case newRecipe
+        case reference
         case editFood(Food)
 
         var id: String {
             switch self {
             case .newFood: "new"
             case .newRecipe: "new-recipe"
+            case .reference: "reference"
             case .editFood(let food): food.id.uuidString
             }
         }
@@ -65,6 +67,7 @@ struct LibraryView: View {
                     Menu {
                         Button("library.new.food", systemImage: "fork.knife") { sheet = .newFood }
                         Button("library.new.recipe", systemImage: "list.bullet.rectangle") { sheet = .newRecipe }
+                        Button("library.new.reference", systemImage: "magnifyingglass") { sheet = .reference }
                     } label: {
                         Label("action.add", systemImage: "plus").labelStyle(.iconOnly)
                     }
@@ -77,6 +80,7 @@ struct LibraryView: View {
                 switch sheet {
                 case .newFood: FoodFormView()
                 case .newRecipe: RecipeFormView()
+                case .reference: ReferenceLibraryPicker()
                 case .editFood(let food): FoodFormView(editing: food)
                 }
             }

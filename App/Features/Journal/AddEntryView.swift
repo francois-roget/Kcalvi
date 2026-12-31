@@ -40,6 +40,7 @@ struct AddEntryView: View {
     /// The same meal on the day before `date`, offered as a one-tap copy (F15).
     @State private var previousDayMeal: [DiaryEntry] = []
     @State private var creatingFood = false
+    @State private var reference = ReferenceSearchModel()
 
     private var trimmedQuery: String { query.trimmingCharacters(in: .whitespaces) }
 
@@ -61,6 +62,11 @@ struct AddEntryView: View {
         }
     }
 
+    /// The Ciqual block only answers a typed search over foods.
+    private var showsReference: Bool {
+        !trimmedQuery.isEmpty && (filter == .all || filter == .foods) && !reference.results.isEmpty
+    }
+
     /// A search that found no food offers to create it (a recipe-only filter does not).
     private var canCreateFromQuery: Bool {
         !trimmedQuery.isEmpty && shownFoods.isEmpty && filter != .recipes
@@ -73,16 +79,12 @@ struct AddEntryView: View {
                     mealPicker
                     filters
                     if showsCopyBox { copyBox }
-                    if shownFoods.isEmpty && shownRecipes.isEmpty {
+                    if shownFoods.isEmpty && shownRecipes.isEmpty && !showsReference {
                         if filter == .recents && trimmedQuery.isEmpty {
                             KEmptyState(symbol: "clock.arrow.circlepath", title: "add.recents.title", message: "add.recents.message")
                         } else {
                             KEmptyState(symbol: "magnifyingglass", title: "library.noresult.title", message: "add.noresult.message")
                         }
-                    }
-                    if canCreateFromQuery {
-                        Button("add.create \(trimmedQuery)") { creatingFood = true }
-                            .buttonStyle(.k(.primary))
                     }
                     if !shownRecipes.isEmpty {
                         KListCard {
@@ -101,6 +103,13 @@ struct AddEntryView: View {
                                 .buttonStyle(.plain)
                             }
                         }
+                    }
+                    if showsReference {
+                        ReferenceResultsSection(model: reference, onPick: pick)
+                    }
+                    if canCreateFromQuery {
+                        Button("add.create \(trimmedQuery)") { creatingFood = true }
+                            .buttonStyle(.k(showsReference ? .secondary : .primary))
                     }
                     if let saveError {
                         Text(saveError.localizedText).font(KFont.caption).foregroundStyle(KColor.terracotta600)
@@ -125,6 +134,15 @@ struct AddEntryView: View {
                     loadServings(for: result)
                 }
             }
+            .task(id: reference.key(for: query)) {
+                let key = reference.key(for: query)
+                await reference.run(key, repository: env.reference, foods: env.foods)
+                guard filter == .all || filter == .foods else { return }
+                await reference.recordIfStillEmpty(
+                    key, alsoEmpty: { shownFoods.isEmpty && recipes.isEmpty }, log: env.searchLog
+                )
+            }
+            .onChange(of: query) { reference.resetLimit() }
             .task(id: meal) { loadHistory() }
             .sheet(isPresented: $creatingFood) {
                 FoodFormView(initialName: trimmedQuery) { food in
@@ -245,9 +263,27 @@ struct AddEntryView: View {
         }
     }
 
+    /// Opens the quantity sheet on a Ciqual food: the library copy if there is one, else a fresh
+    /// copy that is only stored when the entry is added.
+    private func pick(_ food: ReferenceFood) {
+        do throws(DomainError) {
+            if let existing = try env.foods.findBySource(food.librarySource) {
+                quantity = QuantityModel(subject: .food(existing))
+            } else {
+                quantity = QuantityModel(subject: .food(food.makeFood()), reference: ReferenceNote(food))
+            }
+        } catch {
+            saveError = error
+        }
+    }
+
     private func add(_ model: QuantityModel) {
         guard let entry = model.makeEntry(date: date, meal: meal) else { return }
         do throws(DomainError) {
+            if model.reference != nil, case .food(var copy) = model.subject {
+                copy.isFavorite = model.addToFavorites
+                try env.addToLibrary(copy)
+            }
             _ = try env.diary.create(entry)
             updateFavorite(model)
             quantity = nil
@@ -259,6 +295,7 @@ struct AddEntryView: View {
     }
 
     private func updateFavorite(_ model: QuantityModel) {
+        guard model.reference == nil else { return }  // a new copy was stored with its favorite flag
         switch model.subject {
         case .food(var food) where food.isFavorite != model.addToFavorites:
             food.isFavorite = model.addToFavorites

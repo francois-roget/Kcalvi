@@ -12,6 +12,10 @@ public enum DomainError: Error, Sendable, Equatable {
     case profileAlreadyExists
     /// The storage layer failed; `reason` is a technical description for logs only.
     case storageFailure(reason: String)
+    /// The read-only reference database cannot be opened or queried; `reason` is for logs only.
+    case referenceUnavailable(reason: String)
+    /// The reference database opened but its content or schema version is not usable.
+    case referenceCorrupt(reason: String)
 
     /// Stable key the UI maps to a localized string.
     public var code: String {
@@ -23,6 +27,8 @@ public enum DomainError: Error, Sendable, Equatable {
         case .notFound: "NOT_FOUND"
         case .profileAlreadyExists: "PROFILE_ALREADY_EXISTS"
         case .storageFailure: "STORAGE_FAILURE"
+        case .referenceUnavailable: "REFERENCE_UNAVAILABLE"
+        case .referenceCorrupt: "REFERENCE_CORRUPT"
         }
     }
 
@@ -35,6 +41,8 @@ public enum DomainError: Error, Sendable, Equatable {
         case .notFound(let entity): "\(entity) not found"
         case .profileAlreadyExists: "A profile already exists"
         case .storageFailure(let reason): "Storage failure: \(reason)"
+        case .referenceUnavailable(let reason): "Reference database unavailable: \(reason)"
+        case .referenceCorrupt(let reason): "Reference database unusable: \(reason)"
         }
     }
 }

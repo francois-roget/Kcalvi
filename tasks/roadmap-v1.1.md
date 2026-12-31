@@ -16,8 +16,8 @@ Dernière mise à jour : 24 décembre 2026.
 
 | Point | Détail | Taille |
 |-------|--------|--------|
-| Scanner de code-barres | Création d'un aliment à partir d'un code-barres. | L |
-| Open Food Facts | Recherche d'aliments en ligne : premier usage du réseau, à reprendre dans l'audit de sécurité et la fiche de confidentialité. | L |
+| Scanner de code-barres | Création d'un aliment à partir d'un code-barres, via l'API Open Food Facts v2 (code-barres uniquement, jamais la recherche par nom). Premier usage du réseau : audit de sécurité, fiche de confidentialité, crédit « Données Open Food Facts ». Voir `docs/nutrition-data-analysis.md`, sections 2.2 et 9. | L |
+| Base Ciqual embarquée | **Remonté en priorité le 29 décembre 2026** : Sprint 9 dans `specs/SPRINTS.MD`. | L |
 | Apple Santé | Lecture du poids et des activités. | L |
 | ~~iCloud~~ | Écarté le 24 décembre 2026 : on reste sur SQLite local. Estimation faite (6 à 9 jours, risques : purge locale à la déconnexion iCloud, schéma de production figé, doublons de profil) ; à rouvrir seulement si un second appareil devient un besoin. | (L) |
 | Export CSV et PDF | En plus du JSON. | M |

@@ -28,3 +28,8 @@ A screen that edits a draft and saves only from a button at the bottom (goals) l
 - Rule: any draft screen with an explicit Save asks before leaving with unsaved changes.
 - Use `.alert`, not `.confirmationDialog`, when the user must see both choices: an anchored dialog on iOS 27 hides its cancel button.
 - A custom back button (an `HStack` of `Image` and `Text`, not a `Label`) is needed to intercept the back action; it also turns off swipe-back.
+
+## 6. A UI test that taps under the keypad taps the keypad
+- What happened: a "Voir plus" button below the fold of a searchable sheet reported `isHittable` while the keypad covered it, so the tap did nothing (sprint 9).
+- Rule: close the keypad by sending Return to the field (`field.typeText("\n")`, then wait for `app.keyboards.firstMatch` to disappear) before tapping lower rows. Tapping `app.keyboards.buttons["search"]` passed alone but failed in the full run (the key was never hittable). Never `swipeDown()` without a keypad in a sheet: it closes the sheet (lesson 3).
+- Rule: a screenshot written from a UI test to the scratchpad shows what the test sees; use it before guessing.

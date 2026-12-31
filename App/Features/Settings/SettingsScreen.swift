@@ -7,6 +7,7 @@ struct SettingsScreen: View {
     @State private var confirmReset = false
     @State private var error: DomainError?
     @State private var showGoals = false
+    @State private var showSources = false
 
     var body: some View {
         ScrollView {
@@ -28,6 +29,13 @@ struct SettingsScreen: View {
                 }
                 section("settings.data") {
                     KListCard {
+                        Button { showSources = true } label: {
+                            KListRow(title: Text("settings.sources"), detail: Text("settings.sources.detail")) {
+                                Image(systemName: "chevron.right").foregroundStyle(KColor.textTertiary)
+                                    .accessibilityHidden(true)
+                            }
+                        }
+                        .buttonStyle(.plain)
                         Button { confirmReset = true } label: {
                             KListRow(title: Text("settings.reset").foregroundStyle(KColor.terracotta600), detail: Text("settings.reset.detail")) {
                                 EmptyView()
@@ -51,6 +59,7 @@ struct SettingsScreen: View {
         .navigationTitle("settings.title")
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $showGoals) { GoalsScreen() }
+        .navigationDestination(isPresented: $showSources) { DataSourcesScreen() }
         // An alert keeps both choices visible (an anchored confirmation dialog hides Cancel on iOS 27).
         .alert("settings.reset.confirm", isPresented: $confirmReset) {
             Button("settings.reset.action", role: .destructive) {

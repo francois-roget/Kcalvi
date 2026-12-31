@@ -1,0 +1,318 @@
+# Search aliases: words people type that the Ciqual label does not contain. One row per alias.
+# The name column repeats the Ciqual label of the code and is checked at build time.
+code;name;alias
+13396;Pomme, chair sans peau, crue (aliment moyen);pomme
+13396;Pomme, chair sans peau, crue (aliment moyen);pommes
+13005;Banane, chair sans peau, crue;banane
+13005;Banane, chair sans peau, crue;bananes
+13034;Orange, chair sans peau, sans pépins, crue;orange
+13034;Orange, chair sans peau, sans pépins, crue;oranges
+13024;Clémentine ou mandarine, chair sans peau, sans pépins, crue;clémentine
+13024;Clémentine ou mandarine, chair sans peau, sans pépins, crue;clémentines
+13024;Clémentine ou mandarine, chair sans peau, sans pépins, crue;mandarine
+13037;Poire, chair et peau, crue;poire
+13037;Poire, chair et peau, crue;poires
+13014;Fraise, crue;fraise
+13014;Fraise, crue;fraises
+13021;Kiwi, chair sans peau, avec pépins, cru;kiwi
+13021;Kiwi, chair sans peau, avec pépins, cru;kiwis
+13045;Raisin noir, cru;raisin
+13045;Raisin noir, cru;raisins
+13043;Pêche, chair et peau, sans noyau, crue;pêche
+13043;Pêche, chair et peau, sans noyau, crue;pêches
+13043;Pêche, chair et peau, sans noyau, crue;peche
+13000;Abricot, dénoyauté, cru;abricot
+13000;Abricot, dénoyauté, cru;abricots
+13002;Ananas, chair sans peau, cru;ananas
+13026;Melon cantaloup (par ex.: Charentais), chair sans peau, sans pépins, cru;melon
+13036;Pastèque, chair sans peau, sans pépins, crue;pastèque
+13004;Avocat, chair sans peau, sans noyau, cru;avocat
+13004;Avocat, chair sans peau, sans noyau, cru;avocats
+13025;Mangue, chair sans peau, sans noyau, crue;mangue
+13015;Framboise, crue;framboise
+13015;Framboise, crue;framboises
+13028;Myrtille, crue;myrtille
+13028;Myrtille, crue;myrtilles
+13009;Citron, chair sans peau, sans pépins, cru;citron
+13038;Compote de pomme, préemballée;compote
+13038;Compote de pomme, préemballée;compote de pomme
+20276;Tomate ronde, crue;tomate
+20276;Tomate ronde, crue;tomates
+20172;Tomate cerise, crue;tomates cerises
+20172;Tomate cerise, crue;tomate cerise
+20009;Carotte, crue;carotte
+20009;Carotte, crue;carottes
+20020;Courgette, chair et peau, crue;courgette
+20020;Courgette, chair et peau, crue;courgettes
+20034;Oignon, cru;oignon
+20034;Oignon, cru;oignons
+20019;Concombre, chair et peau, cru;concombre
+20087;Poivron rouge, cru;poivron
+20087;Poivron rouge, cru;poivrons
+20087;Poivron rouge, cru;poivron rouge
+20085;Poivron vert, cru;poivron vert
+20030;Haricot vert, cuit;haricots verts
+20030;Haricot vert, cuit;haricot vert
+20304;Brocoli, cuit à la vapeur;brocoli
+20304;Brocoli, cuit à la vapeur;brocolis
+20312;Chou-fleur, cuit à la vapeur;chou-fleur
+20312;Chou-fleur, cuit à la vapeur;chou fleur
+20027;Épinard, cuit;épinards
+20027;Épinard, cuit;épinard
+20010;Champignon, tout type, cru;champignon
+20010;Champignon, tout type, cru;champignons
+20010;Champignon, tout type, cru;champignons de paris
+20031;Laitue, crue;salade
+20031;Laitue, crue;salade verte
+20031;Laitue, crue;laitue
+20002;Aubergine, cuite;aubergine
+20002;Aubergine, cuite;aubergines
+20039;Poireau, cru;poireau
+20039;Poireau, cru;poireaux
+4048;Pomme de terre, cuite (aliment moyen);pomme de terre
+4048;Pomme de terre, cuite (aliment moyen);pommes de terre
+4048;Pomme de terre, cuite (aliment moyen);patate
+4048;Pomme de terre, cuite (aliment moyen);patates
+4003;Pomme de terre, bouillie/cuite à l'eau;pommes de terre vapeur
+4003;Pomme de terre, bouillie/cuite à l'eau;pommes vapeur
+4003;Pomme de terre, bouillie/cuite à l'eau;pomme de terre vapeur
+4032;Frites de pommes de terre, surgelées, cuites en friteuse;frites
+4032;Frites de pommes de terre, surgelées, cuites en friteuse;frite
+4102;Patate douce, cuite;patate douce
+4102;Patate douce, cuite;patates douces
+20066;Maïs doux, appertisé, égoutté;maïs
+20066;Maïs doux, appertisé, égoutté;mais
+20037;Petits pois, cuits;petits pois
+9104;Riz blanc, cuit, sans sel ajouté;riz
+9104;Riz blanc, cuit, sans sel ajouté;riz blanc
+9104;Riz blanc, cuit, sans sel ajouté;riz cuit
+9125;Riz basmati, cuit, sans sel ajouté;riz basmati
+9125;Riz basmati, cuit, sans sel ajouté;basmati
+9103;Riz complet, cuit, sans sel ajouté;riz complet
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;pâtes
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;pates
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;pâtes cuites
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;spaghetti
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;spaghettis
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;tagliatelles
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;penne
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;macaronis
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;coquillettes
+9683;Semoule ou graine de couscous, cuite, sans sel ajouté;semoule
+9683;Semoule ou graine de couscous, cuite, sans sel ajouté;couscous
+9683;Semoule ou graine de couscous, cuite, sans sel ajouté;graine de couscous
+9341;Quinoa, bouilli/cuit à l'eau, sans sel ajouté;quinoa
+9691;Boulgour de blé, cuit, sans sel ajouté;boulgour
+9691;Boulgour de blé, cuit, sans sel ajouté;boulghour
+20360;Lentille, bouillie/cuite à l'eau (aliment moyen);lentilles
+20360;Lentille, bouillie/cuite à l'eau (aliment moyen);lentille
+7001;Pain blanc (par ex. : baguette, boule…);pain
+7001;Pain blanc (par ex. : baguette, boule…);baguette
+7001;Pain blanc (par ex. : baguette, boule…);pain blanc
+7001;Pain blanc (par ex. : baguette, boule…);pain baguette
+7100;Pain de campagne;pain de campagne
+7110;Pain complet ou intégral (à la farine T150);pain complet
+7110;Pain complet ou intégral (à la farine T150);pain intégral
+7200;Pain de mie blanc, préemballé;pain de mie
+7300;Biscotte classique;biscotte
+7300;Biscotte classique;biscottes
+7615;Croissant ordinaire, artisanal;croissant
+7615;Croissant ordinaire, artisanal;croissants
+7730;Pain au chocolat, artisanal;pain au chocolat
+7730;Pain au chocolat, artisanal;pains au chocolat
+32140;Flocons d'avoine;avoine
+32140;Flocons d'avoine;flocons d'avoine
+32140;Flocons d'avoine;porridge
+32004;Muesli (aliment moyen);muesli
+32004;Muesli (aliment moyen);granola
+32003;Céréales pour petit déjeuner (aliment moyen);céréales
+32003;Céréales pour petit déjeuner (aliment moyen);cereales
+9435;Farine de blé tendre ou froment T65;farine
+9435;Farine de blé tendre ou froment T65;farine de blé
+19041;Lait demi-écrémé, UHT;lait
+19041;Lait demi-écrémé, UHT;lait demi-écrémé
+19041;Lait demi-écrémé, UHT;lait demi écrémé
+19023;Lait entier, UHT;lait entier
+19050;Lait écrémé, UHT;lait écrémé
+19593;Yaourt ou lait fermenté, nature;yaourt
+19593;Yaourt ou lait fermenté, nature;yaourt nature
+19593;Yaourt ou lait fermenté, nature;yogourt
+19593;Yaourt ou lait fermenté, nature;yogurt
+19860;Yaourt à la grecque nature;yaourt grec
+19860;Yaourt à la grecque nature;yaourt à la grecque
+19860;Yaourt à la grecque nature;yaourt a la grecque
+19646;Fromage blanc, nature, 2-3% MG;fromage blanc
+19644;Fromage blanc, nature, 0% MG;fromage blanc 0
+19664;Fromage frais type petit suisse, nature, 4% MG environ;petit suisse
+19664;Fromage frais type petit suisse, nature, 4% MG environ;petits suisses
+19410;Crème 30% MG, épaisse, rayon frais;crème fraîche
+19410;Crème 30% MG, épaisse, rayon frais;creme fraiche
+19410;Crème 30% MG, épaisse, rayon frais;crème épaisse
+19410;Crème 30% MG, épaisse, rayon frais;crème fraiche épaisse
+19417;Crème 30% MG, fluide, UHT;crème liquide
+19417;Crème 30% MG, fluide, UHT;crème fluide
+19417;Crème 30% MG, fluide, UHT;crème fleurette
+12007;Camembert au lait pasteurisé;camembert
+12115;Emmental ou emmenthal;emmental
+12115;Emmental ou emmenthal;emmenthal
+12118;Emmental ou emmenthal, râpé;fromage râpé
+12118;Emmental ou emmenthal, râpé;emmental râpé
+12118;Emmental ou emmenthal, râpé;gruyère râpé
+19590;Mozzarella au lait de vache;mozzarella
+19590;Mozzarella au lait de vache;mozzarelle
+12110;Comté;comté
+12110;Comté;comte
+12120;Parmesan;parmesan
+12066;Feta, au lait de brebis 70% minimum et lait de chèvre 30% maximum;feta
+12021;Brie de Meaux;brie
+12812;Fromage de chèvre bûche;chèvre
+12114;Gruyère, sans précision (origine France ou Suisse);gruyère
+12114;Gruyère, sans précision (origine France ou Suisse);gruyere
+12500;Roquefort (fromage de brebis);roquefort
+19585;Ricotta;ricotta
+19584;Mascarpone;mascarpone
+16400;Beurre à 80% MG minimum, doux;beurre
+16400;Beurre à 80% MG minimum, doux;beurre doux
+16403;Beurre à 80% MG, salé;beurre salé
+16402;Beurre à 80% MG, demi-sel;beurre demi-sel
+16402;Beurre à 80% MG, demi-sel;beurre demi sel
+22000;Oeuf cru;oeuf
+22000;Oeuf cru;oeufs
+22000;Oeuf cru;oeuf entier
+22010;Oeuf dur;oeuf dur
+22010;Oeuf dur;oeufs durs
+22014;Oeuf à la coque;oeuf coque
+22014;Oeuf à la coque;oeuf à la coque
+36018;Poulet, filet sans peau grillé/poêlé;blanc de poulet
+36018;Poulet, filet sans peau grillé/poêlé;filet de poulet
+36018;Poulet, filet sans peau grillé/poêlé;poulet
+36018;Poulet, filet sans peau grillé/poêlé;escalope de poulet
+36006;Poulet, cuisse, viande rôtie/cuite au four;cuisse de poulet
+36006;Poulet, cuisse, viande rôtie/cuite au four;poulet rôti
+36306;Dinde, escalope grillée/poêlée;escalope de dinde
+36306;Dinde, escalope grillée/poêlée;dinde
+36306;Dinde, escalope grillée/poêlée;blanc de dinde
+6255;Boeuf, steak haché 15% MG cuit;steak haché
+6255;Boeuf, steak haché 15% MG cuit;steak hache
+6255;Boeuf, steak haché 15% MG cuit;viande hachée
+6255;Boeuf, steak haché 15% MG cuit;boeuf haché
+6251;Boeuf, steak haché 5% MG cuit;steak haché 5%
+6251;Boeuf, steak haché 5% MG cuit;steak haché 5
+6201;Boeuf, steak ou bifteck cru;steak
+6201;Boeuf, steak ou bifteck cru;bifteck
+28910;Jambon cuit, choix;jambon
+28910;Jambon cuit, choix;jambon blanc
+28910;Jambon cuit, choix;jambon cuit
+28812;Jambon sec;jambon sec
+28725;Lardon fumé, cuit;lardons
+28725;Lardon fumé, cuit;lardon
+30134;Saucisse de Francfort;saucisse de francfort
+30134;Saucisse de Francfort;saucisse
+26036;Saumon, élevage, cru;saumon
+26037;Saumon fumé;saumon fumé
+26039;Thon, au naturel, appertisé, égoutté;thon
+26039;Thon, au naturel, appertisé, égoutté;thon en boîte
+26039;Thon, au naturel, appertisé, égoutté;thon au naturel
+26025;Cabillaud, cuit à la vapeur;cabillaud
+26025;Cabillaud, cuit à la vapeur;colin
+26025;Cabillaud, cuit à la vapeur;poisson blanc
+26034;Sardine, à l'huile, appertisée, égouttée;sardines
+26034;Sardine, à l'huile, appertisée, égouttée;sardine
+10007;Crevette, cuite;crevettes
+10007;Crevette, cuite;crevette
+20507;Pois chiche, bouilli/cuit à l'eau;pois chiches
+20507;Pois chiche, bouilli/cuit à l'eau;pois chiche
+20503;Haricot rouge, bouilli/cuit à l'eau;haricots rouges
+20503;Haricot rouge, bouilli/cuit à l'eau;haricot rouge
+20904;Tofu nature, préemballé;tofu
+25621;Houmous, préemballé;houmous
+25621;Houmous, préemballé;hummus
+18900;Boisson au soja, nature, non enrichie, préemballée;lait de soja
+18900;Boisson au soja, nature, non enrichie, préemballée;boisson soja
+18900;Boisson au soja, nature, non enrichie, préemballée;boisson au soja
+18899;Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée;lait d'avoine
+18899;Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée;boisson avoine
+18107;Boisson à l'amande, nature, sans sucres ajoutés, non enrichie, préemballée;lait d'amande
+18107;Boisson à l'amande, nature, sans sucres ajoutés, non enrichie, préemballée;boisson amande
+18041;Lait de coco;lait de coco
+17270;Huile d'olive vierge extra;huile d'olive
+17270;Huile d'olive vierge extra;huile olive
+17440;Huile de tournesol;huile
+17440;Huile de tournesol;huile de tournesol
+11054;Mayonnaise (70% MG min.), préemballée;mayonnaise
+11054;Mayonnaise (70% MG min.), préemballée;mayo
+11008;Ketchup, préemballé;ketchup
+11013;Moutarde;moutarde
+31016;Sucre blanc;sucre
+31008;Miel;miel
+31032;Pâte à tartiner chocolat et noisette;pâte à tartiner
+15202;Beurre de cacahuète ou pâte d'arachide;beurre de cacahuète
+15202;Beurre de cacahuète ou pâte d'arachide;beurre de cacahuètes
+15202;Beurre de cacahuète ou pâte d'arachide;beurre d'arachide
+31005;Chocolat noir 50 % de cacao environ, tablette;chocolat noir
+31005;Chocolat noir 50 % de cacao environ, tablette;chocolat
+31004;Chocolat au lait, tablette;chocolat au lait
+15000;Amande, avec peau, sans sel ajouté;amande
+15000;Amande, avec peau, sans sel ajouté;amandes
+15005;Noix, cerneau, séchée;noix
+15005;Noix, cerneau, séchée;cerneaux de noix
+15002;Cacahuète, grillée, salée;cacahuète
+15002;Cacahuète, grillée, salée;cacahuètes
+13033;Olive verte, en saumure, égouttée;olive
+13033;Olive verte, en saumure, égouttée;olives
+18073;Café, instantané, sans sucres ajoutés, prêt à boire;café
+18073;Café, instantané, sans sucres ajoutés, prêt à boire;café noir
+18073;Café, instantané, sans sucres ajoutés, prêt à boire;expresso
+18073;Café, instantané, sans sucres ajoutés, prêt à boire;espresso
+18020;Thé infusé, sans sucres ajoutés;thé
+18020;Thé infusé, sans sucres ajoutés;the
+18018;Cola, sucré;coca
+18018;Cola, sucré;coca-cola
+18018;Cola, sucré;cola
+2070;Jus d'orange, pur jus;jus d'orange
+2070;Jus d'orange, pur jus;jus orange
+2074;Jus de pomme, pur jus;jus de pomme
+5010;Bière "spéciale" (5-6° alcool);bière
+5010;Bière "spéciale" (5-6° alcool);biere
+5214;Vin rouge;vin rouge
+5214;Vin rouge;vin
+5215;Vin blanc sec;vin blanc
+5207;Champagne;champagne
+18044;Eau minérale (aliment moyen);eau
+18044;Eau minérale (aliment moyen);eau minérale
+25516;Pizza (aliment moyen);pizza
+25405;Quiche lorraine, préemballée;quiche
+25405;Quiche lorraine, préemballée;quiche lorraine
+25522;Sandwich (aliment moyen);sandwich
+25413;Hamburger, de restauration rapide;hamburger
+25413;Hamburger, de restauration rapide;burger
+23000;Gâteau (aliment moyen);gâteau
+23000;Gâteau (aliment moyen);gateau
+24001;Biscuit sec nature;biscuit
+24001;Biscuit sec nature;biscuits
+39515;Glace ou crème glacée, en bac;glace
+4004;Chips de pommes de terre nature ou aromatisées;chips
+12999;Fromage (aliment moyen);fromage
+31006;Confiture ou marmelade ou gelée, tout type de fruits, non allégée en sucres (aliment moyen);confiture
+23799;Crêpe, nature, préemballée, rayon frais;crêpe
+23799;Crêpe, nature, préemballée, rayon frais;crêpes
+23799;Crêpe, nature, préemballée, rayon frais;crepe
+22500;Omelette nature, faite maison;omelette
+13008;Ceriser, chair et peau, sans noyau, crue;cerise
+13008;Ceriser, chair et peau, sans noyau, crue;cerises
+20026;Endive, crue;chicon
+20026;Endive, crue;chicons
+20066;Maïs doux, appertisé, égoutté;maïs en boîte
+20066;Maïs doux, appertisé, égoutté;mais en boite
+25456;Sushi ou maki aux produits de la mer;sushi
+25456;Sushi ou maki aux produits de la mer;sushi saumon
+25456;Sushi ou maki aux produits de la mer;maki
+5001;Bière "coeur de marché" (4-5° alcool);bière
+5001;Bière "coeur de marché" (4-5° alcool);biere
+5001;Bière "coeur de marché" (4-5° alcool);bière blonde
+18060;Cola, sans sucres ajoutés, avec édulcorants;coca zéro
+18060;Cola, sans sucres ajoutés, avec édulcorants;coca zero
+18060;Cola, sans sucres ajoutés, avec édulcorants;coca light
+39515;Glace ou crème glacée, en bac;glace vanille
+25428;Sandwich grec ou kebab, pita, crudités;kebab
+25428;Sandwich grec ou kebab, pita, crudités;sandwich kebab

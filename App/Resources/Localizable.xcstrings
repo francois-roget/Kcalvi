@@ -765,6 +765,26 @@
         }
       }
     },
+    "error.reference_corrupt": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La base d'aliments est illisible"
+          }
+        }
+      }
+    },
+    "error.reference_unavailable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La base d'aliments est indisponible"
+          }
+        }
+      }
+    },
     "error.storage": {
       "localizations": {
         "fr": {
@@ -3056,6 +3076,126 @@
         }
       }
     },
+    "settings.sources": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources de données"
+          }
+        }
+      }
+    },
+    "settings.sources.detail": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origine des valeurs nutritionnelles"
+          }
+        }
+      }
+    },
+    "sources.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources de données"
+          }
+        }
+      }
+    },
+    "sources.ciqual.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table Ciqual"
+          }
+        }
+      }
+    },
+    "sources.ciqual.credit %@ %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anses. Table de composition nutritionnelle Ciqual, édition %1$@. Données originales téléchargées sur https://ciqual.anses.fr/, mise à jour du %2$@."
+          }
+        }
+      }
+    },
+    "sources.ciqual.count %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld aliments sont embarqués dans l'app et consultables hors ligne."
+          }
+        }
+      }
+    },
+    "sources.ciqual.adapted": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces données ont été adaptées par Kcalvi : conversion dans un format propre à l'app, énergie recalculée pour certains aliments, traces comptées pour 0, et portions usuelles ajoutées."
+          }
+        }
+      }
+    },
+    "sources.licence.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence"
+          }
+        }
+      }
+    },
+    "sources.licence.text": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence Ouverte v2.0 (Etalab) : réutilisation libre, y compris commerciale, à condition de citer la source et la date de mise à jour."
+          }
+        }
+      }
+    },
+    "sources.licence.link": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire la licence"
+          }
+        }
+      }
+    },
+    "sources.disclaimer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette mention ne confère aucun caractère officiel à Kcalvi et ne suggère aucune caution de l'Anses."
+          }
+        }
+      }
+    },
+    "sources.unavailable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les informations de la base de référence sont indisponibles."
+          }
+        }
+      }
+    },
     "settings.footer": {
       "localizations": {
         "fr": {
@@ -3414,6 +3554,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "Journée à démarrer"
+          }
+        }
+      }
+    },
+    "library.new.reference": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter depuis Ciqual"
+          }
+        }
+      }
+    },
+    "reference.add": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter à Mes aliments"
+          }
+        }
+      }
+    },
+    "reference.calculated.note": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Énergie calculée : Ciqual ne donne pas les kcal de cet aliment, elles sont recalculées à partir des protéines, glucides et lipides."
+          }
+        }
+      }
+    },
+    "reference.inlibrary": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà dans Mes aliments"
+          }
+        }
+      }
+    },
+    "reference.missing.note": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certaines valeurs ne sont pas renseignées par Ciqual et comptent pour 0."
+          }
+        }
+      }
+    },
+    "reference.more": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir plus de résultats Ciqual"
+          }
+        }
+      }
+    },
+    "reference.per100": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour 100 g"
+          }
+        }
+      }
+    },
+    "reference.picker.hint.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tape un nom pour chercher dans la table Ciqual de l'Anses."
+          }
+        }
+      }
+    },
+    "reference.picker.hint.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherche un aliment"
+          }
+        }
+      }
+    },
+    "reference.picker.noresult.message": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun aliment Ciqual ne correspond. Essaie un autre nom."
+          }
+        }
+      }
+    },
+    "reference.picker.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base Ciqual"
+          }
+        }
+      }
+    },
+    "reference.section.subtitle": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table de composition nutritionnelle, Anses"
+          }
+        }
+      }
+    },
+    "reference.section.title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base Ciqual"
+          }
+        }
+      }
+    },
+    "reference.source.note": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source : table Ciqual, Anses. À l'ajout, l'aliment est copié dans Mes aliments avec ces valeurs."
           }
         }
       }

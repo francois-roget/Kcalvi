@@ -15,9 +15,12 @@ final class QuantityModel {
     var quantity: Double?
     private(set) var selectedPortion: FoodPortion?
     var addToFavorites = false
+    /// Set when the food is a Ciqual copy not yet in the library: it is copied on add (D4).
+    let reference: ReferenceNote?
 
-    init(subject: Subject) {
+    init(subject: Subject, reference: ReferenceNote? = nil) {
         self.subject = subject
+        self.reference = reference
         switch subject {
         case .food(let food):
             addToFavorites = food.isFavorite

@@ -1,5 +1,6 @@
 import Domain
 import Persistence
+import Reference
 import SwiftData
 import SwiftUI
 
@@ -15,6 +16,10 @@ final class AppEnvironment {
     let profiles: any ProfileRepository
     let badges: any BadgeRepository
     let data: any DataRepository
+    /// Searches that found nothing, kept on the device only (Q9).
+    let searchLog: any SearchLogRepository
+    /// Read-only Ciqual database; chosen foods are copied into `foods`, never referenced (D4).
+    let reference: any FoodReferenceRepository
 
     private(set) var profile: UserProfile?
     private(set) var isLoaded = false
@@ -23,7 +28,8 @@ final class AppEnvironment {
 
     @ObservationIgnored private let container: ModelContainer
 
-    init(inMemory: Bool = false) throws {
+    init(inMemory: Bool = false, reference: any FoodReferenceRepository = FoodReferenceStore.bundled()) throws {
+        self.reference = reference
         container = try PersistenceStack.makeContainer(inMemory: inMemory)
         let context = container.mainContext
         foods = LocalFoodRepository(context: context)
@@ -36,6 +42,7 @@ final class AppEnvironment {
         profiles = LocalProfileRepository(context: context)
         badges = LocalBadgeRepository(context: context)
         data = LocalDataRepository(context: context)
+        searchLog = LocalSearchLogRepository(context: context)
         // Badges follow the data (technical specs 8.3): every diary or activity write refreshes
         // the weeks it touched, from this single place.
         diaryRepository.onDaysChanged = { [weak self] in self?.reconcileBadges(for: $0) }
@@ -74,6 +81,14 @@ final class AppEnvironment {
         }
         _ = try profiles.update(updated)
         reconcileRecentBadges()
+    }
+
+    /// Copies a reference food into the user library once: a copy already there (same source, not
+    /// archived) is returned instead of a duplicate.
+    @discardableResult
+    func addToLibrary(_ food: Food) throws(DomainError) -> Food {
+        if let source = food.source, let existing = try foods.findBySource(source) { return existing }
+        return try foods.create(food)
     }
 
     /// Erases every stored record; the profile going away sends the root view back to onboarding.
