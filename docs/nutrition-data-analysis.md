@@ -40,7 +40,7 @@ Je ne suis pas juriste : les obligations ci-dessous sont lues dans les textes pu
 - **Ne jamais télécharger ni afficher les images OFF** : on évite ainsi la licence CC BY-SA des images. Les champs demandés à l'API sont limités aux données textuelles et nutritionnelles.
 - Crédit visible « Données Open Food Facts » avec lien, sur la fiche du produit scanné et dans « Sources de données ».
 - Conditions d'API : `User-Agent` personnalisé obligatoire (`Kcalvi/<version> (<contact>)`, le contact reste à choisir : ne pas y mettre une adresse privée sans décision), **100 requêtes par minute** pour la lecture d'un produit, 10 par minute pour la recherche (qu'on n'utilise pas). Un dépassement renvoie un 503.
-- Réseau : le scan sera le **premier usage du réseau** de l'app. Il faudra mettre à jour la fiche de confidentialité (le code-barres et l'adresse IP quittent l'appareil) et l'audit de sécurité (`tasks/roadmap-v1.1.md`, section B, le prévoit déjà).
+- Réseau : le scan sera le **premier usage du réseau** de l'app. Il faudra mettre à jour la fiche de confidentialité (le code-barres et l'adresse IP quittent l'appareil) et l'audit de sécurité (`tasks/roadmap-v1.1.md`, version 1.2, le prévoit déjà).
 
 ## 3. Inventaire des champs Ciqual
 
