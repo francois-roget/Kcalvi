@@ -192,3 +192,11 @@ Branch `feature/health-kit`, stacked on `feature/health-persistence` (#48, PR #5
 - [x] `project.yml`: Health package, HealthKit entitlement file, French `NSHealthShareUsageDescription`. Privacy manifest unchanged (data never leaves the device).
 - [x] Tests: 8 app unit tests with `FakeHealthGateway`, 1 UI test with `-fake-health`.
 - Left to #52: the HealthKit capability on the App ID + a new provisioning profile (not done: it changes the Apple developer account), the real permission sheet, a link to the Health app if one works.
+
+### Issue #51: privacy, security, full erase (done, 1 January 2027)
+- [x] Erase: after deleting the rows, checkpoint the WAL and `VACUUM` the store file (simplest option; container recreation not needed). Test proves the text is gone from the file and fails without the VACUUM.
+- [x] `PrivacyInfo.xcprivacy`: `UserDefaults` declared (CA92.1), found during the audit.
+- [x] `appstore/page-confidentialite.md`: Apple Santé section, erase wording, date (publishing the page stays with the owner).
+- [x] `tasks/security-audit.md`: stale findings fixed, Apple Santé section, L1 closed.
+- [x] Tests: source scans (app and Health package) for network and logging.
+- Open for the owner: reopen M1 (NSFileProtectionComplete) now that health data is stored?

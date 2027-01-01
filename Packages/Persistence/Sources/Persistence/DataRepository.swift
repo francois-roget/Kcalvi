@@ -1,11 +1,14 @@
 import Domain
 import Foundation
+import SQLite3
 import SwiftData
 
 @MainActor
 public protocol DataRepository {
     /// Deletes everything the app stores (profile, foods, recipes, diary, activities, weighings,
-    /// badges) so onboarding can restart from scratch. Irreversible: callers must confirm first.
+    /// badges, Apple Health imports) so onboarding can restart from scratch, then compacts the store
+    /// file so the deleted content does not stay in its free pages. Irreversible: callers must
+    /// confirm first.
     func eraseAll() throws(DomainError)
 }
 
@@ -30,7 +33,26 @@ public final class LocalDataRepository: DataRepository {
         try erase(UserProfileModel.self)
         try erase(EmptySearchModel.self)
         try erase(HealthSyncStateModel.self)
+
         try context.saveOrRollback()
+        compactStoreFile()
+    }
+
+    /// Deleting rows leaves their bytes in the free pages of the SQLite file until they are reused.
+    /// Checkpointing the write-ahead log and running `VACUUM` rewrites the file without them.
+    /// Best effort: the rows are already gone, so a failure only leaves the file as it was.
+    private func compactStoreFile() {
+        guard let configuration = context.container.configurations.first, !configuration.isStoredInMemoryOnly else { return }
+        var database: OpaquePointer?
+        guard sqlite3_open_v2(configuration.url.path, &database, SQLITE_OPEN_READWRITE, nil) == SQLITE_OK else {
+            sqlite3_close(database)
+            return
+        }
+        defer { sqlite3_close(database) }
+        sqlite3_busy_timeout(database, 2000)
+        for statement in ["PRAGMA wal_checkpoint(TRUNCATE)", "VACUUM", "PRAGMA wal_checkpoint(TRUNCATE)"] {
+            sqlite3_exec(database, statement, nil, nil, nil)
+        }
     }
 
     private func erase<M: PersistentModel>(_ type: M.Type) throws(DomainError) {

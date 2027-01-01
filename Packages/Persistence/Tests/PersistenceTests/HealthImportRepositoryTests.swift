@@ -177,6 +177,35 @@ struct HealthImportRepositoryTests {
     }
 }
 
+
+// MARK: - Erasing the store file
+
+@MainActor
+struct EraseFileTests {
+    private func bytes(of url: URL) -> Data {
+        ["", "-wal"].reduce(into: Data()) { $0.append((try? Data(contentsOf: URL(filePath: url.path + $1))) ?? Data()) }
+    }
+
+    @Test func `Erasing all data leaves no imported text in the store file, and the store stays usable`() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "erase-\(UUID().uuidString).store")
+        defer { for suffix in ["", "-shm", "-wal"] { try? FileManager.default.trashItem(at: URL(filePath: url.path + suffix), resultingItemURL: nil) } }
+        let container = try PersistenceStack.makeContainer(configuration: ModelConfiguration(url: url))
+        let context = container.mainContext
+        let marker = "UNIQUEMARKERZXQ"
+        let importer = LocalHealthImportRepository(context: context)
+        let sample = HealthWorkoutSample(id: UUID(), start: .now, durationMinutes: 30, activeEnergyKcal: 200, activity: "running")
+        _ = try importer.apply(HealthChanges(workouts: [sample], anchors: HealthAnchors(workout: Data([1]))), activityName: { _ in marker })
+        try context.save()
+        #expect(bytes(of: url).range(of: Data(marker.utf8)) != nil, "The marker must be in the file before the erase")
+
+        try LocalDataRepository(context: context).eraseAll()
+        #expect(bytes(of: url).range(of: Data(marker.utf8)) == nil, "Deleted rows must not stay in the file")
+
+        _ = try importer.apply(HealthChanges(workouts: [sample], anchors: HealthAnchors(workout: Data([2]))), activityName: { _ in "Again" })
+        #expect(try context.fetchCount(FetchDescriptor<ActivityEntryModel>()) == 1)
+    }
+}
+
 // MARK: - Migration from stores written before Apple Health
 
 @MainActor

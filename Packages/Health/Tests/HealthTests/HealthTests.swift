@@ -239,7 +239,7 @@ struct FailureTests {
         for case let file as URL in files where file.pathExtension == "swift" {
             scanned += 1
             let text = try String(contentsOf: file, encoding: .utf8)
-            for word in ["URLSession", "URLRequest", "import Network", "CFNetwork", "NWConnection", "import Persistence", "import SwiftData"] {
+            for word in ["URLSession", "URLRequest", "import Network", "CFNetwork", "NWConnection", "import Persistence", "import SwiftData", "print(", "NSLog", "os_log", "Logger(", "UserDefaults"] {
                 #expect(!text.contains(word), "\(file.lastPathComponent) uses \(word)")
             }
         }
