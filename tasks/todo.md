@@ -136,3 +136,76 @@ Decisions: `tasks/roadmap-v1.1.md` (version 1.1). Issues #47 to #52 in milestone
 - [x] 6. Check: `swift test` in `Packages/Domain`, then `scripts/test.sh`; commit `feat: add Apple Health domain types`
 - Out of scope: persistence (#48), `HKHealthStore` (#49), settings and permission (#50), privacy (#51), device test (#52).
   - Done: `DomainError.healthUnavailable` (code `HEALTH_UNAVAILABLE`, French text `error.health_unavailable`) added for the protocol; Domain 129 tests, Persistence 63, Reference 50, tool 24, app unit and UI: `scripts/test.sh` green.
+
+### Issue #48: persistence (SchemaV3 and sync anchors), plan to validate before coding
+Branch `feature/health-persistence`, stacked on `feature/health-foundation` (#47, PR #57).
+- [x] 1. `SchemaV3` with a lightweight stage V2 to V3
+  - `source: String?` on `WeightEntryModel` and `ActivityEntryModel` (optional, so existing rows migrate untouched).
+  - New model `HealthSyncStateModel` (one row: weight anchor, workout anchor, last sync date).
+  - Test: open a real V2 store file, migrate, check the old rows are intact (same method as the V1 to V2 test).
+- [x] 2. Mapping and repositories carry `source`
+  - `create` stores it; `update` never changes it (a Health entry stays a Health entry).
+- [x] 3. `HealthImportRepository` (in `Persistence`, `@MainActor`, Domain only)
+  - `anchors()` and `apply(_ changes: HealthChanges, activityName:)`, all in one save: anchors only move when the import succeeded.
+  - Idempotent: an entry whose `source` already exists is not added again. A deletion removes only entries whose marker matches (never a hand-made one).
+  - Returns what it did (added, removed, days whose activities changed) so the app can reconcile badges, as `onDaysChanged` does for hand-made activities.
+- [x] 4. Weight list rule, option A chosen (see the question below), used by `all()` and `observeAll()` so the history, the chart and `syncCurrentWeight` (latest weighing) all follow it.
+- [x] 5. `DataRepository.eraseAll` also erases the sync state (the next sync starts from scratch).
+- [x] 6. Tests: migration V2 to V3; source kept through create and update; import twice gives the same rows; a deletion removes only its entry; anchors saved with the import and not saved when it fails; weight rule in both cases; erase clears everything.
+- [x] 7. Check `scripts/test.sh`, commit `feat: store Apple Health imports`.
+- Out of scope: `HKHealthStore` (#49), the settings switch and calling `syncCurrentWeight` after an import (#50), privacy text (#51).
+
+Question to settle (step 4): `resolveDailyWeights` from #47 keeps one weight per day, even among hand-made ones. Today the history lists every weighing, so two weigh-ins on the same day are both shown.
+- Option A (recommended): hide a hand-made weighing only on days that have a Health one; keep everything else as today. It needs a small replacement of `resolveDailyWeights` in #47 (it would become unused).
+- Option B: one weight per day everywhere. Simpler, but a second weigh-in of the day disappears from the list.
+- Done (31 December 2026): option A. `resolveDailyWeights` replaced by `visibleWeights` in #47 (PR #57). `SchemaV1` and `SchemaV2` now use frozen copies of the weight and activity models (`LegacyModels`): without them a change to an existing model would not match the stores already written by builds 1 to 5. Migration tests open real V1 and V2 files. `LocalWeightRepository` takes a `calendar`. Domain 129, Persistence 78 (was 63), Reference 50, tool 24, app unit and UI: `scripts/test.sh` green.
+- Not covered: a failing save leaving the anchors unchanged (SwiftData offers no easy way to force a save failure); `saveOrRollback` is the single write, so anchors and rows move together.
+- For #50: call `syncCurrentWeight` and the badge reconciliation (`HealthImportResult.activityDays`) after each import.
+
+### Issue #49: Packages/Health (HealthKit, anchored sync), plan to validate before coding
+Branch `feature/health-kit`, stacked on `feature/health-persistence` (#48, PR #58). HealthKit facts checked in Apple's documentation on 31 December 2026: `HKAnchoredObjectQueryDescriptor` (async, iOS 15.4+) with `result(for:)` for a one-shot read and a `limit` for batches; `HKQueryAnchor` is `NSSecureCoding`; a workout's energy comes from `statistics(for:)` (`totalEnergyBurned` is deprecated).
+- [x] 1. New package `Packages/Health`: depends on `Domain` only (no GRDB, no Persistence), platforms iOS 27 and macOS 27 like `Reference`, so `swift test` runs on the Mac. Added to `scripts/test.sh`, to the architecture list in `AGENTS.md`, and checked like `Reference` (no network code).
+- [x] 2. `HealthKitRepository` (actor) implements `HealthRepository.changes(since:)`
+  - Reads body mass and workouts with one anchored query per type, in batches of 500, until a call returns nothing new and nothing deleted (the loop in Apple's example stops with `&&`; it must stop when both are empty).
+  - First import (no anchor) is bounded by a date predicate: 12 months of weight, 90 days of workouts. Later reads have no predicate, so a sample added later with an older date is still read.
+  - Anchors are archived with `NSKeyedArchiver` (secure coding). An anchor that cannot be decoded counts as none: the next sync re-reads the window, and the import is idempotent (#48), so nothing is duplicated.
+  - Deleted samples come back as ids (`HKDeletedObject`).
+- [x] 3. Mapping (internal, tested)
+  - body mass: kilograms (`HKUnit.gramUnit(with: .kilo)`).
+  - workout: id, start, duration in minutes, activity code, active energy from `statistics(for: activeEnergyBurned)` in kcal (nil when absent: 0 kcal in Domain, see #47).
+  - activity code: a small stable list (running, walking, cycling, swimming, hiking, yoga, strength, hiit, dance, rowing, elliptical, pilates, tennis, football, basketball, other). The app turns a code into a French name in #50.
+- [x] 4. Permission: `requestAccess()` asks to read body mass, workouts and active energy burned, to share nothing (read only). Called by the settings switch in #50. The usage text and the entitlement are #50.
+- [x] 5. Failures: Health not available on the device, or any HealthKit error, becomes `DomainError.healthUnavailable(reason:)`. No HealthKit type leaves the package.
+- [x] 6. Tests (Swift Testing, on the Mac, with a fake reader behind an internal seam; `HKQuantitySample` can be built without a store)
+  - kilogram mapping; activity code mapping; anchor archive round trip; a corrupt anchor reads as none
+  - batches are all read and merged; deletions are returned; the window applies only without an anchor; the returned anchors feed the next call
+  - not available gives `HEALTH_UNAVAILABLE`; the package has no network code
+- [x] 7. Check: `swift test` in the package, then `scripts/test.sh`; commit `feat: add Apple Health package`
+- Not testable on the Mac, left to #52 on a real device: the energy read from `statistics(for:)` of a real workout, the permission sheet, deletions made in the Health app.
+- Out of scope: settings switch, permission text, entitlement, calling the import (#50); background delivery (dropped, see the roadmap).
+- Done (31 December 2026): `Packages/Health` with `HealthKitRepository`, `SampleReader` seam, mapping, activity codes (`HealthActivityCode.all`), anchor archiving. 18 tests on the Mac; the one test that builds an `HKWorkout` uses a deprecated initializer (a real workout needs a store), which prints one warning.
+
+### Issue #50: Apple Santé in the app (done, 1 January 2027)
+- [x] `HealthSync` (@Observable): switch in device defaults, permission then read, states off / syncing / noData / synced / failed, no overlapping syncs, reset on erase-all.
+- [x] Sync at launch and on each return to the foreground (`RootView`); after an import `syncCurrentWeight` and badge reconciliation (`activityDays`).
+- [x] Settings row with the switch and its status; imported weighings and activities show "Apple Santé" and cannot be deleted (decision taken on the plan's open question); no "sync now" button.
+- [x] `project.yml`: Health package, HealthKit entitlement file, French `NSHealthShareUsageDescription`. Privacy manifest unchanged (data never leaves the device).
+- [x] Tests: 8 app unit tests with `FakeHealthGateway`, 1 UI test with `-fake-health`.
+- Left to #52: the HealthKit capability on the App ID + a new provisioning profile (not done: it changes the Apple developer account), the real permission sheet, a link to the Health app if one works.
+
+### Issue #51: privacy, security, full erase (done, 1 January 2027)
+- [x] Erase: after deleting the rows, checkpoint the WAL and `VACUUM` the store file (simplest option; container recreation not needed). Test proves the text is gone from the file and fails without the VACUUM.
+- [x] `PrivacyInfo.xcprivacy`: `UserDefaults` declared (CA92.1), found during the audit.
+- [x] `appstore/page-confidentialite.md`: Apple Santé section, erase wording, date (publishing the page stays with the owner).
+- [x] `tasks/security-audit.md`: stale findings fixed, Apple Santé section, L1 closed.
+- [x] Tests: source scans (app and Health package) for network and logging.
+- Open for the owner: reopen M1 (NSFileProtectionComplete) now that health data is stored?
+
+### Issue #52: device test and TestFlight (build done, scenarios wait for the owner, 1 January 2027)
+- [x] New profile "Kcalvi App Store HealthKit" (id J6MMR34AVB, cert L74P33D6N3); the old "Kcalvi App Store" (5RH2NX4FZV) is INVALID since HealthKit was added to the App ID. ExportOptions updated (scratchpad).
+- [x] Version 1.1.0, build 7 (build 6 was refused by App Store Connect, error 90683: `NSHealthUpdateUsageDescription` is required even for read only; added).
+- [x] Signing lesson: an archive signed with `CODE_SIGNING_ALLOWED=NO` loses the HealthKit entitlement at export (checked with `codesign -d --entitlements` on the IPA). Package targets reject a command-line profile specifier, so the archive needs a temporary Release override on the Kcalvi target only (manual style, identity, profile), reverted after archiving.
+- [x] Simulator: real permission sheet and refusal checked ("Aucune donnée reçue" state).
+- [x] Uploaded to the internal group only, "Quoi tester" notes set (fr-FR).
+- [ ] Owner runs the 16 scenarios of `tasks/health-device-tests.md` on the iPhone and fills in the results.
+- [ ] Then: merge the PR stack into `v1.1`, `v1.1` into master, close #47 to #55, close the 1.1 milestone.

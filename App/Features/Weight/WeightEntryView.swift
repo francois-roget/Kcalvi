@@ -112,7 +112,10 @@ struct WeighingRow: View {
     let entry: WeightEntry
 
     var body: some View {
-        KListRow(title: Text(entry.date, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated).year())) {
+        KListRow(
+            title: Text(entry.date, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated).year()),
+            detail: entry.source == nil ? nil : Text("health.badge")
+        ) {
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(entry.weight, format: .number.precision(.fractionLength(1)))
                     .font(KFont.rowTitle).foregroundStyle(KColor.textPrimary)

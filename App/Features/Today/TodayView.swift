@@ -114,6 +114,15 @@ struct TodayView: View {
         }
     }
 
+
+    /// Duration, plus the Apple Santé mark on an imported activity.
+    private func activityDetail(_ activity: ActivityEntry) -> Text? {
+        let minutes = activity.durationMinutes > 0 ? Text("activity.minutes \(Int(activity.durationMinutes))") : nil
+        guard activity.source != nil else { return minutes }
+        guard let minutes else { return Text("health.badge") }
+        return Text("health.badge.with \(minutes)")
+    }
+
     /// RM05: today's activities, then a row to add one.
     private var activitySection: some View {
         KListCard {
@@ -121,8 +130,7 @@ struct TodayView: View {
                 Button { onSelectActivity(activity) } label: {
                     KListRow(
                         title: Text(verbatim: activity.name),
-                        detail: activity.durationMinutes > 0
-                            ? Text("activity.minutes \(Int(activity.durationMinutes))") : nil
+                        detail: activityDetail(activity)
                     ) {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                             Text(activity.caloriesBurned, format: .number.precision(.fractionLength(0)))

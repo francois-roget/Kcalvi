@@ -17,7 +17,8 @@ struct WeightHistoryView: View {
                 } else {
                     KListCard {
                         ForEach(weighings) { entry in
-                            Button { toDelete = entry } label: { WeighingRow(entry: entry) }
+                            // A weighing read from Apple Santé is not deleted here: it would come back at the next full read.
+                            Button { if entry.source == nil { toDelete = entry } } label: { WeighingRow(entry: entry) }
                                 .buttonStyle(.plain)
                         }
                     }
