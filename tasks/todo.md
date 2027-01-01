@@ -200,3 +200,12 @@ Branch `feature/health-kit`, stacked on `feature/health-persistence` (#48, PR #5
 - [x] `tasks/security-audit.md`: stale findings fixed, Apple Santé section, L1 closed.
 - [x] Tests: source scans (app and Health package) for network and logging.
 - Open for the owner: reopen M1 (NSFileProtectionComplete) now that health data is stored?
+
+### Issue #52: device test and TestFlight (build done, scenarios wait for the owner, 1 January 2027)
+- [x] New profile "Kcalvi App Store HealthKit" (id J6MMR34AVB, cert L74P33D6N3); the old "Kcalvi App Store" (5RH2NX4FZV) is INVALID since HealthKit was added to the App ID. ExportOptions updated (scratchpad).
+- [x] Version 1.1.0, build 7 (build 6 was refused by App Store Connect, error 90683: `NSHealthUpdateUsageDescription` is required even for read only; added).
+- [x] Signing lesson: an archive signed with `CODE_SIGNING_ALLOWED=NO` loses the HealthKit entitlement at export (checked with `codesign -d --entitlements` on the IPA). Package targets reject a command-line profile specifier, so the archive needs a temporary Release override on the Kcalvi target only (manual style, identity, profile), reverted after archiving.
+- [x] Simulator: real permission sheet and refusal checked ("Aucune donnée reçue" state).
+- [x] Uploaded to the internal group only, "Quoi tester" notes set (fr-FR).
+- [ ] Owner runs the 16 scenarios of `tasks/health-device-tests.md` on the iPhone and fills in the results.
+- [ ] Then: merge the PR stack into `v1.1`, `v1.1` into master, close #47 to #55, close the 1.1 milestone.
