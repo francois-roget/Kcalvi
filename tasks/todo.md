@@ -184,3 +184,11 @@ Branch `feature/health-kit`, stacked on `feature/health-persistence` (#48, PR #5
 - Not testable on the Mac, left to #52 on a real device: the energy read from `statistics(for:)` of a real workout, the permission sheet, deletions made in the Health app.
 - Out of scope: settings switch, permission text, entitlement, calling the import (#50); background delivery (dropped, see the roadmap).
 - Done (31 December 2026): `Packages/Health` with `HealthKitRepository`, `SampleReader` seam, mapping, activity codes (`HealthActivityCode.all`), anchor archiving. 18 tests on the Mac; the one test that builds an `HKWorkout` uses a deprecated initializer (a real workout needs a store), which prints one warning.
+
+### Issue #50: Apple Santé in the app (done, 1 January 2027)
+- [x] `HealthSync` (@Observable): switch in device defaults, permission then read, states off / syncing / noData / synced / failed, no overlapping syncs, reset on erase-all.
+- [x] Sync at launch and on each return to the foreground (`RootView`); after an import `syncCurrentWeight` and badge reconciliation (`activityDays`).
+- [x] Settings row with the switch and its status; imported weighings and activities show "Apple Santé" and cannot be deleted (decision taken on the plan's open question); no "sync now" button.
+- [x] `project.yml`: Health package, HealthKit entitlement file, French `NSHealthShareUsageDescription`. Privacy manifest unchanged (data never leaves the device).
+- [x] Tests: 8 app unit tests with `FakeHealthGateway`, 1 UI test with `-fake-health`.
+- Left to #52: the HealthKit capability on the App ID + a new provisioning profile (not done: it changes the Apple developer account), the real permission sheet, a link to the Health app if one works.

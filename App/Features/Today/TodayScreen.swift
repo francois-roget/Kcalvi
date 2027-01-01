@@ -36,7 +36,8 @@ struct TodayScreen: View {
                     onAdd: { addRequest = AddRequest(meal: .suggested(at: Date())) },
                     onAddActivity: { showActivityForm = true },
                     onAddWeight: { weightModel = env.weightFormModel() },
-                    onSelectActivity: { activityToDelete = $0 },
+                    // An activity read from Apple Santé is not deleted here: it would come back at the next full read.
+                    onSelectActivity: { if $0.source == nil { activityToDelete = $0 } },
                     onAddMeal: { addRequest = AddRequest(meal: $0) }
                 )
             }

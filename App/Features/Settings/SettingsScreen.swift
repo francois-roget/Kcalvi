@@ -27,6 +27,8 @@ struct SettingsScreen: View {
                         .buttonStyle(.plain)
                     }
                 }
+
+                section("settings.health") { healthCard }
                 section("settings.data") {
                     KListCard {
                         Button { showSources = true } label: {
@@ -128,6 +130,31 @@ struct SettingsScreen: View {
             error = nil
         } catch {
             self.error = error
+        }
+    }
+
+
+    /// Apple Santé: read only, foreground only, off until the user turns it on.
+    private var healthCard: some View {
+        KListCard {
+            KListRow(title: Text("settings.health.title"), detail: healthDetail) {
+                Toggle("settings.health.title", isOn: Binding(
+                    get: { env.health.isEnabled },
+                    set: { value in Task { await env.health.setEnabled(value) } }
+                ))
+                .labelsHidden()
+                .accessibilityIdentifier("health-toggle")
+            }
+        }
+    }
+
+    private var healthDetail: Text {
+        switch env.health.state {
+        case .off: Text("settings.health.off")
+        case .syncing: Text("settings.health.syncing")
+        case .noData: Text("settings.health.no_data")
+        case .synced(let date): Text("settings.health.synced \(Text(date, format: .dateTime.day().month().hour().minute()))")
+        case .failed(let error): Text(verbatim: error.localizedText)
         }
     }
 

@@ -1,4 +1,5 @@
 import Domain
+import Health
 import Persistence
 import Reference
 import SwiftData
@@ -20,6 +21,8 @@ final class AppEnvironment {
     let searchLog: any SearchLogRepository
     /// Read-only Ciqual database; chosen foods are copied into `foods`, never referenced (D4).
     let reference: any FoodReferenceRepository
+    /// Apple Health, read only and foreground only (switch off by default).
+    let health: HealthSync
 
     private(set) var profile: UserProfile?
     private(set) var isLoaded = false
@@ -28,7 +31,11 @@ final class AppEnvironment {
 
     @ObservationIgnored private let container: ModelContainer
 
-    init(inMemory: Bool = false, reference: any FoodReferenceRepository = FoodReferenceStore.bundled()) throws {
+
+    init(
+        inMemory: Bool = false, reference: any FoodReferenceRepository = FoodReferenceStore.bundled(),
+        healthGateway: (any HealthGateway)? = nil, healthDefaults: UserDefaults = .standard
+    ) throws {
         self.reference = reference
         container = try PersistenceStack.makeContainer(inMemory: inMemory)
         let context = container.mainContext
@@ -42,11 +49,32 @@ final class AppEnvironment {
         profiles = LocalProfileRepository(context: context)
         badges = LocalBadgeRepository(context: context)
         data = LocalDataRepository(context: context)
+
         searchLog = LocalSearchLogRepository(context: context)
+        health = HealthSync(
+            gateway: healthGateway ?? Self.defaultHealthGateway(),
+            importer: LocalHealthImportRepository(context: context), defaults: healthDefaults
+        )
         // Badges follow the data (technical specs 8.3): every diary or activity write refreshes
         // the weeks it touched, from this single place.
         diaryRepository.onDaysChanged = { [weak self] in self?.reconcileBadges(for: $0) }
+
         activityRepository.onDaysChanged = { [weak self] in self?.reconcileBadges(for: $0) }
+        health.onImported = { [weak self] in self?.healthImported($0) }
+    }
+
+    private static func defaultHealthGateway() -> any HealthGateway {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-fake-health") { return FakeHealthGateway.sample() }
+        #endif
+        return HealthKitRepository()
+    }
+
+    /// After an import: the profile's weight follows the latest weighing and the badges of the
+    /// days that got activities are recomputed, as for a hand-made entry.
+    private func healthImported(_ result: HealthImportResult) {
+        if result.changedWeights { try? syncCurrentWeight() }
+        if !result.activityDays.isEmpty { reconcileBadges(for: result.activityDays) }
     }
 
     /// Recomputes the badges of the weeks containing `days`, and remembers the new ones.
@@ -94,6 +122,7 @@ final class AppEnvironment {
     /// Erases every stored record; the profile going away sends the root view back to onboarding.
     func eraseAllData() throws(DomainError) {
         try data.eraseAll()
+        health.reset()
         lastEarned = []
     }
 
@@ -130,7 +159,7 @@ final class AppEnvironment {
     /// is never reached by app code), but `#Preview` blocks are compiled in Release too.
     static func preview(profile: UserProfile? = nil) -> AppEnvironment {
         // An in-memory container cannot fail in practice; a crash here is a programmer error.
-        let env = try! AppEnvironment(inMemory: true) // swiftlint:disable:this force_try
+        let env = try! AppEnvironment(inMemory: true, healthGateway: FakeHealthGateway(), healthDefaults: UserDefaults(suiteName: "preview-\(UUID())")!) // swiftlint:disable:this force_try
         if let profile { _ = try? env.profiles.create(profile) }
         return env
     }

@@ -18,6 +18,8 @@ packages:
     path: Packages/Persistence
   Reference:
     path: Packages/Reference
+  Health:
+    path: Packages/Health
 targets:
   Kcalvi:
     type: application
@@ -36,6 +38,12 @@ targets:
       - package: Domain
       - package: Persistence
       - package: Reference
+      - package: Health
+    entitlements:
+      path: App/Kcalvi.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: be.rogetconcept.kcalvi
@@ -46,6 +54,7 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_CFBundleDisplayName: Kcalvi
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "Kcalvi lit ton poids et tes activités dans Apple Santé pour les ajouter à ton suivi. Rien n'est écrit dans Santé et rien ne quitte ton iPhone."
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_EMIT_LOC_STRINGS: YES
   KcalviTests:

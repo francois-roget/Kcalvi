@@ -3,6 +3,7 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(AppEnvironment.self) private var env
+    @Environment(\.scenePhase) private var scenePhase
     @State private var selection = RootView.initialTab
     @State private var badgeToast: LocalizedStringKey?
 
@@ -18,9 +19,15 @@ struct RootView: View {
         }
         .task { await env.observeProfile() }
         .task(id: env.isLoaded) { if env.isLoaded { env.reconcileRecentBadges() } }
+        // Foreground only: read Apple Health at launch and each time the app comes back.
+        .task(id: SyncTrigger(isActive: scenePhase == .active, isLoaded: env.isLoaded)) {
+            if scenePhase == .active, env.isLoaded { await env.health.sync() }
+        }
         .onChange(of: env.lastEarned.map(\.id)) { announce(env.lastEarned) }
         .kToast($badgeToast)
     }
+
+    private struct SyncTrigger: Hashable { let isActive: Bool; let isLoaded: Bool }
 
     /// A short celebration when a write earned something new.
     private func announce(_ earned: [Badge]) {
