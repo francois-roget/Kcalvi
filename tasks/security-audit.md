@@ -27,7 +27,7 @@ Le skill `audit-xcode-security-settings` cité dans le plan n'est pas installé.
 | Secrets en dur | Recherche de `api_key`, `secret`, `password`, `token`, clés privées ; fichiers `.p8 .p12 .pem .key .mobileprovision .env` suivis par Git | Aucun |
 | Code de debug en production | Build Release, puis `strings` sur le binaire | Aucune des chaînes `-reset-data`, `-seed-sample-data`, `-show-*`, `seedSampleData` ; pas de `Kcalvi.debug.dylib` |
 | Droits (entitlements) | `codesign -d --entitlements` sur l'app Release | 24 déc. : aucun droit. **Depuis la 1.1** : `com.apple.developer.healthkit` et `healthkit.access` vide (fichier `App/Kcalvi.entitlements`), rien d'autre : pas de groupe d'apps, pas de partage de trousseau, pas d'accès en arrière-plan |
-| Info.plist | Lecture du fichier compilé | Pas d'exception ATS, pas de schéma d'URL, pas de partage de fichiers (`UIFileSharingEnabled` absent), **depuis la 1.1** une seule description d'usage, `NSHealthShareUsageDescription` (lecture seule, aucune clé d'écriture) |
+| Info.plist | Lecture du fichier compilé | Pas d'exception ATS, pas de schéma d'URL, pas de partage de fichiers (`UIFileSharingEnabled` absent), **depuis la 1.1** deux descriptions d'usage Santé : `NSHealthShareUsageDescription` (lecture) et `NSHealthUpdateUsageDescription` (exigée par App Store Connect, précise que rien n'est écrit) |
 | Chiffrement à déclarer | Info.plist | `ITSAppUsesNonExemptEncryption = false` |
 | Réglages de build Release | `xcodebuild -showBuildSettings` | `ENABLE_TESTABILITY = NO`, optimisation `-O`, `STRIP_INSTALLED_PRODUCT = YES`, concurrence stricte Swift 6 |
 | Messages d'erreur | Lecture de `DomainError+Localized.swift` | Texte construit depuis le code d'erreur ; le détail technique (`reason`) n'est jamais affiché |
@@ -92,7 +92,7 @@ Lecture seule de `HealthKit` : poids, séances d'entraînement et énergie activ
 
 | Contrôle | Méthode | Résultat |
 |----------|---------|----------|
-| Aucune écriture dans Santé | `requestAuthorization(toShare: [])`, aucune clé `NSHealthUpdateUsageDescription` | Lecture seule |
+| Aucune écriture dans Santé | `requestAuthorization(toShare: [])` ; la fenêtre d'iOS ne propose que « Read Access » (vérifié dans le simulateur) | Lecture seule. App Store Connect (erreur 90683) exige quand même `NSHealthUpdateUsageDescription` : elle est présente et dit que rien n'est écrit |
 | Un seul module importe HealthKit | Test Domain (« Domain never imports HealthKit ») et structure des paquets | `Packages/Health` seulement |
 | Aucun réseau, aucune journalisation | Tests de lecture du code : paquet Health (réseau, `print`, `NSLog`, `os_log`, `Logger`, `UserDefaults`) et tout `App/` (réseau, `print`, `NSLog`, `os_log`, `Logger`, `dump`) | Aucune occurrence |
 | Données Santé hors du magasin | `UserDefaults` ne garde que l'interrupteur et un drapeau booléen ; les ancres sont dans le magasin SwiftData | Aucune donnée de santé ailleurs |
